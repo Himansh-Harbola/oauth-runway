@@ -1,0 +1,115 @@
+/* The question */
+.band.open::after { display: none; }
+.hero { padding-top: clamp(14px, 2.6vh, 34px); text-align: center; }
+.hero h1 { font-size: clamp(38px, 4.15vw, 62px); text-shadow: 0 2px 30px #00102e59; }
+.lede { max-width: 112ch; margin: 14px auto 0; color: var(--ink-soft); font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.45; text-shadow: 0 1px 12px #00102e66; }
+
+.finder { position: relative; padding: 26px 0 0; }
+.ask { position: relative; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; max-width: 760px; margin-inline: auto; padding: 8px 8px 8px 22px; border-radius: 20px; background: #fff; color: #0e1926; box-shadow: 0 0 0 7px #ffffff2b, 0 1px 0 #fff inset, 0 30px 60px -22px #000b24cc; transition: box-shadow .25s, translate .3s var(--ease); }
+.ask:focus-within { translate: 0 -2px; box-shadow: 0 0 0 3px var(--sign), 0 0 0 10px #ffc92e3d, 0 36px 70px -22px #000b24; }
+.ask > svg { color: #4d5e76; }
+.ask input { width: 100%; height: 50px; padding: 5px 0 0; border: 0; background: none; font-size: 21px; font-weight: 600; letter-spacing: -.008em; }
+.ask input:focus { outline: none; box-shadow: none; }
+.ask input::placeholder { color: #5d6c82; opacity: 1; font-weight: 450; }
+.ask kbd { display: grid; place-items: center; width: 28px; height: 28px; padding-top: 2px; border-radius: 7px; border: 1.5px solid #c9d4e2; border-bottom-width: 3px; color: #5d6c82; font: 700 14px var(--text); }
+.ask:focus-within kbd { display: none; }
+.ask .btn { min-width: 138px; min-height: 50px; border-radius: 13px; font-size: 17px; }
+.tries { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.tries button { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 14px 0 7px; border: 0; border-radius: 12px; background: #0410295c; box-shadow: inset 0 0 0 1px #ffffff33; color: #fff; font-weight: 650; font-size: 15.5px; line-height: 1; backdrop-filter: blur(10px); transition: background .15s, box-shadow .15s, translate .25s var(--ease); }
+.tries button:hover { background: #04102999; translate: 0 -3px; }
+.tries button i { width: 9px; height: 9px; margin-left: -1px; border-radius: 9px; background: #38e0a0; box-shadow: 0 0 8px #38e0a0; }
+.tries [aria-pressed='true'] { background: #04102999; box-shadow: inset 0 0 0 2px var(--sign); }
+
+/* The answer and its picture are one thing: rows on the left, the same rows as runways beside them, a line from each to each */
+.both { position: relative; display: grid; grid-template-columns: 404px minmax(0, 1fr); gap: 0 28px; align-items: start; min-height: clamp(520px, calc(100vh - 384px), 610px); margin-top: 20px; }
+/* One pane of glass holds both. The island may stand out of it. */
+.both::before { content: ''; position: absolute; inset: -9px; border-radius: 29px; background: linear-gradient(120deg, #ffffff2b, #ffffff12 45%, #ffffff1f); box-shadow: inset 0 0 0 1px #ffffff3d, 0 40px 80px -50px #000b24b3; }
+.say { position: relative; z-index: 3; }
+.say[aria-busy='true'] > .panel { opacity: .8; transition: opacity .2s .25s; }
+.panel { padding: 17px 20px 18px; border-radius: 20px; box-shadow: 0 1px 0 #ffffff24 inset, 0 30px 60px -30px #000b24b3; text-align: left; }
+.panel > header { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+.panel header h2 { display: flex; flex-wrap: wrap; gap: 5px 10px; align-items: center; font-size: 23px; line-height: 1.15; }
+.panel header p { margin-top: 3px; color: var(--ink-soft); font-size: 15px; line-height: 1.4; }
+.panel .logo.none { --side: 46px; background: var(--lane); color: var(--ink-soft); }
+
+.groups { position: relative; display: grid; margin-top: 8px; }
+.groups li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline; padding: 6px 0 3px; }
+.groups li::before { content: ''; position: absolute; inset: 2px -12px 0; border-radius: 12px; background: var(--hover); opacity: 0; transition: opacity .2s; }
+.groups li[data-hot]::before { opacity: 1; }
+.groups li > * { position: relative; }
+.groups .head { grid-column: 1 / -1; margin-top: 3px; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.groups li:has(.head) ~ li .head { margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--line); }
+.groups .who { display: flex; gap: 8px; align-items: center; font-size: 16px; font-weight: 650; line-height: 1.25; }
+.groups .who svg { flex: none; margin-top: -4px; color: var(--ink-soft); }
+.groups b { font-size: 18px; font-weight: 800; letter-spacing: -.012em; line-height: 1.2; text-align: right; }
+.groups .strip { grid-column: 1 / -1; --tall: 20px; }
+.groups .why { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; min-height: 20px; color: var(--ink-soft); font-size: 14px; line-height: 1.3; }
+.groups .why svg { flex: none; margin-top: -3px; }
+.groups .why[data-now] { font-weight: 700; }
+.groups .why[data-now='on'] { color: var(--go-ink); } .groups .why:is([data-now='wait'], [data-now='undated'], [data-now='some']) { color: var(--hold-ink); } .groups .why[data-now='closed'] { color: var(--stop-ink); } .groups .why[data-now='work'] { color: var(--ink); }
+/* The chosen moment runs through all rows and ends in the knob below */
+.groups::after { content: ''; position: absolute; z-index: 0; inset: 6px auto -8px var(--at); width: 2px; margin-left: -1px; border-radius: 2px; background: var(--accent); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.groups[data-at]::after { opacity: .3; }
+.groups li > * { z-index: 1; }
+.groups[data-at] .strip::after { content: ''; position: absolute; inset: 0 auto 0 var(--at); width: 3px; margin-left: -1.5px; background: var(--accent); box-shadow: 0 0 0 1.5px var(--card); }
+/* When a plane leaves its runway, the small one in the row leaves too */
+.groups li[data-gone] .strip .at .plane { animation: gone 2.3s var(--ease); }
+.groups li[data-gone] b { animation: gone-word 2.3s; }
+@keyframes gone { 0% { translate: 0 0; } 45% { translate: 60px -5px; opacity: 0; } 46% { translate: -14px 0; opacity: 0; } 75%, 100% { translate: 0 0; opacity: 1; } }
+@keyframes gone-word { 0%, 100% { color: inherit; } 12%, 60% { color: var(--go-ink); } }
+.panel[data-many] .groups li { padding-block: 5px 4px; gap: 3px 12px; }
+.panel[data-many] .groups li:not([data-now]) .why { display: none; }
+.panel[data-many] .groups .strip { --tall: 14px; }
+.panel[data-many] .groups .who { font-size: 15px; } .panel[data-many] .groups b { font-size: 16px; }
+
+.acts { display: grid; gap: 8px; margin-top: 14px; }
+.acts .quiet { padding-inline: 8px; font-size: 15px; }
+.options { position: relative; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+.options .btn { padding-left: 10px; }
+.problem { position: relative; display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 14px 10px; border-radius: 11px; background: var(--hold-wash); color: var(--hold-ink); font-weight: 650; font-size: 15px; }
+.problem svg { flex: none; }
+.offer { position: relative; display: grid; gap: 14px; margin-top: 14px; }
+.offer a { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-soft); }
+.offer ol { display: grid; gap: 7px; }
+.offer li { display: flex; gap: 10px; align-items: center; color: var(--ink-soft); font-size: 14.5px; line-height: 1.32; }
+.offer li svg { flex: none; margin-top: -2px; color: var(--agent); }
+
+/* What the picture means, over the picture */
+.legend { position: relative; z-index: 2; justify-self: center; padding-top: 4px; text-align: center; color: #fff; pointer-events: none; text-shadow: 0 1px 14px #00102e8c; }
+.legend p { font-size: 18.5px; line-height: 1.35; text-wrap: balance; }
+.legend b { font-weight: 800; }
+.legend ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 8px; font-size: 15px; font-weight: 600; }
+.legend li { display: flex; gap: 9px; align-items: center; }
+.legend i { width: 34px; height: 13px; margin-top: -4px; border-radius: 4px; box-shadow: 0 0 0 1.5px #ffffff8c; }
+.legend .is-work { background: #27c485; }
+.legend :is(.is-wait, .is-open) { background: linear-gradient(-45deg, #ffb02e 25%, #8a5a1c 25% 50%, #ffb02e 50% 75%, #8a5a1c 75%) 0 0 / 11px 11px; }
+.legend .is-open { box-shadow: none; mask: linear-gradient(90deg, #000 20%, transparent); }
+.legend .is-shut { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 99px; background: #ff4b3a; }
+.legend .is-fog { border-radius: 99px; background: #ffffffb3; box-shadow: 0 0 9px 3px #ffffff73; }
+.both .field3d { position: absolute; z-index: 1; inset: -70px calc(50% - 50vw) -60px; height: auto; }
+.both .field3d canvas { mask-image: linear-gradient(transparent, #000 36px calc(100% - 64px), transparent); }
+/* Before anybody has named an app there is only the empty field */
+.both:not(:has(.panel)) { grid-template-columns: minmax(0, 1fr); min-height: clamp(470px, calc(100vh - 350px), 640px); }
+.both:not(:has(.panel))::before { display: none; }
+.both:not(:has(.panel)) .field3d { inset-block: 26px -60px; }
+
+@media (max-width: 1080px) {
+  .both { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; min-height: 0; }
+  .say { width: 100%; max-width: 640px; }
+  .both .field3d { position: relative; inset: auto; width: 100vw; height: clamp(250px, 58vw, 560px); margin-top: -30px; }
+}
+@media (max-width: 620px) {
+  .hero { text-align: left; }
+  .finder { padding-block: 20px 0; }
+  .ask kbd { display: none; }
+  .ask { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 6px 6px 16px; border-radius: 15px; gap: 10px; }
+  .ask > svg { display: none; }
+  .ask input { height: 46px; font-size: 18px; }
+  .ask .btn { min-width: 0; min-height: 46px; padding-inline: 15px; font-size: 16px; }
+  .tries { justify-content: flex-start; flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+  .tries button { flex: none; }
+  .say { width: auto; margin-inline: -8px; justify-self: stretch; }
+  .panel { padding: 18px 16px; }
+  .legend p { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .groups li[data-gone] * { animation: none !important; } }

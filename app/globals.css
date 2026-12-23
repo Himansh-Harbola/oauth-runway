@@ -1,0 +1,194 @@
+/*
+ * Look: an airfield under a real sky. The sky has four times of day, and every colour of the page comes from the one you pick.
+ * Colour also has a job that never changes. Green: you can move. Amber, always hatched: you hold and wait. Red: closed.
+ * Blue: your agent moves. Yellow belongs to signs and to the one main button of a page.
+ */
+:root {
+  color-scheme: light dark;
+  --sign: #ffc92e; --sign-hot: #ffd968; --on-sign: #15130a;
+  /* Cool air: day and night */
+  --page: light-dark(#f2f7fd, #0a0e17); --card: light-dark(#ffffff, #121826); --sunk: light-dark(#e5eef8, #0d1320); --hover: light-dark(#ebf3fb, #1a2234);
+  --own-ink: light-dark(#0e1926, #e8edf7); --own-soft: light-dark(#4d5e76, #9ba8be); --own-line: light-dark(#d6e3ef, #222c3f); --own-line-strong: light-dark(#b0c2d6, #42506a);
+  --accent: light-dark(#1463d8, #6ea8ff); --accent-2: light-dark(#0c8f86, #38e0b8); --glow: light-dark(#3d90ea40, #4f7dff3d);
+  --asphalt: #061430; --asphalt-up: #0f1b38; --asphalt-line: #ffffff24;
+  --sky: linear-gradient(#0b3d96, #1660c8 50%, #3d90ea 78%, #bfe0ff);
+  --go: light-dark(#0b8453, #2fc283); --go-ink: light-dark(#0a6a42, #6fe5b0); --go-wash: light-dark(#dff4ea, #0f2b22);
+  --hold: light-dark(#ef9d0a, #f5ad27); --hold-ink: light-dark(#875300, #ffc865); --hold-wash: light-dark(#fff0d1, #2c2212);
+  --stop: light-dark(#c8321f, #ff7d69); --stop-ink: light-dark(#a5281a, #ff9f90); --stop-wash: light-dark(#fde8e3, #351719);
+  --agent: light-dark(#2459d6, #7da9ff); --agent-ink: light-dark(#1d4ab0, #a6c5ff); --agent-wash: light-dark(#e4ecfe, #142246);
+  --lane: light-dark(#dfe8f2, #1c2538); --lane-mark: light-dark(#ffffff, #ffffff2b);
+  --ink: var(--own-ink); --ink-soft: var(--own-soft); --line: var(--own-line); --line-strong: var(--own-line-strong);
+  --hatch: linear-gradient(-45deg, var(--hold) 25%, color-mix(in oklab, var(--hold) 45%, var(--lane)) 25% 50%, var(--hold) 50% 75%, color-mix(in oklab, var(--hold) 45%, var(--lane)) 75%) 0 0 / 14px 14px;
+  --lift: 0 1px 2px light-dark(#1018140d, #0000), 0 18px 40px -24px light-dark(#10203a66, #000000b3);
+  --text: 'Overpass Variable', system-ui, sans-serif; --mono: 'Overpass Mono Variable', ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1); --round: 16px;
+}
+/* Warm air: dawn and dusk */
+:root:is([data-sky='dawn'], [data-sky='dusk']) {
+  --page: light-dark(#fff6ef, #130d1e); --card: light-dark(#ffffff, #1c142b); --sunk: light-dark(#fbe9dc, #170f24); --hover: light-dark(#fff0e6, #271b3a);
+  --own-ink: light-dark(#26192a, #f5eefb); --own-soft: light-dark(#6c5668, #b8a8cb); --own-line: light-dark(#f1dccd, #34274c); --own-line-strong: light-dark(#d9b9a8, #574374);
+  --accent: light-dark(#c23a68, #ff9561); --accent-2: light-dark(#6f4bd1, #d784ff); --glow: light-dark(#ff9c7a47, #ff7a5c3b);
+  --lane: light-dark(#f3e2d8, #2a1e3e);
+}
+:root[data-sky='dawn'] { --asphalt: #1a1a45; --asphalt-up: #2b2458; --sky: linear-gradient(#232a66, #60418c 50%, #c95f8c 78%, #ffc08f); }
+:root[data-sky='day'] { --asphalt: #0a2f74; --asphalt-up: #123f90; }
+:root[data-sky='dusk'] { --asphalt: #12081f; --asphalt-up: #241338; --sky: linear-gradient(#170b30, #451a5e 50%, #a53869 78%, #ff9a55); }
+:root[data-sky='night'] { --asphalt: #050a18; --asphalt-up: #0e172c; --sky: linear-gradient(#040917, #081532 50%, #0f2b57 78%, #2a78a8); }
+:root:is([data-sky='dawn'], [data-sky='day']), :is([data-sky='dawn'], [data-sky='day']) :is(.solid, .band .card) { color-scheme: light; }
+:root:is([data-sky='dusk'], [data-sky='night']), :is([data-sky='dusk'], [data-sky='night']) :is(.solid, .band .card) { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+@view-transition { navigation: auto; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; background: var(--asphalt); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 400 17px/1.55 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+main { flex: 1; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; }
+h1 { font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.032em; text-wrap: balance; }
+h2 { font-weight: 750; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+h3 { font-weight: 700; font-size: 18px; line-height: 1.32; letter-spacing: -.005em; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; border-radius: 6px; box-shadow: 0 0 0 5px light-dark(#0e1926, #050a18); }
+::selection { background: color-mix(in srgb, var(--sign) 45%, transparent); }
+
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+.soft { color: var(--ink-soft); }
+.small { font-size: 15px; line-height: 1.48; }
+.tiny { font-size: 13.5px; line-height: 1.42; }
+.num { font-variant-numeric: tabular-nums; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 99; background: var(--sign); color: var(--on-sign); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* The sky at the top of every page. Words stand straight on it, in white. A .card or .solid on it takes the colours of the page again. */
+.band { position: relative; isolation: isolate; overflow-x: clip; color-scheme: dark; --ink: #fff; --ink-soft: #ffffffd6; --line: #ffffff2e; --line-strong: #ffffff57; background: var(--sky); color: var(--ink); }
+.band > .wrap { position: relative; z-index: 1; }
+.solid, .band .card { --ink: var(--own-ink); --ink-soft: var(--own-soft); --line: var(--own-line); --line-strong: var(--own-line-strong); color: var(--ink); }
+.solid { background: var(--card); }
+.sky { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.band::after { content: ''; position: absolute; inset: auto 0 -3px; z-index: 1; height: 6px; background: radial-gradient(circle, #fff3cf 0 1.4px, #ffc92e66 1.6px, transparent 3px) 50% 0 / 46px 6px repeat-x; pointer-events: none; }
+
+.nav { position: relative; z-index: 5; display: flex; gap: 4px; align-items: center; min-height: 72px; font-size: 16px; font-weight: 600; }
+.nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 3px 12px 0; border: 0; border-radius: 9px; background: none; color: var(--ink-soft); text-decoration: none; transition: color .15s, background .15s; }
+.nav a:hover { color: var(--ink); background: #ffffff1f; }
+.nav [aria-current='page'] { color: var(--ink); }
+.nav .home { gap: 11px; margin: 0 auto 0 -10px; padding-inline: 10px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.nav .home svg { margin-top: -3px; }
+/* The time of day: four small skies. The one you are in is wide. */
+.skies { display: flex; gap: 5px; margin-left: 10px; padding: 5px; border-radius: 99px; background: #0000002e; box-shadow: inset 0 0 0 1px #ffffff24; backdrop-filter: blur(8px); }
+.skies button { position: relative; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 99px; background: var(--own); box-shadow: inset 0 0 0 1.5px #ffffff4d; transition: width .35s var(--ease), box-shadow .2s, scale .2s; }
+.skies button::before { content: ''; position: absolute; inset: 50% auto auto 13px; width: 9px; height: 9px; translate: -50% -50%; border-radius: 9px; background: var(--ball); box-shadow: 0 0 9px var(--ball); }
+.skies button:hover { scale: 1.12; box-shadow: inset 0 0 0 1.5px #fff; }
+.skies [value='dawn'] { --own: linear-gradient(#5a3f8d, #f08c86 70%, #ffc08f); --ball: #fff0cc; }
+.skies [value='day'] { --own: linear-gradient(#1660c8, #7dbdf7); --ball: #fff3b0; }
+.skies [value='dusk'] { --own: linear-gradient(#3b1758, #c2416b 65%, #ff9a55); --ball: #ffd08a; }
+.skies [value='night'] { --own: linear-gradient(#050a18, #17386b); --ball: #dfe9ff; }
+[data-sky='dawn'] .skies [value='dawn'], [data-sky='day'] .skies [value='day'], [data-sky='dusk'] .skies [value='dusk'], [data-sky='night'] .skies [value='night'] { width: 46px; box-shadow: inset 0 0 0 2px #fff; }
+
+.foot { position: relative; margin-top: 104px; color-scheme: dark; --ink: #fff; --ink-soft: #ffffffc4; background: linear-gradient(var(--asphalt-up), var(--asphalt)); color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.foot::before { content: ''; position: absolute; inset: -3px 0 auto; height: 6px; background: radial-gradient(circle, #ffd9d3 0 1.4px, #ff5b4566 1.6px, transparent 3px) 50% 0 / 46px 6px repeat-x; }
+.foot .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, .5fr)); gap: 28px 64px; padding-block: 48px 52px; }
+.foot strong { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.foot p { max-width: 62ch; }
+.foot h2 { font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+.foot li { margin-top: 8px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Buttons. One yellow button on a page at most. The font sits a little high, so the padding on top is larger. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 3px 18px 0; border: 0; border-radius: 11px; background: var(--ink); color: var(--page); font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; text-align: center; transition: background .15s, box-shadow .2s, translate .2s var(--ease), scale .2s var(--ease); }
+.btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 84%, var(--page)); }
+.btn:hover:not(:disabled):not(.bare) { translate: 0 -2px; }
+.btn:active:not(:disabled) { translate: 0 1px; scale: .98; }
+.btn svg { flex: none; margin-top: -3px; }
+.btn.main { background: linear-gradient(#ffd95c, #ffc21c); color: var(--on-sign); box-shadow: inset 0 1px #fff7d980, 0 8px 24px -8px #ffb700a6; overflow: hidden; }
+.btn.main::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, #ffffffb3 50%, transparent 62%); translate: -110% 0; }
+.btn.main:hover::after { translate: 110% 0; transition: translate .7s var(--ease); }
+.btn.main:hover:not(:disabled) { background: linear-gradient(#ffe07a, #ffca36); box-shadow: inset 0 1px #fff7d980, 0 12px 30px -8px #ffb700; }
+.btn.quiet { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.btn.quiet:hover:not(:disabled) { background: var(--hover); box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
+.btn.bare { background: none; color: var(--ink); padding-inline: 10px; }
+.btn.bare:hover:not(:disabled) { background: var(--hover); }
+.link { border: 0; background: none; padding: 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-align: left; }
+
+.field { width: 100%; min-height: 48px; border: 1.5px solid var(--line-strong); border-radius: 11px; background: var(--card); padding: 10px 14px 8px; font-size: 16px; transition: border-color .15s; }
+.field:hover { border-color: var(--ink-soft); }
+.field:focus { border-color: var(--ink); }
+.field::placeholder { color: var(--ink-soft); opacity: 1; }
+
+/* A choice of two or three, as one control */
+.seg { display: inline-flex; gap: 3px; padding: 4px; border-radius: 13px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line); }
+.seg button { min-height: 40px; padding: 3px 16px 0; border: 0; border-radius: 10px; background: none; color: var(--ink-soft); font-size: 16px; font-weight: 650; line-height: 1.2; transition: color .15s, background .15s; }
+.seg button:hover { color: var(--ink); }
+.seg [aria-pressed='true'] { background: var(--ink); color: var(--page); }
+.seg [aria-pressed='true']:hover { color: var(--page); }
+
+.card { border: 1px solid var(--line); border-radius: var(--round); background: var(--card); box-shadow: var(--lift); }
+/* A short fact on a coloured tab. It says in words what it means: the colour alone is not enough. */
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 2px 10px 0; border-radius: 7px; background: var(--sunk); color: var(--ink-soft); font-size: 13.5px; font-weight: 650; line-height: 1.25; }
+.chip svg { flex: none; margin-top: -2px; }
+.chip.go { background: var(--go-wash); color: var(--go-ink); }
+.chip.hold { background: var(--hold-wash); color: var(--hold-ink); }
+.chip.stop { background: var(--stop-wash); color: var(--stop-ink); }
+.chip.agent { background: var(--agent-wash); color: var(--agent-ink); }
+/* The yellow sign with black letters, as beside a taxiway */
+.sign { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px 0; border-radius: 6px; background: var(--sign); color: var(--on-sign); font-weight: 800; font-size: 14px; letter-spacing: -.005em; line-height: 1.2; }
+
+/* An app's logo on a white tile, so that black logos stay visible in the dark */
+.logo { --side: 40px; position: relative; flex: none; display: grid; place-items: center; width: var(--side); height: var(--side); border-radius: 26%; background: #fff; color: #0e1926; box-shadow: 0 0 0 1px light-dark(#0e19261f, #ffffff1f); font-weight: 800; font-size: calc(var(--side) * .46); line-height: 1; overflow: hidden; }
+.logo img { width: 62%; height: 62%; object-fit: contain; }
+.logo b { margin-top: .12em; font-weight: 800; }
+
+/* The colours of time. Waiting is always hatched, so it reads without colour and in print. */
+.is-work { background: var(--go); }
+.is-wait { background: var(--hatch); }
+.is-open { background: var(--hatch); mask: linear-gradient(90deg, #000 20%, transparent); }
+.key { display: inline-block; width: 24px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
+
+/* A light that follows the pointer over a card */
+.glow { position: relative; }
+.glow::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 72%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.glow:hover::before { opacity: 1; }
+
+@keyframes appear { from { opacity: 0; translate: 0 8px; } }
+@keyframes rise { from { opacity: 0; translate: 0 46px; scale: .975; } }
+/* Waiting is never quite still */
+@keyframes hold { to { background-position: 14px 0; } }
+.is-wait { animation: hold 2.6s linear infinite; }
+/* Things come up as you scroll to them. Browsers without this show them at once. */
+@supports (animation-timeline: view()) { .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; } }
+/* A new time of day opens like a lens from the button you pressed */
+.turning::view-transition-old(root), .turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  @view-transition { navigation: none; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16.5px; }
+  .nav { gap: 0; min-height: 62px; font-size: 15px; }
+  .nav a { padding-inline: 8px; }
+  .skies { gap: 0; margin-left: 4px; padding: 4px; }
+  .skies button { width: 0; opacity: 0; box-shadow: none; }
+  [data-sky='dawn'] .skies [value='dawn'], [data-sky='day'] .skies [value='day'], [data-sky='dusk'] .skies [value='dusk'], [data-sky='night'] .skies [value='night'] { width: 40px; opacity: 1; }
+  .nav .home { font-size: 17px; }
+  .nav .far { display: none; }
+  .foot { margin-top: 72px; }
+  .foot .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  .foot .wrap > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) { .nav .home span { display: none; } }
+@media print {
+  :root, .band, .foot, .solid, .card { color-scheme: light !important; }
+  html { background: none; }
+  .band { color-scheme: light; background: none; --ink: var(--own-ink); --ink-soft: var(--own-soft); --line: var(--own-line); --line-strong: var(--own-line-strong); }
+  .sky { display: none; }
+  .band::after, .nav, .foot, .no-print { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .card { box-shadow: none; }
+  * { print-color-adjust: exact; }
+}

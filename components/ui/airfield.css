@@ -1,0 +1,61 @@
+/* The 3D airfield and its labels. The scene moves the labels; what they say is ordinary text. */
+.field3d { position: relative; height: clamp(500px, 74vh, 720px); }
+.field3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; cursor: grab; touch-action: pan-y; }
+.field3d[data-on] canvas { opacity: 1; }
+.field3d[data-held] canvas { cursor: grabbing; }
+.pins { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.pins li { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; will-change: transform; }
+.pins li > * { position: absolute; bottom: 0; left: -18px; display: grid; width: max-content; max-width: 290px; padding: 8px 13px 5px; border-radius: 12px 12px 12px 3px; background: #ffffffee; color: #0e1926; box-shadow: 0 1px 0 #fff inset, 0 10px 26px -10px #00102ecc; text-decoration: none; line-height: 1.2; pointer-events: auto; transform-origin: 0 100%; transition: scale .25s var(--ease), background .2s; }
+.pins li::before { content: ''; position: absolute; left: -1px; top: -2px; width: 2px; height: var(--pole, 0); background: #ffffffd9; }
+.pins li[data-side='left'] > * { left: auto; right: -18px; border-radius: 12px 12px 3px 12px; transform-origin: 100% 100%; }
+.pins .who { font-size: 13.5px; font-weight: 600; color: #4d5e76; }
+/* Many runways: the rows beside them say whose they are, and a touch says it here too */
+.pins[data-many] li:not(:hover, :focus-within, [data-hot]) .who { display: none; }
+.pins[data-many] li > * { padding: 6px 11px 3px; } .pins[data-many] li b { font-size: 16px; }
+.pins b { font-size: 18px; font-weight: 800; letter-spacing: -.015em; }
+.pins .now { display: flex; gap: 6px; align-items: center; margin-top: 3px; font-size: 14px; font-weight: 700; }
+.pins .now svg { margin-top: -3px; }
+.pins li[data-now='on'] > * { background: #d9f7e7; } .pins li[data-now='on'] .now { color: #0a6a42; }
+.pins li:is([data-now='wait'], [data-now='undated'], [data-now='some']) .now { color: #875300; } .pins li[data-now='work'] .now { color: #1d4ab0; } .pins li[data-now='closed'] .now { color: #a5281a; }
+.pins .more { width: 0; min-width: 100%; max-height: 0; overflow: hidden; color: #4d5e76; font-size: 14px; line-height: 1.35; transition: max-height .3s var(--ease), margin .3s; }
+.pins li:is(:hover, :focus-within, [data-hot]) { z-index: 3; }
+.pins li:is(:hover, :focus-within, [data-hot]) > * { background: #fff; scale: 1.05; }
+.pins li:hover .more, .pins li:focus-within .more { max-height: 90px; margin-top: 3px; }
+.pins li[data-state='stop'] b { color: #b32a19; }
+.pins li[data-state='open'] b { color: #875300; }
+.pins li[data-state='unknown'] > * { background: #ffffffc9; }
+.turnme { position: absolute; right: max(20px, 3vw); bottom: 78px; display: flex; gap: 8px; align-items: center; width: max-content; padding: 7px 14px 4px; border-radius: 99px; background: #04102a80; color: #fff; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .5s 1.6s; pointer-events: none; }
+.field3d[data-on] .turnme { opacity: 1; }
+.field3d[data-used] .turnme { opacity: 0; transition-delay: 0s; }
+/* From the row to its runway */
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wires g { opacity: 0; }
+.wires path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; opacity: .9; transition: stroke .2s, stroke-width .2s; }
+.wires path:first-child { stroke: #04102a; stroke-width: 6; opacity: .16; }
+.wires circle { fill: #fff; stroke: #04102a40; stroke-width: 3; transition: fill .2s, r .2s; }
+.wires g[data-hot] path:nth-child(2) { stroke: var(--sign); stroke-width: 4; opacity: 1; }
+.wires g[data-hot] circle { fill: var(--sign); r: 8px; }
+/* Move through time */
+.moment { position: relative; margin-top: 1px; }
+.moment input { position: relative; z-index: 2; display: block; width: calc(100% + 22px); height: 26px; margin: 0 -11px; background: none; appearance: none; cursor: grab; }
+.moment input:active { cursor: grabbing; }
+.moment input::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--accent) var(--at), var(--line-strong) 0) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+.moment input::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--accent) var(--at), var(--line-strong) 0) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+.moment input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 4px solid #fff; border-radius: 99px; background: var(--accent); box-shadow: 0 2px 8px #0010308c; }
+.moment input::-moz-range-thumb { width: 14px; height: 14px; border: 4px solid #fff; border-radius: 99px; background: var(--accent); box-shadow: 0 2px 8px #0010308c; }
+.moment .axis { height: 18px; margin-top: -3px; font-size: 12.5px; letter-spacing: -.005em; }
+.moment .axis i:last-child { translate: -80% 0; }
+.moment .axis i::after { display: none; }
+.moment > div { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
+.moment button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 99px; background: linear-gradient(#ffd95c, #ffc21c); color: var(--on-sign); box-shadow: inset 0 1px #fff7d9a6, 0 3px 0 #c98f00, 0 10px 20px -8px #b97f00; transition: translate .12s, box-shadow .12s; }
+.moment button:hover { background: linear-gradient(#ffe07a, #ffca36); }
+.moment button:active { translate: 0 3px; box-shadow: inset 0 1px #fff7d9a6, 0 0 0 #c98f00; }
+.moment[data-new] button { animation: invite 2.6s 2.5s ease-in-out 3; }
+@keyframes invite { 0%, 60%, 100% { box-shadow: inset 0 1px #fff7d9a6, 0 3px 0 #c98f00, 0 0 0 0 #ffc21ca6; } 30% { box-shadow: inset 0 1px #fff7d9a6, 0 3px 0 #c98f00, 0 0 0 14px #ffc21c00; } }
+.moment output { display: block; padding-top: 3px; font-size: 16px; line-height: 1.25; }
+.moment output b { font-weight: 800; }
+.moment output span { display: block; color: var(--ink-soft); font-size: 14.5px; }
+@media (max-width: 1080px) { .wires { display: none; } }
+@media (max-width: 700px) { .pins, .turnme { display: none; } }
+@media (prefers-reduced-motion: reduce) { .turnme { display: none; } }
+@media print { .field3d { display: none; } }

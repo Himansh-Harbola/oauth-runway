@@ -1,0 +1,5 @@
+/* The page for an address that leads nowhere */
+.lost .lede { max-width: 66ch; color: #fff; text-wrap: balance; }
+.lost ~ .foot { margin-top: 40px; }
+/* The hint speaks of planes, and there are none here */
+.lost .turnme { display: none; }
