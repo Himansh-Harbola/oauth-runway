@@ -402,6 +402,11 @@
    "had": "A run fits into 270 seconds, as the calculated clock had shown",
    "truth": "That clock counted searches, pages and model answers, and not the time of our own code. In a live run without a model key, one search pattern kept the whole server busy for 45 seconds over a long text. The same run now takes 11 seconds, and a test watches the pattern",
    "how": "The last live run before handing over"
+  },
+  {
+   "had": "\"Composio's catalog has no Strava toolkit yet\", in a step of the live guide for Strava",
+   "truth": "The list of toolkits that Composio publishes leaves Strava out, but a Strava page with a toolkit is still online. The step now says what the list says and links to it. The same guide gave the sign-in address for phones, and the page where people see their connected apps instead of the one where an app is made. Both rules are changed, for every app",
+   "how": "A separate model compared the eighth real run with Strava's pages"
   }
  ],
  "trials": {

@@ -25,7 +25,7 @@ export const metadata: Metadata = { title: 'What we checked', description: 'What
  * Everything this page says about model APIs stands here and nowhere else.
  * The first one grows with every real run. The other two are about trials that are over, and stay true.
  */
-const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: 'Seven real runs with a free Gemini key are few. All ended with a guide after 96 to 227 seconds, and five of the seven had a wrong answer for one group of users. We graded them 3 to 6.5 out of 10. The library and every trial above were made without an API: Claude agents answered this site\'s own prompts from files.' }
+const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: 'Eight real runs with a free Gemini key are few. All ended with a guide after 96 to 227 seconds, and five of the eight had a wrong answer for one group of users. Two models graded them 3 to 6.5 out of 10. The library and every trial above were made without an API: Claude agents answered this site\'s own prompts from files.' }
 const HELPERS_ANSWERED = 'Claude Haiku 5.5 and Sonnet 5.6 answered the prompts as helper agents, not through an API.'
 const CLOCK_CALCULATED = 'The searches, the pages and the checks were real, and the clock was calculated: each answer was charged the time that its model needs through an API, by published speeds.'
 

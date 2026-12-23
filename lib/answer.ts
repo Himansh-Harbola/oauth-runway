@@ -95,7 +95,7 @@ export function answer(found: Lookup, typed: string, earlier: Guide | null = nul
   if (found.kind === 'suggest') return say({ kind: 'suggest', logo: inCatalog(found.options[0])?.page ?? null, title: `Did you mean ${found.options[0]}?`, options: found.options, run: { label: `No, investigate "${found.typed}"`, query: found.typed } })
   if (found.kind === 'unknown') {
     const name = properName(found.name)
-    return say({ kind: 'unknown', app: name, site: found.site, title: `We found no app called ${name}`, text: `We looked through the ${CATALOG.length.toLocaleString('en')} apps in Composio's catalog. An agent can still investigate it from its own pages.`, known: [open('Your own app')], run: { label: `Investigate ${name} ${TIME}`, query: typed.trim() } })
+    return say({ kind: 'unknown', app: name, site: found.site, title: `${name} is not in Composio's published list`, text: `We looked through all ${CATALOG.length.toLocaleString('en')} apps in it. An agent can investigate ${name} from its own pages.`, known: [open('Your own app')], run: { label: `Investigate ${name} ${TIME}`, query: typed.trim() } })
   }
 
   const { app, site, situation, twin, perCustomer } = found

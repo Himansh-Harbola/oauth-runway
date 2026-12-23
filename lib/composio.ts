@@ -32,10 +32,10 @@ console.log(config.id) // starts with ac_`
 /** First: the address to register. Second: the keys, right before the first connection. `ownDomain`: the provider checks who owns the callback's domain. */
 export function composioSteps(guide: Pick<Guide, 'app'>, ownDomain = false): [ExtraStep, ExtraStep] {
   const { name, composio } = guide.app, env = secretNames(name), copyFirst = `Copy the client ID and the client secret from your app's page at ${name}. If it shows separate keys for development and production, take the pair for the accounts that will connect. `
-  const where = 'Enter it in the form that creates the app or, if the form does not ask, in the app\'s OAuth or redirect settings afterwards. Copy it exactly: with most providers one different character makes every connection fail.'
+  const where = 'Enter it in the form that creates the app or, if the form does not ask, in the app\'s OAuth or redirect settings afterwards. A form that asks only for a domain wants the part between https:// and the next slash. Copy it exactly: with most providers one different character makes every connection fail.'
   // Without a toolkit there is nothing at Composio to send people back to.
   if (!composio) return [
-    { kind: 'console_form', title: 'Choose the redirect address before you create the app', detail: `${name} asks where to send people after they agree. Composio's catalog has no ${name} toolkit yet, so use an address on your own server, such as https://your-domain.com/oauth/callback. ${where}`, doneWhen: `The address is ready to paste into ${name}'s form or settings.`, copy: [], links: [] },
+    { kind: 'console_form', title: 'Choose the redirect address before you create the app', detail: `${name} asks where to send people after they agree. ${name} is not in the list of toolkits that Composio publishes, so use an address on your own server, such as https://your-domain.com/oauth/callback. ${where}`, doneWhen: `The address is ready to paste into ${name}'s form or settings.`, copy: [], links: [{ label: 'Look it up in Composio\'s toolkits', href: 'https://docs.composio.dev/toolkits' }] },
     { kind: 'composio_config', title: 'Give the client ID and secret to your server', copyFirst, detail: `Keep the two values in environment variables called ${env.id} and ${env.secret}, and use them in your own server's OAuth code. Never paste the secret into a chat.`, doneWhen: 'Your server can read both values.', copy: [], links: [] },
   ]
   return [

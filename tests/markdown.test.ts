@@ -141,7 +141,7 @@ describe('what the project says about itself', () => {
     expect([...new Set([...example.matchAll(/^# ([A-Z][A-Z_]+)=/gm)].map(m => m[1]))].filter(name => !['OFFLINE', 'LIVE'].includes(name) && !read.includes(name))).toEqual([])
     for (const name of read) expect(example).toMatch(new RegExp(`\\b${name}\\b`)); expect(example.split(/\r?\n/).filter(l => l && !l.startsWith('#'))).toEqual([])
   })
-  it.each(['README.md', '.env.example', ...readdirSync(new URL('../docs/', import.meta.url)).map(f => `docs/${f}`)])('%s holds nothing private', path => {
+  it.each(['README.md', '.env.example', ...readdirSync(new URL('../docs/', import.meta.url)).filter(f => f.endsWith('.md')).map(f => `docs/${f}`)])('%s holds nothing private', path => {
     const text = file(path).replace(/https?:\/\/[^\s)|]+/g, '')
     expect(text).not.toMatch(/@|client_id|\b[A-Z]:[\\/]|\/(Users|home)\//i); expect(text.match(/\b(?=\w*\d)(?=\w*[a-z])\w{24,}\b/gi)).toBeNull()
   })

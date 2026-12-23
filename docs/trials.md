@@ -11,7 +11,7 @@ What happens when a visitor types an app that nobody prepared? These are the tri
 
 ## The first runs with a real model
 
-They ran in the evening, between 19:12 and 21:19 in India, with a free Gemini key and a free Tavily key. Nobody had written a guide for these apps. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest of the three. The grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages, not with all of them.
+They ran in the evening, between 19:12 and 22:10 in India, with a free Gemini key and a free Tavily key. Nobody had written a guide for these apps. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest of the three. The grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages, not with all of them. The eighth was graded by a separate Opus 5.6 helper that had not worked on the engine and opened 14 pages.
 
 | Run | App | Seconds | Facts kept | The three answers | Grade | Biggest fault |
 |---|---|---|---|---|---|---|
@@ -22,13 +22,15 @@ They ran in the evening, between 19:12 and 21:19 in India, with a free Gemini ke
 | 5 | Asana, 21:02 | 149 | 85 | All three right | 6.5 | It does not name everything the submission form asks for, such as the icon, the pictures and the privacy policy |
 | 6 | Pipedrive, 21:10 | 213 | 115 | Own account and first customers "Unclear", though the facts were there. Everyone wrong: "Review first" | 3 | Flash Lite wrote the steps, because the better models were used up or overloaded. The list for customers began after the app existed |
 | 7 | Pipedrive, 21:19 | 146 | 109 | Own account and first customers right. Everyone wrong: "Review first" | 5 | It treats the public listing as the only way to sell to everyone, and has no step for copying the secret |
+| 8 | Strava, 22:07 | 159 | 90 | All three right. First customers says "no review found", and Strava's own community site says that none is needed | 5.5 | It names the sign-in address for phones and the wrong page for making the app. It leaves out that Strava's API policy bans passing its API on through an integration platform or an MCP server |
 
 - **Run 1 used the engine as it was, with one model** (Gemini 3.5 Flash Lite). Two calls of the reading and one of the challenge got no answer, and it returned two to four facts for each pair of pages.
 - **From run 2 on, several models share the work.** The two Flash Lite models read one page a call, with the passages pointed out that sound like a rule. Better models wrote the guides, except in run 6.
 - After runs 2 to 6 the engine was changed, always in a general way and never for one app. Runs 2, 5, 6 and 7 are apps that had run before, so they are not first tries.
 - From run 2 on, every run ended with a complete guide.
 - Pipedrive's answer for everyone errs on the careful side: the review is needed for the public listing, and a private app reaches any company through a link without one.
-- The last changes came after run 7. They are covered by tests, not by a run.
+- Run 8 is the first try for Strava with a real model. The prototype below had tried it before.
+- The last changes came after run 8: how the two addresses are chosen, and what a step says about Composio's list of toolkits. They are covered by tests, not by a run.
 - In run 7 Gemini 3 Flash Preview wrote the guide. Helium and 3.6 Flash were over their limit for the day, and two more models were overloaded.
 
 ## The guides on this site that the agent made
@@ -181,5 +183,5 @@ Twilio ran to the end once (12 pages, 47 facts kept, 154 seconds) and was not co
 
 ## What these trials cannot tell you
 
-- How well a real run does on most apps. There are seven so far, on three apps and one evening. Nobody has tried a paid key.
+- How well a real run does on most apps. There are eight so far, on four apps and one evening. Nobody has tried a paid key.
 - How often a kept fact is misread. Code proves that a quote is on the page. It does not prove that the sentence means what the fact says. Twenty facts should be read by a person against the pages, and the count published whatever it is.

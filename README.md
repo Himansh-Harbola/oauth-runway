@@ -93,20 +93,20 @@ What we turned down: [docs/decisions.md](docs/decisions.md).
 
 - We registered an app or a client at 4 providers: by script with the MCP servers of Notion and Linear (about a second), and through the forms of GitHub (at once) and Google (8 minutes, then the owner was locked out until they were added as a test user). We stopped at every consent screen. None of the four is exactly the route a guide recommends. [docs/setup-attempts.md](docs/setup-attempts.md)
 - Code matched every quote to its page. A second model opened the page behind 435 of the 508 facts and tried to prove them wrong.
-- Seven real runs with a free Gemini key on three apps nobody had written a guide for: 3 to 6.5 out of 10, graded by the model that was changing the engine between them.
+- Eight real runs with a free Gemini key on four apps nobody had written a guide for: 3 to 6.5 out of 10. The model that was changing the engine graded seven, a separate one the eighth.
 - Before there was a key, another model graded guides that the agent made from files: 5 apps nobody prepared, with a prototype (4.5 to 8.5 out of 10), the nine recorded ones (4 to 7.5; of 27 answers 9 right, 17 mostly right, 1 wrong), and 8 under the real limit of 270 seconds, on a calculated clock (5.5 to 7.5; of 24 answers 12 right, 12 mostly right). [docs/trials.md](docs/trials.md)
 
 ## What we corrected
 
 - 68 facts. Most had a true quote under a sentence that said too much, too little, or left out a condition. The last one: Google's security assessment is for every app whose data a server can reach, not only for apps that store it.
 - 14 pieces of advice that are still around and no longer true. Slack wants 10 active workspaces, not 5. Spotify dropped its minimum of 250,000 users on 8 December 2026.
-- 19 mistakes of our own. The last: in a live run, one text pattern froze the server for 45 seconds.
+- 20 mistakes of our own. The last: a live guide said that Composio has no Strava toolkit, because its published list leaves Strava out.
 
 All of them: [docs/corrections.md](docs/corrections.md)
 
 ## What we could not verify
 
-- **Real runs are new and few.** Seven ran on 23 December 2026 with a free Gemini key. All ended with a guide, after 96 to 227 seconds, but five of the seven gave a wrong answer for one group of users. The library was written earlier by Claude agents from files, not through an API.
+- **Real runs are new and few.** Eight ran on 23 December 2026 with a free Gemini key. All ended with a guide, after 96 to 227 seconds, but five of the eight gave a wrong answer for one group of users. The last had all three answers right and two setup addresses wrong. The library was written earlier by Claude agents from files, not through an API.
 - **No person has read the facts.** 73 were read by one model only: the second model added 59 itself and did not open 14. None of them decides an answer.
 - **Nothing was tested past a consent screen.** No token, no administrator's approval, no review.
 - 33 questions about the ten providers are open. Each guide lists its own, with an email that asks them.

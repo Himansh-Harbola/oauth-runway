@@ -31,6 +31,8 @@ export async function read(run: Run, chosen: { url: string; title: string; excer
   return pages
 }
 
+/** A sign-in made for one kind of device. Strava prints /oauth/mobile/authorize next to /oauth/authorize, and a server needs the plain one. */
+const DEVICE = /\/(?:mobile|native|device|ios|android)\//i
 /** The address where a user says yes, as printed in the provider's own docs. Used by "check my setup". */
 export function authorizeUrlIn(pages: ReadPage[], run: Pick<Run, 'subject'>): string | null {
   const seen = new Map<string, number>()
@@ -38,5 +40,5 @@ export function authorizeUrlIn(pages: ReadPage[], run: Pick<Run, 'subject'>): st
     const site = siteOf(found)
     if (site && run.subject.sites.standing(site) !== 'reported') seen.set(found, (seen.get(found) ?? 0) + 1)
   }
-  return [...seen].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
+  return [...seen].sort((a, b) => Number(DEVICE.test(a[0])) - Number(DEVICE.test(b[0])) || b[1] - a[1])[0]?.[0] ?? null
 }
