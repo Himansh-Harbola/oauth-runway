@@ -65,6 +65,8 @@ const STAYS = /\b(?:cannot|can['’]t|can ?not|may not|not) (?:be )?(?:shar|inst
 export const reachesUnlisted = (quote: string) => UNLISTED.test(quote) && CUSTOMERS.test(quote) && !STAYS.test(quote) && !AT_HOME.test(quote)
 const DECISIVE: Question[] = ['pre_review_access', 'limits_before_review', 'review_trigger', 'review_time', 'review_steps', 'eligibility', 'irreversible', 'redirect_rules', 'ai_rules', 'cost']
 
+/** "Your app needs to be verified. Contact us via chat." The second sentence says what to do about the first, so the two are pointed out together. */
+const THEN = /^(?:please |then |just |simply )?(?:contact|e-?mail|write to|reach out|get in touch|make sure|be sure|submit|apply|fill (?:in|out)|select|choose|send|ask|request|open a ticket|you can (?:apply|submit|request|contact|ask))\b/i
 /** The passages of a page that state a condition, best first in choosing and in page order in the answer. A list stays with the line that introduces it. */
 export function conditions(text: string, most = 30): string[] {
   const lines = text.split('\n').map(l => l.replace(/\s+/g, ' ').trim()), found: { text: string; at: number; worth: number }[] = []
@@ -76,7 +78,12 @@ export function conditions(text: string, most = 30): string[] {
       for (; k < lines.length && k <= i + 16; k++) { if (/:$/.test(lines[k]) || block.length + lines[k].length > 1500) break; if (lines[k]) block += `\n${lines[k]}` }
       if (block !== lines[i]) { found.push({ text: block, at: i, worth: 4 }); i = k - 1; continue }
     }
-    for (const s of lines[i].split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)) if (s.length >= 25 && s.length <= 700 && !s.endsWith('?') && worth(s) >= 2) found.push({ text: s, at: i, worth: worth(s) })
+    const said = lines[i].split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)
+    said.forEach((s, k) => {
+      if (s.length < 25 || s.length > 700 || s.endsWith('?') || worth(s) < 2) return
+      const then = said[k + 1] ?? ''
+      found.push({ text: THEN.test(then) && s.length + then.length < 700 ? `${s} ${then}` : s, at: i, worth: worth(s) })
+    })
   }
   const seen = new Set<string>()
   return found.filter(f => !seen.has(f.text) && !!seen.add(f.text)).sort((a, b) => b.worth - a.worth).slice(0, most).sort((a, b) => a.at - b.at).map(f => f.text)

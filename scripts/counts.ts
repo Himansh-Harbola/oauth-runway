@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { CATALOG } from '../lib/catalog.ts'
 import type { Guide } from '../lib/schema.ts'
@@ -41,7 +41,9 @@ export function count() {
   }
   const added = second.flatMap(r => r.added), left = second.flatMap(r => r.left), deciding = new Set(all.flatMap(g => g.computed?.routes.flatMap(r => r.because) ?? []))
   const trials = table('trials.md', 'Five apps nobody prepared').map(([app, read, found, kept, , , , grade, fault]) => ({ app, read: Number(read), found: Number(found), kept: Number(kept), grade: Number(grade), fault }))
-  const real = table('trials.md', 'The first runs with a real model').map(([, run, seconds, kept, answers, grade, fault]) => ({ app: run.split(', ')[0], at: run.split(', ')[1], seconds: Number(seconds), kept: Number(kept), wrong: /\bwrong\b/i.test(answers), grade: Number(grade), fault }))
+  // "Not known, though the pages say it" is not a wrong answer, and it is counted. "None": the run ended without a guide.
+  const real = table('trials.md', 'The first runs with a real model').map(([run, app, seconds, kept, answers, grade, fault]) => ({ app: app.split(', ')[0], at: app.split(', ')[1], file: /\((real-runs\/[^)]+)\)/.exec(run)?.[1] ?? '', seconds: Number(seconds), kept: Number(kept), wrong: /\bwrong\b/i.test(answers), open: !/\bwrong\b/i.test(answers) && /\bthough\b/i.test(answers), none: /^None\b/.test(answers), grade: Number(grade), fault }))
+  if (real.some(r => !r.file || !existsSync(at(`docs/${r.file}`)) || !(r.grade > 0))) throw new Error('docs/trials.md: every real run needs a grade and a link to its file in docs/real-runs')
   const graded = table('trials.md', 'The guides on this site that the agent made').map(([app, kept, first, now, right, mostly, wrong, fault]) => ({ app, kept: Number(kept), first: first === 'new' ? null : Number(first), grade: Number(now), right: Number(right), mostly: Number(mostly), wrong: Number(wrong), fault }))
   const made = guides().filter(g => g.status !== 'library')
   // Every guide on the site that the agent made has its grade, for the facts it has now.
@@ -68,7 +70,7 @@ export function count() {
     outdated: named(table('corrections.md', 'Advice you may still find that is no longer true'), 'provider', 'old', 'now', 'where').map(({ where, ...r }) => ({ ...r, url: /\((https:[^)]+)\)/.exec(where)?.[1] ?? '' })),
     mistakes: named(table('corrections.md', 'Our own mistakes'), 'had', 'truth', 'how'),
     trials: { read: sum(trials.map(t => t.read)), found: sum(trials.map(t => t.found)), kept: sum(trials.map(t => t.kept)), rows: trials, ruleFaults: named(table('trials.md', 'The writing step alone', 1), 'fault', 'fix'),
-      real: { rows: real, apps: new Set(real.map(r => r.app)).size, from: Math.min(...real.map(r => r.seconds)), to: Math.max(...real.map(r => r.seconds)), wrong: real.filter(r => r.wrong).length },
+      real: { rows: real, apps: new Set(real.map(r => r.app)).size, from: Math.min(...real.map(r => r.seconds)), to: Math.max(...real.map(r => r.seconds)), wrong: real.filter(r => r.wrong).length, open: real.filter(r => r.open).length, none: real.filter(r => r.none).length },
       graded: { rows: graded, answers: sum(graded.map(r => r.right + r.mostly + r.wrong)), right: sum(graded.map(r => r.right)), mostly: sum(graded.map(r => r.mostly)), wrong: sum(graded.map(r => r.wrong)) },
       timed: { rows: timed, from: Math.min(...timed.map(r => r.seconds)), to: Math.max(...timed.map(r => r.seconds)), answers: sum(timed.map(r => r.right + r.mostly + r.wrong)), right: sum(timed.map(r => r.right)), mostly: sum(timed.map(r => r.mostly)), wrong: sum(timed.map(r => r.wrong)) } },
     checks: { known, typed, sample: { statements: sample.length, right: sample.filter(r => r.startsWith('True')).length, incomplete: sample.filter(r => r.startsWith('Incomplete')).length, wrong: sample.filter(r => r.startsWith('Wrong')).length } },

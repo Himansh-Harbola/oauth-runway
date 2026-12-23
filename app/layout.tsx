@@ -15,7 +15,8 @@ export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // The attribute tells Next to jump, not glide, when a page opens. Without it a new page came to rest in its middle.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: KEEP_LOOK }} /></head>
       <body>
         <a className="skip" href="#content">Skip to content</a>

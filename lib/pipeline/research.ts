@@ -10,6 +10,7 @@ import { Guide, type Claim, type DraftRoutes, type DraftSteps, type Observation 
 import type { SearchService } from '../search.ts'
 import type { Removed } from '../guard.ts'
 import { makerOf } from '../products.ts'
+import { routesMissing } from '../prompts.ts'
 import { canThink, emptyCoverage, noteSearches, restOver, stage, type ReadPage, type Run } from './context.ts'
 import { discover } from './discover.ts'
 import { byRules, findFacts, readAgain, type Facts, type Rejected } from './facts.ts'
@@ -93,6 +94,8 @@ export async function research(job: Job, tools: Tools): Promise<Result> {
       const input = { catalog: job.app ? `${job.app.name}: ${job.app.auth.join(', ')}${job.app.managed ? '; Composio offers a managed app' : ''}` : 'not in the catalog', observations: so_far.observations, claims: so_far.claims }
       so_far.routes = await writeRoutes(run, input)
       if (!so_far.routes) return
+      const settled = outcomeOf(so_far.routes, so_far.claims, hint)
+      if (settled.outcome === 'own_app' && !so_far.routes.routes.length) so_far.routes = await writeRoutes(run, input, routesMissing(so_far.routes.outcome, settled.outcomeClaimIds)) ?? so_far.routes
       const written = await writeSteps(run, input, so_far.routes, outcomeOf(so_far.routes, so_far.claims, hint).outcome)
       Object.assign(so_far, written)
     })

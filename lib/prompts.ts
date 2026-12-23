@@ -1,4 +1,4 @@
-import { QUESTIONS, STEP_OWNER, WORK_MINUTES, type Claim, type DraftRoutes, type Observation, type Question } from './schema.ts'
+import { QUESTIONS, STEP_OWNER, WORK_MINUTES, type Claim, type DraftRoutes, type Observation, type Outcome, type Question } from './schema.ts'
 import { reachesUnlisted } from './words.ts'
 
 /** The words sent to the model. Page text is always data inside a boundary that is random for every run. */
@@ -326,6 +326,14 @@ own product. It does not mean being found in the provider's store.
 - Some providers approve a partner or a plan before they hand out the keys. Each such approval with a published time is
   a stage of the wait: its claim belongs in waitStageClaimIds of every route that goes through it.${ways.length ? `\n- These claims speak about apps without a listing: ${ways.join(', ')}.` : ''}`
 }
+
+/** Asked once more when the first answer had no routes, though checked facts show an OAuth app. "The API only supports client credentials" stood under "your own account", and a small model took it for the whole provider. */
+export const routesMissing = (said: Outcome, ids: string[]): string => `
+
+You answered this once already, with the outcome "${said}" and without a single route. That cannot stand: ${ids.length ? `the claims ${ids.join(', ')} show` : `Composio's catalog shows`}
+that developers make an OAuth app here. A sentence such as "only supports client credentials" often speaks of the
+developer's own account alone. The outcome is "own_app". Return one route for each of "me", "pilot" and "everyone". Where
+the claims do not settle a route, say "unclear" in its fields.`
 
 /** The same for the steps. There were too few, and the list for customers began after the app existed. */
 export const MORE_CARE = `

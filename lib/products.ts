@@ -5,6 +5,9 @@ import type { Claim, Guide } from './schema.ts'
 const COMMON = /^(?:apps?|apis?|the|and|for|with|platforms?|developers?|accounts?|integrations?)$/
 const words = (text: string) => comparable(text).split(' ').filter(w => w.length > 2 && !COMMON.test(w)).map(w => w.replace(/s$/, ''))
 
+/** The sentence itself names the product that it is about, so the label is more than a small model's guess. */
+export const namesItsProduct = (c: Pick<Claim, 'product' | 'quote'>) => { const quote = comparable(c.quote); return !!c.product && words(c.product).some(w => quote.includes(w)) }
+
 /** Everything the provider is called: Threads belongs to Meta, and "Meta Horizon Store" is still another product. */
 export const makerOf = (app: Pick<Guide['app'], 'name' | 'officialSites'>) => [app.name, ...app.officialSites.map(s => s.site.split('.')[0])].join(' ')
 

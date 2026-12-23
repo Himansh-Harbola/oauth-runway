@@ -1,3 +1,4 @@
+import { namesItsProduct } from './products.ts'
 import { AUDIENCES, WORK_MINUTES, type Audience, type Claim, type Coverage, type DraftRoute, type Gate, type Level, type Observation, type Question, type SourceKind, type WorkItem } from './schema.ts'
 
 /** Difficulty, waits and work. Computed here from checked facts, never by a model. */
@@ -52,6 +53,9 @@ const afterwards = (c: Claim) => c.question === 'review_trigger' && (/\b(?:alrea
 /** "We may change the requirements at any time" is in every set of terms and asks for nothing. */
 const RESERVES = /\b(?:may|can|reserves? the right to)\b[^.]{0,80}\b(?:modify|amend|change|update|revise)\b[^.]{0,220}\b(?:any ?time|sole discretion|without (?:prior )?notice)\b/i
 const reserves = (c: Claim) => c.statement.split(/(?<=[.!?])\s+/).every(s => RESERVES.test(s))
+/** "Upon our request, you will give us a demo account to review your integration" is a duty for later. Nobody waits for it. "Access is available upon request" is a gate and stays one. */
+const onRequest = (c: Claim) => c.question === 'review_trigger' && /\b(?:up)?on (?:(?:our|their|its|\p{L}+['’]s) )?(?:reasonable |written )?request\b/iu.test(c.statement)
+  && /\b(?:you|developers?|partners?) (?:must|will|shall|should|agree to|need to|are required to)\b[^.]{0,30}\b(?:provide|give|supply|send|certify|show|demonstrate|share|grant|allow|let)\b/iu.test(c.statement) && !/\b(?:before|until|unless|prior to)\b/i.test(c.statement)
 /** A company's own administrator saying yes is a gate at that company, not a review by the provider. */
 const byAdmin = (c: Claim) => c.question !== 'review_steps' && c.question !== 'review_time' && !/\b(?:review|verif)\w*/i.test(c.statement)
   && /\b(?:admin\w*|(?:workspace|organi[sz]ation|account|team|company) owners?)\b[^.]{0,60}\bapprov\w*|\b(?:approv|enabl|authori[sz])\w*\b[^.]{0,30}\b(?:by|from)\b[^.]{0,40}\badmin\w*/i.test(c.statement)
@@ -65,11 +69,15 @@ const onlyFields = (c: Claim) => c.question === 'pre_review_access' && !/\b(?:ap
 const APPROVAL = /\b(?:requires?|needs?|must|subject to|only after|until|without)\b[^.]{0,80}\b(?:approv\w*|review(?:ed)?|certif\w*)\b|\b(?:approval|review|certification)\b[^.]{0,60}\b(?:is|are) (?:required|needed|necessary|mandatory)\b/i
 const asksApproval = (c: Claim) => (c.question === 'prerequisites' || c.question === 'create_app') && c.polarity === 'asserts' && !byAdmin(c) && !reserves(c) && APPROVAL.test(c.statement)
 
+/** "Where many different users need to authenticate": the page has other people's accounts in mind. */
+const OTHER_PEOPLE = /\b(?:3rd|third)[- ]part(?:y|ies)\b|\b(?:other|outside|external|additional|many|multiple|different|any|your)\s(?:\p{L}+\s){0,2}?(?:users?|people|accounts?|customers?|clients?|workspaces?|organi[sz]ations?|companies|teams?|merchants?|stores?|members?)\b|\bcustomers?\b|\banyone\b/iu
+const speaksOfOthers = (c: Claim) => c.polarity === 'asserts' && c.audience !== 'me' && OTHER_PEOPLE.test(c.quote)
+
 const REVIEW: Question[] = ['review_trigger', 'review_steps', 'review_time']
 /** Says people can connect with no review. */
 const opens = (c: Claim) => (c.question === 'pre_review_access' && c.access === 'before_review') || c.question === 'limits_before_review' || (c.question === 'review_trigger' && c.polarity === 'denies') || byItself(c) || !!threshold(c)
 /** Says a review stands in the way of this audience. */
-const holdsBack = (c: Claim, audience: Audience) => !afterwards(c) && !reserves(c) && !byAdmin(c) && !byItself(c) && !onlyFields(c) && (audience === 'everyone' || !threshold(c)) && ((REVIEW.includes(c.question) && c.polarity === 'asserts') || (c.question === 'pre_review_access' && (c.access === 'after_review' || c.access === 'closed')))
+const holdsBack = (c: Claim, audience: Audience) => !afterwards(c) && !reserves(c) && !onRequest(c) && !byAdmin(c) && !byItself(c) && !onlyFields(c) && (audience === 'everyone' || !threshold(c)) && ((REVIEW.includes(c.question) && c.polarity === 'asserts') || (c.question === 'pre_review_access' && (c.access === 'after_review' || c.access === 'closed')))
 const demands = (c: Claim, audience: Audience) => holdsBack(c, audience) || (c.question === 'eligibility' && c.polarity === 'asserts')
 
 const PEOPLE = ['user', 'workspace', 'install', 'connection']
@@ -151,7 +159,10 @@ function decide(route: DraftRoute, facts: Facts, coverage: Searched): { level: L
   const known = route.exists === 'yes' && route.creation !== 'unclear'
   // One unread page on reviews leaves the door open for outsiders. For your own account it does not, once the provider's rules on reviews were read elsewhere and none of them speaks of it.
   const readEnough = !coverage.unreadReviewPage || (!outside && [...facts.claims.values()].some(c => firm(c) && c.question === 'review_trigger'))
-  if (known && !unplaced.length && coverage.createAppSourced && coverage.reviewSearchSucceeded && readEnough) return { level: 'no_review_found', because: [] }
+  // "Unless we approve your Reseller Tools implementation": the sentence names another program, and the writer read it and said that this route needs no review. That proves nothing, so it never becomes "no review". But it leaves no question open here either,
+  // as long as a page has shown that this route is meant for other people's accounts at all.
+  const strange = (c: Claim) => route.review === 'not_needed' && c.question === 'review_trigger' && !!facts.other?.has(c.id) && !cited.includes(c) && namesItsProduct(c) && (!outside || cited.some(speaksOfOthers))
+  if (known && unplaced.every(strange) && coverage.createAppSourced && coverage.reviewSearchSucceeded && readEnough) return { level: 'no_review_found', because: [] }
   return { level: 'unclear', because: [] }
 }
 

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { checkClaim, findQuote } from '../check.ts'
 import { comparable } from '../normalize.ts'
-import { kindOf, sourceOf } from '../official.ts'
+import { kindOf, siteOf, sourceOf, type OfficialSites } from '../official.ts'
 import { leftAloneSince } from '../pages.ts'
 import { extractPrompt, judgePrompt, markedPrompt } from '../prompts.ts'
 import { repair, repairList } from '../repair.ts'
@@ -90,7 +90,8 @@ const ONLY_THEN = new RegExp(`\\b(?:apps?|applications?|integrations?)\\s(?:\\p{
 /** "Until it is approved, only 25 other users can connect" lets 25 in today. */
 const CAPPED = /\b(?:up to|only|at most|max(?:imum)?|limit(?:ed)? (?:to|of))\b[^.]{0,30}?\d/i
 const saysAfterwards = (raw: Pick<RawClaim, 'question' | 'quote'>) => raw.question === 'pre_review_access' && OTHERS.test(raw.quote) && ONLY_THEN.test(raw.quote) && !CAPPED.test(raw.quote)
-export const verifiedFirst = <T extends Pick<RawClaim, 'question' | 'access' | 'quote' | 'audience'>>(raw: T): T => raw.access === null && saysAfterwards(raw) ? { ...raw, access: 'after_review', audience: raw.audience === 'everyone' ? 'everyone' : 'pilot' } : raw
+/** The first customer is somebody else too, so the rule begins there. Only a sentence about a public listing speaks of everyone. */
+export const verifiedFirst = <T extends Pick<RawClaim, 'question' | 'access' | 'quote' | 'audience'>>(raw: T): T => raw.access !== 'before_review' && raw.access !== 'closed' && saysAfterwards(raw) ? { ...raw, access: 'after_review', audience: raw.audience === 'everyone' && LISTING.test(raw.quote) ? 'everyone' : 'pilot' } : raw
 /** Stars and comments of customers are called reviews too. "After 5 reviews your rating is shown" is not about getting an app approved. */
 const RATINGS = /\bratings?\b|\b(?:leave|write|positive|negative|customer|user|poor|good|\d+)\s(?:an?\s)?(?:app\s)?reviews?\b/i, ABOUT_REVIEW: Question[] = ['review_trigger', 'review_steps', 'review_time', 'limits_before_review', 'pre_review_access']
 export const aboutRatings = (raw: Pick<RawClaim, 'question' | 'quote'>) => ABOUT_REVIEW.includes(raw.question) && RATINGS.test(raw.quote) && !/\b(?:approv|submi|reject)/i.test(raw.quote)
@@ -99,11 +100,19 @@ export const aboutRatings = (raw: Pick<RawClaim, 'question' | 'quote'>) => ABOUT
 const A_RULE = /\b(?:must|shall|should|not|never|only|cannot|prohibit\w*|forbid\w*|restrict\w*|requir\w*|permission|permitted|consent|without|agree\w*|responsib\w*|disclos\w*|allowed|compl(?:y|iance)|need)\b|n[’']t\b/i
 const noRule = (raw: Pick<RawClaim, 'question' | 'quote'>) => raw.question === 'ai_rules' && !A_RULE.test(raw.quote)
 
+/** "Enter the Redirect URI as https://api.other-platform.com/callbacks" is right for that platform's customers. Whoever enters it here gets a sign-in that Composio cannot finish, and an app that trusts a stranger's address. */
+const BACK_TO = /https?:\/\/[^\s"'`<>()[\]\\]+/g, MADE_UP = /your|example|sample|demo|acme|ngrok|tunnel|domain|company|website|(?:^|[.-])(?:my|our|some|app|site|test|client|partner)(?:[.-]|app|site)|\.(?:test|invalid)$/i
+export const goesElsewhere = (raw: Pick<RawClaim, 'quote' | 'statement'>, sites: OfficialSites) => /callback|redirect/i.test(`${raw.quote} ${raw.statement}`) && (`${raw.quote} ${raw.statement}`.match(BACK_TO) ?? []).some(url => {
+  if (!siteOf(url) || sourceOf(url, sites) !== 'reported') return false
+  const { hostname, pathname } = new URL(url)
+  return /callback|redirect|oauth|auth/i.test(pathname) && !MADE_UP.test(hostname)
+})
+
 /** Keeps what the pages really say. A quote found on another page of the batch moves there. `had`: facts from an earlier reading of the same pages. */
 export function check(run: Run, raws: RawClaim[], pages: ReadPage[], had: Claim[] = []): Facts {
   const claims: Claim[] = [], rejected: Rejected[] = [], count = new Map<string, number>(), seen = new Set(had.map(c => `${c.question}|${comparable(c.quote)}`))
   for (const c of had) { const [page, n] = c.id.split('.'); count.set(page, Math.max(count.get(page) ?? 0, Number(n))) }
-  for (const raw of raws.filter(r => !aboutRatings(r) && !noRule(r)).map(r => outside(verifiedFirst(entering(triggers(filed(reaching(figured(labelled(r)))))))))) {
+  for (const raw of raws.filter(r => !aboutRatings(r) && !noRule(r) && !goesElsewhere(r, run.subject.sites)).map(r => outside(verifiedFirst(entering(triggers(filed(reaching(figured(labelled(r)))))))))) {
     const named = pages.find(p => p.id === raw.pageId)
     let reason = named ? checkClaim(raw, named.text) : 'quote_not_on_page', page = named
     if (reason === 'quote_not_on_page') { const other = pages.find(p => p !== named && checkClaim(raw, p.text) === null); if (other) { page = other; reason = null } }

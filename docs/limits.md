@@ -5,7 +5,7 @@ What this site does not know, cannot do, or has not proved.
 ## What nobody has done yet
 
 - **The library was not written through a model API.** Claude agents answered the product's own prompts from files. The answers are saved in `recordings/library/`. Most of the trials used smaller Claude models in the same way.
-- **Real runs are new and few.** The first ones ran on the evening of 23 December 2026, with a free Gemini key. [trials.md](trials.md) lists all of them. They show that a run works and how long it took that evening. They do not show how often one fails. Nobody has tried a paid Gemini key or a Claude key.
+- **Real runs are new and few.** All of them ran on the evening of 23 December 2026, with a free Gemini key. [trials.md](trials.md) lists every one, with its grade and what the agent wrote. They show what goes wrong. They are too few to say how often. Nobody has tried a paid Gemini key or a Claude key.
 - **The library is not a sample of what a live run gives.** Its facts were collected over hours by two large models and challenged. A live run has four and a half minutes at most and uses smaller models. [trials.md](trials.md) has the grades for unprepared apps.
 - **No person has read the facts.** Until someone does and enters a date, every guide says so. Some facts have been read by one model only. [corrections.md](corrections.md) names them.
 - **Nothing was tested past a consent screen.** No token, no administrator's approval, no publishing, no review. [setup-attempts.md](setup-attempts.md) has the list.
@@ -33,6 +33,17 @@ What this site does not know, cannot do, or has not proved.
 - It has to end within 270 seconds. [trials.md](trials.md) has the times of the real runs, and of the older ones with a calculated clock.
 - It is only as good as the pages that its searches return. For Salesforce the pages with the answer never came up, and a longer reading did not help. Typing the address of such a page starts the agent on that site.
 - The prompts and the word rules are in English. We have not tried a provider whose pages are in another language.
+
+## What real runs still get wrong
+
+The same kinds of faults came up again and again in [the real runs](trials.md#the-first-runs-with-a-real-model). Many are caught by code now. These are left:
+
+- **What a kind of app cannot do.** Many providers have several kinds of apps. The guide names the right kind and often leaves out its limits.
+- **Which comes first, the approval or the keys.** Some providers give out keys only after a review, and the guide can put them earlier. The question for small models now asks for this order. No new run has tested it.
+- **Two ways to sign in.** Some providers have a second way for the developer's own account, such as client credentials. Its steps can end up in the list for customers.
+- **Which plan includes the API.** Prices stand in tables, and the agent sees a table as plain text. It can miss that the free plan has no API.
+- **Facts about other products.** When a provider makes many things, facts about them fill the list. "A review takes 2 to 4 minutes" was about a tool that reviews code.
+- **Open answers.** When the page with the rule does not come up, or the small model passes over it, the guide says "Not known". The provider's pages may still have the answer.
 
 ## What a free Gemini key allows
 

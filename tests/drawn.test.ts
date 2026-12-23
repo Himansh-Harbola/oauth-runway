@@ -7,12 +7,14 @@ import { waitOf } from '../lib/levels.ts'
 import { guideMarkdown } from '../lib/markdown.ts'
 import { linksIn } from '../lib/pages.ts'
 import { rank } from '../lib/pipeline/discover.ts'
-import { verifiedFirst } from '../lib/pipeline/facts.ts'
+import { OfficialSites } from '../lib/official.ts'
+import { goesElsewhere, verifiedFirst } from '../lib/pipeline/facts.ts'
 import { fromTheStart } from '../lib/pipeline/write.ts'
 import { withoutIds } from '../lib/repair.ts'
 import type { Claim, DraftRoutes, DraftSteps, Guide } from '../lib/schema.ts'
 import { markdownToText } from '../lib/text.ts'
 import { viewOf } from '../lib/view.ts'
+import { conditions } from '../lib/words.ts'
 import { claim, facts, route, searched } from './make.ts'
 
 /** What the twelfth real run showed. A script had drawn the app by chance, Aircall, and only the two smallest models answered. */
@@ -79,8 +81,9 @@ describe('a tag in a Markdown page', () => {
 describe('"your app needs to be verified"', () => {
   const said = (quote: string, over: Partial<Claim> = {}) => verifiedFirst(claim('v', { question: 'pre_review_access', audience: 'pilot', access: null, statement: quote, quote, ...over }))
   it.each(['To be able to connect to 3rd party account, your app needs to be verified.', 'Your integration must be approved before other companies can install it.', "Until your app has been reviewed, you won't be able to authenticate any additional athletes to your app."])('lets others in only afterwards: %s', quote => {
-    expect(said(quote)).toMatchObject({ access: 'after_review', audience: 'pilot' }); expect(said(quote, { audience: 'me' }).audience).toBe('pilot'); expect(said(quote, { audience: 'everyone' }).audience).toBe('everyone')
+    expect(said(quote)).toMatchObject({ access: 'after_review', audience: 'pilot' }); expect(said(quote, { audience: 'me' }).audience).toBe('pilot'); expect(said(quote, { audience: 'everyone' }).audience).toBe('pilot')
   })
+  it('speaks of everyone when it is about a public listing', () => expect(said('Your app must be approved before other users can find it in the marketplace.', { audience: 'everyone' })).toMatchObject({ access: 'after_review', audience: 'everyone' }))
   it.each(['Until your app is approved, only 25 other users can connect to it.', 'Your domain must be verified by a customer.', 'Before an app is approved and published, it remains in a private state.', 'External users cannot authorize the app until it is set to Live.', 'Other users can install your app with a link.'])('and another sentence stays as it was: %s', quote => expect(said(quote).access).toBeNull())
   it('is the answer for customers and for everyone, and leaves your own account alone', () => {
     const rule = said('To be able to connect to 3rd party account, your app needs to be verified.'), needs = (audience: 'pilot' | 'everyone') => route({ audience, creation: 'unclear', review: 'needed_before_outside_users', reviewClaimIds: ['v'] })
@@ -101,8 +104,42 @@ describe('what else the two runs showed', () => {
     const sites = { ownsSection: () => false, standing: () => 'confirmed' } as never, hit = (url: string) => ({ url, title: 'Quillbox app review', excerpt: 'Quillbox reviews every OAuth app.' })
     expect(rank({ subject: { name: 'Quillbox', site: 'quillbox.com', sites, docs: 'quillbox.com' } }, ['https://help.quillbox.com/docs/docs-fr/api', 'https://help.quillbox.com/docs-ja/api', 'https://help.quillbox.com/docs/api', 'https://help.quillbox.com/docs-api/it'].map(hit)).map(c => c.url).sort()).toEqual(['https://help.quillbox.com/docs-api/it', 'https://help.quillbox.com/docs/api'])
   })
+  it('an instruction right after a rule is pointed out with it', () => {
+    const page = 'Your app can now connect to your own account. To connect to another account, your app needs to be verified. Contact us via chat or by mail.\n\nEvery app must pass a review before it is listed. Our team is spread over nine countries.'
+    expect(conditions(page)).toEqual(['To connect to another account, your app needs to be verified. Contact us via chat or by mail.', 'Every app must pass a review before it is listed.'])
+  })
   it('a price that the writer left out counts only when it is the price of an app, an account or the API', () => {
     const slack = library().get('slack')!, price = (id: string, statement: string) => claim(id, { question: 'cost', statement, quote: statement }), guide = { ...slack, claims: [...slack.claims.filter(c => c.question !== 'cost'), price('deep', 'Deep Review costs 1 credit ($1) per pull request.'), price('plan', 'The API needs the Pro plan, $30 a month.')] } as unknown as Guide
     expect(viewOf(guide).costs.map(c => c.proof[0])).toEqual(['plan'])
+  })
+})
+
+/** The first run on the public site, Acuity Scheduling: a page of another integration platform named its own callback address, and step 3 told the reader to enter it. */
+describe('the callback address of another product', () => {
+  const own = new OfficialSites('quillbox.com'), said = (quote: string) => goesElsewhere({ quote, statement: 'You must register a redirect URI.' }, own)
+  it.each(['Callback URIs: Enter the Redirect URI as https://api.withplatform.com/callbacks/v1/oauth', 'Set the callback URL to `https://unify.otherhub.com/vault/callback`.', 'In Postman, use https://oauth.pstmn.io/v1/callback as the callback URL.'])('is no fact for this reader: %s', quote => expect(said(quote)).toBe(true))
+  it.each(['The redirect URI may be http://localhost:3000/callback or http://127.0.0.1:8000/callback.', 'For example https://your-app.com/oauth/callback', 'We use https://my-weather-app-custom-url.ngrok.io/oauth/callback as the redirect URI.', 'Send users to https://dashboard.quillbox.com/oauth/authorize?redirect_uri=YOURS', 'The redirect URI https://backend.composio.dev/api/v3/toolkits/auth/callback works.', 'Redirect URIs must use [TLS](https://developer.mozilla.org/en-US/docs/Glossary/TLS).', 'Redirect URIs must match exactly.'])('and these stay: %s', quote => expect(said(quote)).toBe(false))
+})
+
+/** The same run had the right facts, and all three answers were "not enough evidence": reviews of two other programs stood unexplained beside them. */
+describe('a review of another program', () => {
+  const sentence = (id: string, quote: string, over: Partial<Claim> = {}) => claim(id, { quote, statement: quote, product: 'OAuth2 client', audience: 'all', ...over })
+  const many = sentence('many', 'OAuth2 is recommended if many different users on Quillbox need to authenticate.', { question: 'auth_type' }), made = sentence('made', 'Register an OAuth2 client to get started.', { question: 'create_app' })
+  const reseller = sentence('reseller', 'Unless and until we approve your Reseller Tools implementation, you may not publicize your participation in our Reseller Program.', { question: 'review_trigger', audience: 'everyone', product: 'Reseller Program' })
+  const demo = sentence('demo', 'Promptly upon our request, you will provide us with a Demo Account to test your integration and otherwise review your participation.', { question: 'review_trigger', audience: 'me', product: 'Developer Products' })
+  const levels = (claims: Claim[], over: Partial<DraftRoutes['routes'][number]> = {}) => { const way = (audience: 'me' | 'pilot' | 'everyone') => route({ audience, review: 'not_needed', accessClaimIds: [claims[0].id], reviewClaimIds: [], ...over })
+    return compute({ routes: { outcome: 'own_app', outcomeClaimIds: [], fork: null, routes: [way('me'), way('pilot'), way('everyone')], otherRoutes: [], startEarly: [], clockNotes: [], conflicts: [] } as unknown as DraftRoutes, steps: null }, claims, [], searched, [], undefined, 'Quillbox').routes.map(r => r.level) }
+  it('leaves the answer at "no review found", and never makes it "no review"', () => expect(levels([many, made, reseller, demo])).toEqual(['no_review_found', 'no_review_found', 'no_review_found']))
+  it('keeps the answer open when no cited page speaks of other people', () => expect(levels([made, reseller])).toEqual(['no_review_found', 'no_review_found', 'unclear']))
+  it('keeps it open when the sentence names no other program, or when the writer was not sure', () => {
+    expect(levels([many, made, { ...reseller, quote: 'Unless and until we approve it, you may not publish your implementation.' }])[2]).toBe('unclear'); expect(levels([many, made, reseller], { review: 'unclear' })[2]).toBe('unclear')
+  })
+  it('a duty on request stops nobody, and access on request does', () => {
+    expect(levels([made, demo])).toEqual(['no_review_found', 'no_review_found', 'no_review_found'])
+    for (const quote of ['Access to the OAuth API is available upon request after we approve your app.', 'You must send a review request before others can connect.']) expect(levels([made, sentence('gate', quote, { question: 'review_trigger' })])[2]).toBe('unclear')
+  })
+  it('Composio\'s other way in is offered for your own account when it takes a user name and key', () => {
+    const slack = library().get('slack')!, basic = viewOf({ ...slack, app: { ...slack.app, composio: { ...slack.app.composio!, managed: false, mcpTwin: null, auth: ['OAUTH2', 'BASIC'] } } })
+    expect(basic.shortcuts.map(s => s.title)).toEqual(['Your own account, without an OAuth app']); expect(basic.shortcuts[0].text).toContain('should not have to hand theirs over')
   })
 })

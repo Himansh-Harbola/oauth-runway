@@ -37,13 +37,13 @@ npm run dev
 # open http://127.0.0.1:3000
 ```
 
-Without any key you get the library with 543 facts and their quotes, a first answer for 2,580 apps from a copy of Composio's catalog, nine recorded runs, and live runs that list raw findings instead of writing a guide. `npm test` needs no key either. A few tests open public pages; `OFFLINE=1` skips them.
+Without any key you get the library with 543 facts and their quotes, a first answer for 2,580 apps from a copy of Composio's catalog, nine recorded runs, and live runs that list raw findings instead of writing a guide. `npm test` needs no key either. `OFFLINE=1` skips the few tests that open public pages.
 
 For full live guides, copy `.env.example` to `.env`:
 
 | Key | What it adds |
 |---|---|
-| `GEMINI_API_KEY`, or Claude (below) | Live runs write a full guide. With both, one takes over when the other is over its limit |
+| `GEMINI_API_KEY`, or Claude (below) | Live runs write a full guide. With both, one covers for the other |
 | `TAVILY_API_KEY` | Search that keeps working. The services without a key refuse after about 100 calls an hour |
 | `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, or the `KV_REST_API_` pair that Vercel sets | Live guides survive on a host. On a laptop they are files in `.data` |
 
@@ -53,7 +53,7 @@ For Claude:
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
-After `ant auth login`, also set `LLM_PROVIDER=anthropic`. The site notices a key by itself, but not a sign-in. `npm run keys` tests every key with a few small questions, 13 for Gemini, which uses a little of a free key's day.
+After `ant auth login`, also set `LLM_PROVIDER=anthropic`. `npm run keys` tests every key with a few small questions.
 
 To put it online: [docs/put-it-online.md](docs/put-it-online.md).
 
@@ -90,7 +90,7 @@ What we turned down, and why these ten apps: [docs/decisions.md](docs/decisions.
 - **Setup attempts at 4 providers:** Notion and Linear by script, GitHub and Google through their forms. We never went past a consent screen, so no token, no administrator's approval and no review was tested. [docs/setup-attempts.md](docs/setup-attempts.md)
 - **The library:** a second model opened the page behind 435 of the 543 facts and tried to prove them wrong. 68 facts were changed. 108 were read by one model only: 94 that were added while checking, and 14 that the second model did not open. None of them decides an answer.
 - **A last sample** of 19 statements from all ten guides against that evening's pages: 12 true, 7 incomplete, 0 wrong. The seven gaps are closed. The biggest: from February 1, 2027 external AI agents must use Google's own servers for Gmail.
-- **8 real runs with a free Gemini key**, on four apps nobody had prepared: 3 to 6.5 out of 10. All ended with a guide, after 96 to 227 seconds, and 5 of the 8 were wrong for one group of users. Before that, 22 guides that the agent made from files got 4 to 8.5 out of 10. Who graded, and how: [docs/trials.md](docs/trials.md)
+- **15 real runs with a free Gemini key**, on nine apps without a guide here: 2 to 6.5 out of 10, after 96 to 227 seconds. 5 of the 15 were wrong for one group of users, and 4 more left an answer open that the provider's pages give. One of these ended without a guide. Three apps, drawn by chance, got 5, 3.5 and 3. Before that, 22 guides that the agent made from files got 4 to 8.5 out of 10. Who graded, and how: [docs/trials.md](docs/trials.md)
 - **Corrected:** 14 pieces of advice that are still around and no longer true, and 24 mistakes of our own. [docs/corrections.md](docs/corrections.md)
 - **Open:** 34 questions about the ten providers. Each guide lists its own, with an email that asks them. And no person has read the facts yet.
 

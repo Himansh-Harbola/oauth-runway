@@ -1,6 +1,6 @@
 # Trials of the live agent
 
-What happens when a visitor types an app that nobody prepared? These are the trials we ran, with the grades and the faults. All of them ran on 23 December 2026.
+What happens when a visitor types an app that nobody prepared? These are the trials we ran, with the grades and the faults. All of them ran on 23 December 2026, by world time (UTC).
 
 ## Read this first
 
@@ -11,27 +11,42 @@ What happens when a visitor types an app that nobody prepared? These are the tri
 
 ## The first runs with a real model
 
-They ran in the evening, between 19:12 and 22:10 in India, with a free Gemini key and a free Tavily key. Nobody had written a guide for these apps. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest of the four. The grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages, not with all of them. The eighth was graded by a separate Opus 5.6 helper that had not worked on the engine and opened 14 pages.
+They ran between 19:08 and 00:55 in India, with a free Gemini key and a free Tavily key. None of the nine apps has a guide of ours. Strava and Twilio had been tried before, in the older trials below. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest.
+
+The first seven grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages. The last eight were graded by separate Opus 5.6 helpers that had not worked on the engine. They opened 14, 31, 27, 21, 27, 15, 8 and 20 pages.
+
+**The number of each run opens the result as the agent wrote it, faults included**, so you can check the grade.
 
 | Run | App | Seconds | Facts kept | The three answers | Grade | Biggest fault |
 |---|---|---|---|---|---|---|
-| 1 | Asana, 19:12 | 227 | 23 | Own account and everyone right. First customers wrong: "No review found" | 3 | Asana wants a review before anyone outside your organization connects, and the guide does not say so |
-| 2 | Asana, 20:49 | 157 | 84 | The same. First customers wrong again | 4 | The same. The steps for first customers leave out the review |
-| 3 | Pipedrive, 20:53 | 121 | 88 | Own account and first customers right. Everyone wrong: "Review first" | 4.5 | It never opened the page that says any company can install a private app from a link, and it took the waiting time from a forum post |
-| 4 | Eventbrite, 20:57 | 96 | 55 | "No review found" twice, which fits the pages. Everyone: "Unclear" | 5 | It took the optional listing in Eventbrite's marketplace for the way in |
-| 5 | Asana, 21:02 | 149 | 85 | All three right | 6.5 | It does not name everything the submission form asks for, such as the icon, the pictures and the privacy policy |
-| 6 | Pipedrive, 21:10 | 213 | 115 | Own account and first customers "Unclear", though the facts were there. Everyone wrong: "Review first" | 3 | Flash Lite wrote the steps, because the better models were used up or overloaded. The list for customers began after the app existed |
-| 7 | Pipedrive, 21:19 | 146 | 109 | Own account and first customers right. Everyone wrong: "Review first" | 5 | It treats the public listing as the only way to sell to everyone, and has no step for copying the secret |
-| 8 | Strava, 22:07 | 159 | 90 | All three right. First customers says "no review found", and Strava's own community site says that none is needed | 5.5 | It names the sign-in address for phones and the wrong page for making the app. It leaves out that Strava's API policy bans passing its API on through an integration platform or an MCP server |
+| [1](real-runs/1-asana.md) | Asana, 19:08 | 227 | 23 | Own account and everyone right. First customers wrong: "No review found" | 3 | Asana wants a review before anyone outside your organization connects, and the guide does not say so |
+| [2](real-runs/2-asana.md) | Asana, 20:49 | 157 | 84 | The same. First customers wrong again | 4 | The same. The steps for first customers leave out the review |
+| [3](real-runs/3-pipedrive.md) | Pipedrive, 20:53 | 121 | 88 | Own account and first customers right. Everyone wrong: "Review first" | 4.5 | It never opened the page that says any company can install a private app from a link, and it took the waiting time from a forum post |
+| [4](real-runs/4-eventbrite.md) | Eventbrite, 20:58 | 96 | 55 | "No review found" twice, which fits the pages. Everyone: "Unclear" | 5 | It took the optional listing in Eventbrite's marketplace for the way in |
+| [5](real-runs/5-asana.md) | Asana, 21:02 | 149 | 85 | All three right | 6.5 | It does not name everything the submission form asks for, such as the icon, the pictures and the privacy policy |
+| [6](real-runs/6-pipedrive.md) | Pipedrive, 21:10 | 213 | 115 | Own account and first customers "Unclear", though the facts were there. Everyone wrong: "Review first" | 3 | Flash Lite wrote the steps, because the better models were used up or overloaded. The list for customers began after the app existed |
+| [7](real-runs/7-pipedrive.md) | Pipedrive, 21:21 | 146 | 109 | Own account and first customers right. Everyone wrong: "Review first" | 5 | It treats the public listing as the only way to sell to everyone, and has no step for copying the secret |
+| [8](real-runs/8-strava.md) | Strava, 22:07 | 159 | 90 | All three right. First customers says "no review found", and Strava's own community site says that none is needed | 5.5 | It names the sign-in address for phones and the wrong page for making the app. It leaves out that Strava's API policy bans passing its API on through an integration platform or an MCP server |
+| [9](real-runs/9-twilio.md) | Twilio, 23:01 | 195 | 122 | Own account mostly right. First customers and everyone "Not known", though Twilio's pages say how | 3 | It never found Twilio Connect, the way in for customers, and led them through an app that works only in the developer's own account |
+| [10](real-runs/10-intercom.md) | Intercom, 23:44 | 116 | 100 | Own account and first customers right, everyone mostly right | 5 | For everyone it asks for the optional listing in Intercom's store and about 3 weeks. An approved app that is not listed already serves every customer, and it counted one review twice |
+| [11](real-runs/11-twilio.md) | Twilio, 23:59 | 153 | 118 | Two ways in, so six answers: one right, five mostly right | 5.5 | It never says what an app of Twilio Connect cannot do, or how to call Twilio once a customer has agreed |
+| [12](real-runs/12-aircall.md) | Aircall, 00:22 | 212 | 125 | Own account right, first customers and everyone mostly right | 5 | It has you wait for the OAuth keys right after the partner approval. Aircall gives them only after it approves your integration plan, which the guide puts at the very end |
+| [13](real-runs/13-aikido-security.md) | Aikido Security, 00:31 | 174 | 88 | Own account mostly right. First customers and everyone "Not known", though Aikido's page says it | 3.5 | It says it found no page on how customers connect, while its own source says that Aikido must verify the app first |
+| [14](real-runs/14-aikido-security.md) | Aikido Security, 00:44 | 147 | 92 | None, though Aikido's page has all three | 2 | It ended without a guide. One sentence, "only supports Client Credentials", was taken for the whole provider |
+| [15](real-runs/15-acuity-scheduling.md) | Acuity Scheduling, 00:55 | 133 | 44 | "Not enough evidence" three times, though Acuity's pages support "no review found" | 3 | All three answers stayed open, and step 3 names the callback address of another integration platform |
 
 - **Run 1 used the engine as it was, with one model** (Gemini 3.5 Flash Lite). Two calls of the reading and one of the challenge got no answer, and it returned two to four facts for each pair of pages.
 - **From run 2 on, several models share the work.** The two Flash Lite models read one page a call, with the passages pointed out that sound like a rule. Better models wrote the guides, except in run 6.
-- After runs 2 to 6 the engine was changed, always in a general way and never for one app. Runs 2, 5, 6 and 7 are apps that had run before, so they are not first tries.
-- From run 2 on, every run ended with a complete guide.
+- Between the runs the engine was changed, always in a general way and never for one app. Runs 2, 5, 6, 7, 11 and 14 are apps that had run before, so they are not first tries.
+- From run 2 on, every run ended with a complete guide, except run 14.
 - Pipedrive's answer for everyone errs on the careful side: the review is needed for the public listing, and a private app reaches any company through a link without one.
-- Run 8 is the first try for Strava with a real model. The prototype below had tried it before.
-- The last changes came after run 8: how the two addresses are chosen, and what a step says about Composio's list of toolkits. They are covered by tests, not by a run.
-- In run 7 Gemini 3 Flash Preview wrote the guide. Helium and 3.6 Flash were over their limit for the day, and two more models were overloaded.
+- **Runs 12, 13 and 15 show best what a visitor with an app of their own gets: 5, 3.5 and 3 out of 10.** A script drew these apps by chance from the OAuth apps in Composio's catalog that we had never tried, about 260 of them. Each time the first draw was taken.
+- **Run 15 ran on the public site, started by hand in a browser.** The site was still on the version from 23:40, without the repairs of runs 10 to 14. Two things went wrong. The guide told the reader to enter the callback address of another integration platform, because the agent had read that platform's setup page. With that address a sign-in through Composio is refused, and the app trusts a stranger's address. And all three answers stayed open, because two sentences about other programs of Squarespace, Acuity's owner, counted as reviews that nobody had explained. Both are repaired in a general way. With today's rules the stored facts of this run give "no review found" three times.
+- **Run 11 shows what a change can be worth.** In run 9 no search asked how a customer lets another product into its own account. Now one does, for every app. An hour later the same app went from 3 to 5.5. A better model wrote the second guide, so not all of that comes from the change.
+- **Runs 13 and 14 show how much luck is in a single run.** The fault of run 13 was repaired, and 13 minutes later the same app ended without any guide, because the small model named no way in. It is now asked a second time when that happens although the facts show an app. We tried this on the stored facts of run 14: both small models then gave all three ways.
+- Five of the first eleven runs took the optional listing in the provider's store for the only way to everyone: Pipedrive three times, Eventbrite and Intercom. We tried a reminder at the end of the question with the stored facts of Pipedrive and Intercom, and the free models still chose the listing in 7 of 10 tries. So code now looks for a sentence of the provider that says otherwise, and shows it beside the answer: "you may not need the listing".
+- The changes after runs 11 to 15 are covered by tests and by the stored facts of these runs, not by new runs.
+- Gemini 3 Flash Preview wrote the guides of runs 7, 10, 11 and 13. Newer models come first, and each time they were over their limit for the day or overloaded. In runs 1, 9, 12, 14 and 15 there were only Flash Lite models.
 
 ## The guides on this site that the agent made
 
@@ -179,9 +194,9 @@ The prompts that write the guide, tried once on three apps, with no second attem
 
 ## Runs that nobody graded
 
-Twilio ran to the end once (12 pages, 47 facts kept, 154 seconds) and was not compared with Twilio's pages. Snowflake stopped at once because both free search services refused the calls. It said so and asked for a website, instead of claiming that nothing was found. Ten more runs had no model at all and took 5 to 12 seconds each. They show sentences found by fixed rules, and the site calls them raw findings, not guides.
+An older run for Twilio, with answers from files, ended with a guide (12 pages, 47 facts kept, 154 seconds) and was not compared with Twilio's pages. Snowflake stopped at once because both free search services refused the calls. It said so and asked for a website, instead of claiming that nothing was found. Ten more runs had no model at all and took 5 to 12 seconds each. They show sentences found by fixed rules, and the site calls them raw findings, not guides.
 
 ## What these trials cannot tell you
 
-- How well a real run does on most apps. There are eight so far, on four apps and one evening. Nobody has tried a paid key.
+- How well a real run does on most apps. There are fifteen so far, on nine apps and one evening. Nobody has tried a paid key.
 - How often a kept fact is misread. Code proves that a quote is on the page. It does not prove that the sentence means what the fact says. Twenty facts should be read by a person against the pages, and the count published whatever it is.

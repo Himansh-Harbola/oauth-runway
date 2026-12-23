@@ -207,6 +207,7 @@ function shortcuts(guide: Guide): Shortcut[] {
   const own = OWN_KEYS.filter(([type]) => composio.auth.includes(type)).map(([, words]) => words)
   if (!takesOauth(composio) && own.length) out.push({ title: `Composio takes no OAuth app for ${name}`, text: `Its list shows ${name} with ${own.join(', or ')}. Each customer makes these in their own ${name} account and enters them once on the page that Composio opens.`, link: page })
   else if (composio.auth.includes('API_KEY')) out.push({ title: 'Connect with an API key', text: `Composio also connects ${name} with an API key. No OAuth app is needed, but each user has to create a key and paste it.`, link: page })
+  else if (composio.auth.includes('BASIC')) out.push({ title: 'Your own account, without an OAuth app', text: `Composio also connects ${name} with a user name or ID and a password or key. For your own account that is quicker than an OAuth app. Your customers should not have to hand theirs over.`, link: page })
   return out
 }
 

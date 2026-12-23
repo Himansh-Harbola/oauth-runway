@@ -10,9 +10,10 @@ export type Written = { routes: DraftRoutes; steps: DraftSteps | null; removed: 
 
 const known = (facts: Facts) => new Map(facts.claims.map(c => [c.id, c]))
 
-export async function writeRoutes(run: Run, facts: Facts): Promise<DraftRoutes | null> {
+/** `more`: what is added to the question when it is asked a second time. */
+export async function writeRoutes(run: Run, facts: Facts, more = ''): Promise<DraftRoutes | null> {
   if (!canThink(run) || !facts.claims.length) return null
-  const answer = repair(DraftRoutes, withoutIds(await ask(run, { stage: 'routes', prompt: routesPrompt(run.subject.name, facts, conflictPairs(facts.claims)) + (run.models[0]?.small ? routeCare(facts.claims) : ''), schema: DraftRoutes, timeoutMs: 75_000 })))
+  const answer = repair(DraftRoutes, withoutIds(await ask(run, { stage: 'routes', prompt: routesPrompt(run.subject.name, facts, conflictPairs(facts.claims)) + (run.models[0]?.small ? routeCare(facts.claims) : '') + more, schema: DraftRoutes, timeoutMs: 75_000 })))
   if (!answer.data) return null
   for (const d of answer.dropped) run.coverage.skipped.push(`dropped from the draft: ${d}`)
   const { routes } = guard(answer.data, NO_STEPS, known(facts), facts.observations)

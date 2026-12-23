@@ -25,7 +25,7 @@ export const metadata: Metadata = { title: 'What we checked', description: 'What
  * Everything this page says about model APIs stands here and nowhere else.
  * The first one grows with every real run. The other two are about trials that are over, and stay true.
  */
-const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: 'Eight runs are few, and all of them ran on one evening with a free Gemini key. The library and every trial above were made without an API: Claude agents answered this site\'s own prompts from files.' }
+const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: `${numbers.trials.real.rows.length} runs are few, and all of them ran on one evening with a free Gemini key. The library and every trial above were made without an API: Claude agents answered this site's own prompts from files.` }
 const HELPERS_ANSWERED = 'Claude Haiku 5.5 and Sonnet 5.6 answered the prompts as helper agents, not through an API.'
 const CLOCK_CALCULATED = 'The searches, the pages and the checks were real, and the clock was calculated: each answer was charged the time that its model needs through an API, by published speeds.'
 
@@ -33,6 +33,8 @@ const CLOCK_CALCULATED = 'The searches, the pages and the checks were real, and 
 const { library, second, setups, learned, consoles, outdated, mistakes, trials, checks, composio, example }: Counts = numbers
 const list = (names: string[]) => new Intl.ListFormat('en-GB').format(names)
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+/** Where the raw results of the real runs lie. */
+const CODE = 'https://github.com/Himansh-Harbola/oauth-runway'
 const word = (n: number) => ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n)
 const share = (part: number, all: number) => ({ '--part': `${(part / all) * 100}%` }) as CSSProperties
 const span = (rows: { grade: number }[]) => { const all = rows.map(r => r.grade); return `${Math.min(...all)} to ${Math.max(...all)}` }
@@ -129,8 +131,8 @@ export default function Checked() {
             intro={<>A real run asks a model through its API, as your run does. {trials.graded.rows.length} guides on this site come from recorded runs: the same agent and the same pages, with answers that Claude models gave from files. Another model opened each provider&apos;s own pages and compared them line by line. A 6 means that the answers are right, but something that costs days is missing.</>}>
             <Tabs label="Which runs" tabs={[
               { name: `${trials.real.rows.length} real runs`, view: <>
-                <p className="ck-intro">These used a free Gemini key, on {word(trials.real.apps)} apps that nobody had prepared. All ended with a guide, after {trials.real.from} to {trials.real.to} seconds. In {word(trials.real.wrong)} of the {word(trials.real.rows.length)}, the answer for one group of users was wrong. The way in and the need for a review were usually right, and the exceptions got lost.</p>
-                <Grades name="Grades of the runs with a real model" rows={trials.real.rows.map(t => ({ ...app(t.app), note: `at ${t.at}, ${t.seconds} seconds`, first: null, grade: t.grade, fault: t.fault }))} />
+                <p className="ck-intro">These used a free Gemini key, on {word(trials.real.apps)} apps that have no guide here, and took {trials.real.from} to {trials.real.to} seconds. In {word(trials.real.wrong)} of the {word(trials.real.rows.length)}, the answer for one group of users was wrong. Another {word(trials.real.open)} left an answer open that the provider&apos;s pages give, and {trials.real.none === 1 ? 'one of these' : `${word(trials.real.none)} of these`} ended without a guide. An app&apos;s name opens what the agent wrote, faults included.</p>
+                <Grades name="Grades of the runs with a real model" rows={trials.real.rows.map(t => ({ ...app(t.app), href: `${CODE}/blob/main/docs/${t.file}`, note: `at ${t.at}, ${t.seconds} seconds`, first: null, grade: t.grade, fault: t.fault }))} />
               </> },
               { name: `${trials.graded.rows.length} guides on this site`, view: <>
                 <Score {...trials.graded} />

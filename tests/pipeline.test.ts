@@ -158,6 +158,15 @@ describe('a whole run', () => {
     asked.length = 0; await run({ models: [look([FACTS[3]])], services: [service(hits('create', 'review', 'trap', 'a', 'b'))] })
     expect(asked.length).toBeLessThanOrEqual(2); expect(asked[0]).not.toContain('is closing')
   })
+  it('asks once more when the first answer has no routes, though the facts show an app', async () => {
+    const asked: string[] = [], first = { outcome: 'server_to_server', outcomeClaimIds: [], fork: null, routes: [], otherRoutes: [], startEarly: [], clockNotes: [], conflicts: [] }
+    const stubborn = (times: number) => model({ routes: prompt => { asked.push(prompt); return asked.length <= times ? first : answers.routes!(prompt) } })
+    const { guide } = await run({ models: [stubborn(1)] })
+    expect(guide).toMatchObject({ status: 'live', outcome: 'own_app' }); expect(guide.computed!.routes).toHaveLength(3); expect(guide.draft!.steps!.steps.length).toBeGreaterThan(0)
+    expect(asked).toHaveLength(2); expect(asked[0]).not.toContain('answered this once'); expect(asked[1]).toMatch(/with the outcome "server_to_server" and without a single route\. That cannot stand: the claims p\d+\.\d+/)
+    // Twice the same answer ends as before: the facts, and an open word that there is no guide.
+    asked.length = 0; expect((await run({ models: [stubborn(9)] })).guide.status).toBe('partial'); expect(asked).toHaveLength(2)
+  })
   it('keeps a true sentence when only its mark "can connect today" falls', async () => {
     const invite = raw({ question: 'pre_review_access', audience: 'pilot', statement: 'Only 25 users can connect to an app before it is approved.', quote: 'Until your app is approved, only 25 users can connect to it.', quantity: null, access: 'before_review' })
     const judged = async (verdict: object) => (await run({ models: [model({ extract: prompt => ({ claims: prompt.includes('App review') ? [...FACTS.slice(0, 1), invite] : [] }), judge: prompt => ({ verdicts: [...prompt.matchAll(/"id": "([^"]+)",\s+"question": "pre_review_access"/g)].map(m => ({ id: m[1], fixed: null, ...verdict })) }) })] })).guide
