@@ -11,9 +11,12 @@ const COUNT = '(?:\\d[\\d,]*|one|two|three|four|five|six|seven|ten|several|a few
 const REVIEW = '(?:review|approv|verif|certif|assess)\\w*'
 const THINGS = '(?:users?|installs?|installations?|workspaces?|accounts?|athletes?|connections?|shops?|stores?|customers?|teams?|organi[sz]ations?)'
 
+/** An app that serves only the account it was made in. The most important sentence for anybody with customers, and easy to pass over. */
+export const AT_HOME = /\bonly (?:be )?(?:works?|used|usable|available|valid|install(?:ed|able)?|authori[sz]ed|access(?:ed|ible)|connects?)\b[^.]{0,80}\b(?:accounts?|workspaces?|organi[sz]ations?|tenants?|teams?)\b/i
+
 /** A sentence that matches probably answers the question. */
 export const SAYS: Partial<Record<Question, RegExp>> = {
-  pre_review_access: new RegExp(`(?:before|until|prior to|without) [^.]{0,60}\\b${REVIEW}|\\b(?:test users?|testers?|development mode|test mode|testing mode|unverified|unpublished|unapproved)\\b[^.]{0,90}\\b(?:connect|install|authori[sz]e|access|users?|only|limit)|\\bonly\\b[^.]{0,40}\\b(?:your own|the owner|your team|your workspace|your organi[sz]ation)`, 'i'),
+  pre_review_access: new RegExp(`(?:before|until|prior to|without) [^.]{0,60}\\b${REVIEW}|\\b(?:test users?|testers?|development mode|test mode|testing mode|unverified|unpublished|unapproved)\\b[^.]{0,90}\\b(?:connect|install|authori[sz]e|access|users?|only|limit)|\\bonly\\b[^.]{0,40}\\b(?:your own|the owner|your team|your workspace|your organi[sz]ation)|${AT_HOME.source}`, 'i'),
   review_trigger: new RegExp(`\\b(?:must|needs? to|required to|have to|has to)\\b[^.]{0,50}\\b${REVIEW}|\\b(?:submit|request|apply)\\b[^.]{0,50}\\b(?:for )?${REVIEW}|\\b${REVIEW} (?:is|isn't|is not|are)(?: not)? (?:required|needed|necessary|mandatory)`, 'i'),
   review_time: new RegExp(`\\b(?:${REVIEW}|respon\\w+|process\\w*)\\b[^.]{0,160}\\b${COUNT}(?: to \\d+| ?- ?\\d+)? ${TIME}|\\b${COUNT}(?: to \\d+| ?- ?\\d+)? ${TIME}\\b[^.]{0,120}\\b${REVIEW}`, 'i'),
   limits_before_review: new RegExp(`\\b(?:up to|maximum|max|limit(?:ed)? (?:to|of)|only|first|cap of|no more than|more than|exceeds?)\\b[^.]{0,40}\\b\\d[\\d,]*\\b[^.]{0,30}\\b${THINGS}`, 'i'),
@@ -47,19 +50,30 @@ const RULE = /\b(?:must|may not|cannot|can['’]t|don['’]t|do not|not allowed|
 export const worthShowing = (question: Question, sentence: string) => !NO_SENTENCE.test(sentence) && (question !== 'ai_rules' || RULE.test(sentence))
 
 /** What a condition sounds like, and what it is about. Together they mark a passage that is worth a second question. */
-const MUST = /\b(?:must|shall|requir\w+|mandatory|needs? to|needed|ha(?:ve|s) to|cannot|can't|can not|not (?:be )?(?:allowed|permitted|supported|available|accepted)|prohibit\w*|only|at (?:least|most)|no more than|up to|maximum|before|until|unless|except\w*|early|earlier|expedit\w*|exempt\w*|waive\w*|recommend\w*|include\w*|provide|following)\b/i
-const ABOUT = /\b(?:review\w*|approv\w*|verif\w*|publish\w*|unpublished|submi\w*|production|go(?:es|ing)? live|live mode|launch\w*|audit\w*|assess\w*|compan(?:y|ies)|business(?:es)?|partners?|regions?|countr(?:y|ies)|videos?|demo|screencast|test(?:ers?| users?| accounts?)|privacy policy|redirect\w*|callback\w*|allow ?list|domains?|client (?:id|key|secret)s?|credentials|sandbox|admin\w*|paid|fees?|re-?authori[sz]\w*|train(?:ing)?|scrap\w*|index(?:ing)?)\b/i
+const MUST = /\b(?:must|shall|agrees? not to|may not|will not|requir\w+|mandatory|needs? to|needed|ha(?:ve|s) to|cannot|can't|can not|not (?:be )?(?:allowed|permitted|supported|available|accepted)|prohibit\w*|only|at (?:least|most)|no more than|up to|maximum|before|until|unless|except\w*|early|earlier|expedit\w*|exempt\w*|waive\w*|recommend\w*|include\w*|provide|following)\b/i
+const ABOUT = /\b(?:review\w*|approv\w*|verif\w*|publish\w*|unpublished|submi\w*|production|go(?:es|ing)? live|live mode|launch\w*|audit\w*|assess\w*|compan(?:y|ies)|business(?:es)?|partners?|regions?|countr(?:y|ies)|videos?|demo|screencast|test(?:ers?| users?| accounts?)|privacy policy|redirect\w*|callback\w*|allow ?list|domains?|client (?:id|key|secret)s?|credentials|sandbox|admin\w*|paid|fees?|re-?authori[sz]\w*|train(?:ing)?|scrap\w*|index(?:ing)?|compet(?:e|es|ing|itive|itors?)|re-?sell\w*|sublicens\w*)\b/i
+/** "Available for anyone to install, but not listed" decides whether customers need the listing at all. */
+const WAY_IN = /\b(?:anyone|any (?:customer|user|workspace|account|company|organi[sz]ation))\b[^.]{0,60}\binstall\w*|\binstall\w*\b[^.]{0,60}\b(?:anyone|any (?:customer|user|workspace|account|company|organi[sz]ation))\b/i
+/** "- How to submit your app for review" is a line of a table of contents and states nothing. */
+const CONTENTS = /^[-*•] \[?(?:how|which|what|when|where|why|who)\b[^.!?:]*$/i
+/** "You agree not to:" opens a list of bans, whatever they are about. */
+const BANS = /\b(?:agrees? not to|(?:may|must|shall|will|can) ?not|prohibited|forbidden)\b[^.]*:$/i
+/** "Publish it as a private app and distribute it with your customers": no store lists this app, and customers get it all the same. */
+const UNLISTED = /\b(?:(?:unlisted|private|custom|non-?listed) (?:\w+ )?(?:apps?|integrations?|distribution)|not (?:be )?listed|without (?:a |the |any )?(?:\w+ )?(?:listing|marketplace|app store|directory))\b/i
+const CUSTOMERS = /\b(?:your|outside|external|other|selected) (?:customers?|clients?|users?)\b|\b(?:anyone|any (?:\w+ )?(?:company|account|workspace|organi[sz]ation|user|customer|store|site))\b/i
+const STAYS = /\b(?:cannot|can['’]t|can ?not|may not|not) (?:be )?(?:shar|install|distribut|publish|us)\w*|\bonly\b[^.]{0,60}\b(?:your|own|internal|same|created)\b/i
+export const reachesUnlisted = (quote: string) => UNLISTED.test(quote) && CUSTOMERS.test(quote) && !STAYS.test(quote) && !AT_HOME.test(quote)
 const DECISIVE: Question[] = ['pre_review_access', 'limits_before_review', 'review_trigger', 'review_time', 'review_steps', 'eligibility', 'irreversible', 'redirect_rules', 'ai_rules', 'cost']
 
 /** The passages of a page that state a condition, best first in choosing and in page order in the answer. A list stays with the line that introduces it. */
 export function conditions(text: string, most = 30): string[] {
   const lines = text.split('\n').map(l => l.replace(/\s+/g, ' ').trim()), found: { text: string; at: number; worth: number }[] = []
-  const worth = (s: string) => (DECISIVE.some(q => SAYS[q]!.test(s)) ? 3 : 0) + (MUST.test(s) && ABOUT.test(s) ? 2 : 0)
+  const worth = (s: string) => (WAY_IN.test(s) || DECISIVE.some(q => SAYS[q]!.test(s)) ? 3 : 0) + (MUST.test(s) && ABOUT.test(s) ? 2 : 0)
   for (let i = 0; i < lines.length; i++) {
-    if (/^#{1,6} /.test(lines[i])) continue
-    if (/:$/.test(lines[i]) && lines[i].length >= 20 && worth(lines[i])) {
+    if (/^#{1,6} /.test(lines[i]) || CONTENTS.test(lines[i])) continue
+    if (/:$/.test(lines[i]) && lines[i].length >= 20 && (BANS.test(lines[i]) || worth(lines[i]))) {
       let block = lines[i], k = i + 1
-      for (; k < lines.length && k <= i + 16; k++) { if (/:$/.test(lines[k]) || block.length + lines[k].length > 900) break; if (lines[k]) block += `\n${lines[k]}` }
+      for (; k < lines.length && k <= i + 16; k++) { if (/:$/.test(lines[k]) || block.length + lines[k].length > 1500) break; if (lines[k]) block += `\n${lines[k]}` }
       if (block !== lines[i]) { found.push({ text: block, at: i, worth: 4 }); i = k - 1; continue }
     }
     for (const s of lines[i].split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)) if (s.length >= 25 && s.length <= 700 && !s.endsWith('?') && worth(s) >= 2) found.push({ text: s, at: i, worth: worth(s) })
@@ -69,7 +83,7 @@ export function conditions(text: string, most = 30): string[] {
 }
 
 const TOPICS = {
-  review: [4, /review|approv|verif|submi(?:t|ssion)|certif|go-?live|production|publish/i],
+  review: [4, /(?<!p)review|approv|verif|submi(?:t|ssion)|certif|go-?live|production|publish/i],
   limits: [3, /limit|quota|sandbox|\btest(?:ing|ers?)?\b|development-?mode|unverified|draft/i],
   create: [3, /oauth|authenti|authori[sz]|creat(?:e|ing)|regist(?:er|ration)|getting-?started|quick-?start|\bapps?\b/i],
   rules: [2, /polic(?:y|ies)|\bterms\b|guideline|agreement|requirement|eligib|partner|\bai\b/i],
@@ -80,7 +94,7 @@ const TOPICS = {
 export type Topic = keyof typeof TOPICS
 const OPPOSITE = /sign-?in-?with|log-?in-?with|social-?login|single-?sign|\bsso\b|\bsaml\b|\bcareers?\b|\bjobs?\b|\bwebinars?\b|\bcustomer-?stories\b/i
 /** One API call per page. Useful to a programmer, silent about approval. */
-const ONE_CALL = /\/(?:api-)?reference\/[^/]*(?:get|post|put|patch|delete|list|create|update)[-_]|\/(?:operations|methods|endpoints)\//i
+const ONE_CALL = /\/(?:api-)?references?\/(?:[^/]+\/)*[^/]*(?:get|post|put|patch|delete|list|create|update)[-_]|\/(?:operations|methods|endpoints)\//i
 const OTHER_LANGUAGE = /\/(?:ja|de|fr|es|pt|ko|zh|it|nl|pl|ru|tr|id|vi|th|sv|cs|da|fi|nb|he|ar)(?:[-_][a-z]{2,4})?\//i
 
 /** How promising a page looks from its address, title and search excerpt alone. */

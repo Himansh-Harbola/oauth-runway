@@ -37,7 +37,7 @@ npm run dev
 # open http://127.0.0.1:3000
 ```
 
-Without any key you get the library with 534 facts and their quotes, a first answer for 2,580 apps from a copy of Composio's catalog, nine recorded runs, and live runs that list raw findings instead of writing a guide. `npm test` needs no key either. A few tests open public pages; `OFFLINE=1` skips them.
+Without any key you get the library with 543 facts and their quotes, a first answer for 2,580 apps from a copy of Composio's catalog, nine recorded runs, and live runs that list raw findings instead of writing a guide. `npm test` needs no key either. A few tests open public pages; `OFFLINE=1` skips them.
 
 For full live guides, copy `.env.example` to `.env`:
 
@@ -88,10 +88,10 @@ What we turned down, and why these ten apps: [docs/decisions.md](docs/decisions.
 ## What we tested, corrected, and could not verify
 
 - **Setup attempts at 4 providers:** Notion and Linear by script, GitHub and Google through their forms. We never went past a consent screen, so no token, no administrator's approval and no review was tested. [docs/setup-attempts.md](docs/setup-attempts.md)
-- **The library:** a second model opened the page behind 435 of the 534 facts and tried to prove them wrong. 68 facts were changed. 99 were read by one model only: 85 that were added while checking, and 14 that the second model did not open. None of them decides an answer.
+- **The library:** a second model opened the page behind 435 of the 543 facts and tried to prove them wrong. 68 facts were changed. 108 were read by one model only: 94 that were added while checking, and 14 that the second model did not open. None of them decides an answer.
 - **A last sample** of 19 statements from all ten guides against that evening's pages: 12 true, 7 incomplete, 0 wrong. The seven gaps are closed. The biggest: from February 1, 2027 external AI agents must use Google's own servers for Gmail.
 - **8 real runs with a free Gemini key**, on four apps nobody had prepared: 3 to 6.5 out of 10. All ended with a guide, after 96 to 227 seconds, and 5 of the 8 were wrong for one group of users. Before that, 22 guides that the agent made from files got 4 to 8.5 out of 10. Who graded, and how: [docs/trials.md](docs/trials.md)
-- **Corrected:** 14 pieces of advice that are still around and no longer true, and 23 mistakes of our own. [docs/corrections.md](docs/corrections.md)
+- **Corrected:** 14 pieces of advice that are still around and no longer true, and 24 mistakes of our own. [docs/corrections.md](docs/corrections.md)
 - **Open:** 34 questions about the ten providers. Each guide lists its own, with an email that asks them. And no person has read the facts yet.
 
 ## Limitations

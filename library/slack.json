@@ -1770,7 +1770,7 @@
    },
    {
     "step": "Create the app from a JSON manifest",
-    "add": "Composio's slack toolkit acts as the person who connects, so list its scopes as user scopes. For a bot, use its slackbot toolkit.",
+    "add": "Composio's slack toolkit acts as the person who connects, so enter the scopes you chose as user scopes. For a bot, use its slackbot toolkit.",
     "claimIds": [
      "slack-a21",
      "slack-a22"

@@ -40,5 +40,10 @@ export function authorizeUrlIn(pages: ReadPage[], run: Pick<Run, 'subject'>): st
     const site = siteOf(found)
     if (site && run.subject.sites.standing(site) !== 'reported') seen.set(found, (seen.get(found) ?? 0) + 1)
   }
+  // "https://app.example.com/oauth?client_id=..." carries no word such as "authorize". The client ID in the query says what it is.
+  if (!seen.size) for (const page of pages) for (const [, found] of page.text.matchAll(/(https:\/\/[a-z0-9.-]+\/[^\s"'<>()[\]{}`,;?&\\]*)\?(?:[a-z_]+=[^\s"'<>&]*&)*client_id=/gi)) {
+    const site = siteOf(found)
+    if (site && !/token/i.test(found) && run.subject.sites.standing(site) !== 'reported') seen.set(found, (seen.get(found) ?? 0) + 1)
+  }
   return [...seen].sort((a, b) => Number(DEVICE.test(a[0])) - Number(DEVICE.test(b[0])) || b[1] - a[1])[0]?.[0] ?? null
 }

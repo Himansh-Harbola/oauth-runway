@@ -32,6 +32,31 @@ export function htmlToText(html: string): string {
   return decode(text).replace(/[ \t\r\f]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim()
 }
 
+const VOID = /^(?:br|hr|wbr|img|p|li|td|th|tr)$/i, PAIRED = /^(?:a|abbr|b|blockquote|code|dd|details|div|dl|dt|em|figure|figcaption|font|g|h[1-6]|i|iframe|kbd|mark|ol|path|picture|pre|section|small|source|span|strong|sub|summary|sup|svg|table|tbody|thead|u|ul|video)$/i
+const WITHIN = /^(?:a|abbr|b|code|em|font|i|kbd|mark|small|span|strong|sub|sup|u|wbr|Anchor|Link|Tooltip)$/, LINKED = /<(a|[A-Z][A-Za-z]*)\b([^<>]*?\s)href=["']([^"'<>\s]+)["']([^<>]*?)(?:\/>|>(?:([^<]{0,300})<\/\1>)?)/g
+const named = (attributes: string, name: string) => new RegExp(`\\b${name}=["']([^"'<>]+)["']`).exec(attributes)?.[1]
+
+/**
+ * Docs that come as Markdown keep tags such as <Anchor href="..."> and <br />. Left in, they cut a sentence in two: the quote of
+ * a true fact is not found, and the address inside is lost. A link becomes a Markdown link, other tags go. Code stays as it is,
+ * and so does a placeholder such as <YOUR_API_ID>.
+ */
+export function markdownToText(text: string): string {
+  const closed = new Set([...text.matchAll(/<\/([A-Za-z][\w.]*)\s*>/g)].map(m => m[1]))
+  const link = (whole: string, _name: string, before: string, href: string, after: string, inner = '') => {
+    const title = named(before + after, 'title'), words = inner.trim() || named(before + after, 'label')
+    return title ? `[${title}](${href})\n${inner}` : words ? `[${words}](${href})` : whole
+  }
+  const tag = (whole: string, name: string, rest: string) => {
+    const real = VOID.test(name) || ((PAIRED.test(name) || /^[A-Z][a-z]/.test(name)) && (closed.has(name) || rest.includes('=') || rest.endsWith('/')))
+    if (!real) return whole
+    if (/^[bh]r$/i.test(name)) return '\n'
+    const title = named(rest, 'title')
+    return WITHIN.test(name) ? '' : title ? `\n${title}\n` : ' '
+  }
+  return decode(text.split(/(```[\s\S]*?```|`[^`\n]*`)/).map((part, i) => i % 2 ? part : upToLast(part, /-->/g, p => p.replace(/<!--[\s\S]*?-->/g, ' ')).replace(LINKED, link).replace(/<\/?([A-Za-z][\w.]*)((?:[\s/][^<>]*)?)>/g, tag)).join(''))
+}
+
 export function titleOf(html: string): string {
   return decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').replace(/\s+/g, ' ').trim().slice(0, 160)
 }
@@ -41,9 +66,16 @@ const RELEVANT = /review|approv|verif|redirect|callback|client.?(id|secret)|oaut
 /** Long pages are cut down to the lines that can matter, with their neighbours, in page order. */
 export function trimToRelevant(text: string, max = 45_000): string {
   if (text.length <= max) return text
-  const lines = text.split('\n'), keep = new Set<number>()
-  lines.forEach((line, i) => { if (i < 8 || RELEVANT.test(line)) for (let k = i - 1; k <= i + 1; k++) keep.add(k) })
-  let out = '', last = -2
-  for (let i = 0; i < lines.length && out.length < max; i++) if (keep.has(i)) { out += (i > last + 1 ? '\n[...]\n' : '\n') + lines[i]; last = i }
+  const lines = text.split('\n')
+  let out = ''
+  // As many neighbours as fit. "You agree not to:" stands some lines above the point that matters, and without it a ban reads like a permission.
+  for (const near of [12, 6, 3, 1]) {
+    const keep = new Set<number>()
+    lines.forEach((line, i) => { if (i < 8 || RELEVANT.test(line)) for (let k = i - near; k <= i + near; k++) keep.add(k) })
+    let last = -2
+    out = ''
+    for (let i = 0; i < lines.length && out.length <= max; i++) if (keep.has(i)) { out += (i > last + 1 ? '\n[...]\n' : '\n') + lines[i]; last = i }
+    if (out.length <= max) return out
+  }
   return out.slice(0, max)
 }

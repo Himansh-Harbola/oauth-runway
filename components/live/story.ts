@@ -155,7 +155,7 @@ function sumOf(stage: StageName, own: RunEvent[], state: Stop['state'], thinks: 
   const thrown = sum(checks.map(c => c.rejected)), parts = [
     topics && (state === 'skipped' ? `Still open: ${topics}.` : `${state === 'now' ? 'Looking' : 'Looked'} again for: ${topics}.`),
     searches.length && `${many(searches.length, 'search', 'searches')}, ${many(sum(searches.map(s => s.results)), 'result')}.`,
-    pages.length && `${many(pages.length, 'page')} read, ${many(sum(pages.map(p => p.words)), 'word')}.`,
+    pages.length && `${pages.length}${stage === 'gap' ? ' more' : ''} ${pages.length === 1 ? 'page' : 'pages'} read, ${many(sum(pages.map(p => p.words)), 'word')}.`,
     checks.length && `${many(sum(checks.map(c => c.passed)), 'fact')} kept, ${thrown ? `${thrown} thrown out by the quote check` : 'none thrown out'}.`,
     checks.length && thinks && state === 'now' && 'The ones that matter most are challenged again before this step ends.',
   ].filter(Boolean)

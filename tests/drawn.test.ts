@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest'
+import { checkClaim } from '../lib/check.ts'
+import { compute } from '../lib/compute.ts'
+import { consoleOf } from '../lib/console.ts'
+import { library, titleOf } from '../lib/library.ts'
+import { waitOf } from '../lib/levels.ts'
+import { guideMarkdown } from '../lib/markdown.ts'
+import { linksIn } from '../lib/pages.ts'
+import { rank } from '../lib/pipeline/discover.ts'
+import { verifiedFirst } from '../lib/pipeline/facts.ts'
+import { fromTheStart } from '../lib/pipeline/write.ts'
+import { withoutIds } from '../lib/repair.ts'
+import type { Claim, DraftRoutes, DraftSteps, Guide } from '../lib/schema.ts'
+import { markdownToText } from '../lib/text.ts'
+import { viewOf } from '../lib/view.ts'
+import { claim, facts, route, searched } from './make.ts'
+
+/** What the twelfth real run showed. A script had drawn the app by chance, Aircall, and only the two smallest models answered. */
+describe('the numbers of the facts', () => {
+  it.each([
+    ['Only the person who creates the account can verify it. ID: p4.1, p11.1, p24.1.', 'Only the person who creates the account can verify it.'],
+    ['Make sure that the account is active before starting. Sources: p2.6, p2.7, p12.2', 'Make sure that the account is active before starting.'],
+    ['You are limited to one individual per subscription [p13.5].', 'You are limited to one individual per subscription.'],
+    ['Copy the secret (p4.1 and p4.2), then store it.', 'Copy the secret, then store it.'],
+    ['TLS 1.2 is needed, and version 2.10 of the API.', 'TLS 1.2 is needed, and version 2.10 of the API.'],
+  ])('do not stand in a text: %s', (written, read) => expect(withoutIds(written)).toBe(read))
+  it('stay in their own list', () => expect(withoutIds({ detail: 'Do it. IDs: p1.2', claimIds: ['p1.2', 'o1'], order: 3, none: null })).toEqual({ detail: 'Do it.', claimIds: ['p1.2', 'o1'], order: 3, none: null }))
+})
+
+describe('the place where an app is made', () => {
+  const own = (u: string) => /^https:\/\/(?:[\w-]+\.)*quillbox\.com/.test(u), at = (href: string, text = 'Quillbox Dashboard') => consoleOf([{ finalUrl: 'https://quillbox.com/help', links: [{ href, text }] }], own)?.url
+  it('is the front door of the dashboard when the link goes to a room about something else', () => {
+    expect(at('https://dashboard.quillbox.com/numbers')).toBe('https://dashboard.quillbox.com'); expect(at('https://dashboard.quillbox.com/settings/api-keys')).toBe('https://dashboard.quillbox.com/settings/api-keys')
+    expect(at('https://console.quillbox.com/oauth/clients')).toBe('https://console.quillbox.com/oauth/clients'); expect(at('https://portal.quillbox.com/support/articles/1')).toBeUndefined()
+  })
+})
+
+describe('a private app of one\'s own', () => {
+  type Step = DraftSteps['steps'][number]
+  const step = (audience: Step['audience'], kind: Step['kind'], title: string, carriesOver = true): Step => ({ audience, variant: null, carriesOver, kind, title, detail: '', doneWhen: '', claimIds: [] }) as Step
+  const routes = (customers: string) => ({ outcome: 'own_app', outcomeClaimIds: [], fork: null, routes: [route({ audience: 'me', providerName: 'Private app' }), route({ audience: 'pilot', providerName: customers }), route({ audience: 'everyone', providerName: customers })], otherRoutes: [], startEarly: [], clockNotes: [], conflicts: [] }) as unknown as DraftRoutes
+  const mine = [step('me', 'account_signup', 'Create an account'), step('me', 'console_form', 'Start building your private app'), step('me', 'copy_secret', 'Copy the key of your private app')], theirs = [step('pilot', 'provider_review', 'Wait for the partner approval'), step('pilot', 'api_create', 'Register the redirect address'), step('pilot', 'test_connection', 'Connect a customer')]
+  const carried = (r: DraftRoutes, steps: Step[]) => fromTheStart(r, steps).filter(s => s.audience === 'me' && s.carriesOver).map(s => s.title)
+  it('is no step for customers who get an app of another kind', () => expect(carried(routes('Technology Partner'), [...mine, ...theirs])).toEqual(['Create an account']))
+  it('stays in their list when it is their way in too, or when no other step makes an app', () => {
+    expect(carried(routes('Private app'), [...mine, ...theirs])).toHaveLength(3); expect(carried(routes('Technology Partner'), [...mine, theirs[0], theirs[2]])).toHaveLength(3)
+  })
+})
+
+describe('a fee for something else', () => {
+  const slack = library().get('slack')!, named = slack.claims.map(c => ({ ...c, product: c.product ?? 'Slack app' })), fee = claim('fee', { question: 'cost', product: 'Text message registration', statement: 'A $46 one-time fee applies for each brand.', quote: '$46 one-time fee for brand registration' })
+  const guide = { ...slack, claims: [...named.filter(c => c.question !== 'cost'), { ...fee, product: 'Slack app', id: 'own', statement: 'A $5 fee applies for each app.' }, fee], draft: { ...slack.draft!, routes: { ...slack.draft!.routes, routes: slack.draft!.routes.routes.map(r => ({ ...r, summaryClaimIds: [...r.summaryClaimIds, 'own'] })) } } } as unknown as Guide
+  it('is not among the costs, and further down it says what it is about', () => {
+    const view = viewOf(guide); expect(view.costs.map(c => c.proof[0])).toEqual(['own']); expect(view.proofs.fee.about).toBe('Text message registration'); expect(view.proofs.own.about).toBeUndefined()
+    expect(guideMarkdown(view, titleOf(guide), 'https://example.test')).toContain('(About: Text message registration.)')
+  })
+})
+
+/** Aircall's docs come as Markdown with tags inside. 8 of its 18 lost statements stood in sentences with one, the application form among them. */
+describe('a tag in a Markdown page', () => {
+  const page = 'Complete the <Anchor label="form" target="_blank" href="https://quillbox.com/partners/signup/">application form</Anchor> to apply.<br />We answer within 5 business days.'
+  it('does not cut a sentence in two, and its address is kept', () => {
+    const text = markdownToText(page); expect(text).toBe('Complete the [application form](https://quillbox.com/partners/signup/) to apply.\nWe answer within 5 business days.')
+    const said = claim('a', { question: 'prerequisites', statement: 'Developers apply with the application form.', quote: 'Complete the application form to apply.' })
+    expect(checkClaim(said, page)).toBe('quote_not_on_page'); expect(checkClaim(said, text)).toBeNull(); expect(linksIn(text, 'https://quillbox.com/docs')).toEqual([{ href: 'https://quillbox.com/partners/signup/', text: 'application form' }])
+  })
+  it.each([
+    ['click **<svg width="16" aria-label="gear"><path d="M8 0a8 8"></path></svg> Settings**.', 'click ** Settings**.'],
+    ['<Card title="Create an app" href="/docs/create">\nIn five minutes.\n</Card>', '[Create an app](/docs/create)\n\nIn five minutes.\n'],
+    ['Send <YOUR_API_ID> and <your-client-id> with <user_scope>, or write to <support@quillbox.com>.', 'Send <YOUR_API_ID> and <your-client-id> with <user_scope>, or write to <support@quillbox.com>.'],
+    ['Open /files/<path> with a <Token> from <https://quillbox.com/oauth>.', 'Open /files/<path> with a <Token> from <https://quillbox.com/oauth>.'],
+    ['```html\n<a href="x">y</a>\n```\nand `<br />` in code', '```html\n<a href="x">y</a>\n```\nand `<br />` in code'],
+    ['Two &lt;b&gt; signs &amp; more <!-- a note for editors --> here', 'Two <b> signs & more   here'],
+  ])('goes, and code and placeholders stay: %s', (written, read) => expect(markdownToText(written).replace(/ {2,}(?=Settings)/, ' ')).toBe(read))
+  it('costs no time on a broken page', () => { const start = performance.now(); markdownToText('<Anchor href="x" '.repeat(60_000)); markdownToText('<!-- '.repeat(200_000)); markdownToText('`'.repeat(200_001)); expect(performance.now() - start).toBeLessThan(2000) })
+})
+
+/** The thirteenth, Aikido Security, was drawn by chance too. Its page says it in one sentence, and the answer for customers was "not enough evidence". */
+describe('"your app needs to be verified"', () => {
+  const said = (quote: string, over: Partial<Claim> = {}) => verifiedFirst(claim('v', { question: 'pre_review_access', audience: 'pilot', access: null, statement: quote, quote, ...over }))
+  it.each(['To be able to connect to 3rd party account, your app needs to be verified.', 'Your integration must be approved before other companies can install it.', "Until your app has been reviewed, you won't be able to authenticate any additional athletes to your app."])('lets others in only afterwards: %s', quote => {
+    expect(said(quote)).toMatchObject({ access: 'after_review', audience: 'pilot' }); expect(said(quote, { audience: 'me' }).audience).toBe('pilot'); expect(said(quote, { audience: 'everyone' }).audience).toBe('everyone')
+  })
+  it.each(['Until your app is approved, only 25 other users can connect to it.', 'Your domain must be verified by a customer.', 'Before an app is approved and published, it remains in a private state.', 'External users cannot authorize the app until it is set to Live.', 'Other users can install your app with a link.'])('and another sentence stays as it was: %s', quote => expect(said(quote).access).toBeNull())
+  it('is the answer for customers and for everyone, and leaves your own account alone', () => {
+    const rule = said('To be able to connect to 3rd party account, your app needs to be verified.'), needs = (audience: 'pilot' | 'everyone') => route({ audience, creation: 'unclear', review: 'needed_before_outside_users', reviewClaimIds: ['v'] })
+    const levels = (c: Claim) => compute({ routes: { outcome: 'own_app', outcomeClaimIds: [], fork: null, routes: [route({ audience: 'me', review: 'not_needed' }), needs('pilot'), needs('everyone')], otherRoutes: [], startEarly: [], clockNotes: [], conflicts: [] } as unknown as DraftRoutes, steps: null }, [c], [], searched as never, []).routes.map(r => r.level)
+    expect(levels(rule)).toEqual(['no_review_found', 'review_first', 'review_first']); expect(levels({ ...rule, access: null })).toEqual(['no_review_found', 'unclear', 'unclear'])
+  })
+})
+
+describe('customers who take the same way as everyone', () => {
+  it('wait for the same reviews, also when the page speaks of everyone', () => {
+    const wait = claim('w', { question: 'review_time', audience: 'everyone', statement: 'We answer within 5 business days.', quote: 'We answer within 5 business days.', quantity: { min: null, max: 5, unit: 'business_day', per: null } }), pilot = route({ audience: 'pilot', waitStageClaimIds: ['w'] })
+    expect(waitOf(pilot, 'review_first', { ...facts([wait]), sameRoute: ['everyone'] }).stages).toHaveLength(1); expect(waitOf(pilot, 'review_first', facts([wait])).stages).toHaveLength(0)
+  })
+})
+
+describe('what else the two runs showed', () => {
+  it('a translated copy under /docs-fr/ takes no place', () => {
+    const sites = { ownsSection: () => false, standing: () => 'confirmed' } as never, hit = (url: string) => ({ url, title: 'Quillbox app review', excerpt: 'Quillbox reviews every OAuth app.' })
+    expect(rank({ subject: { name: 'Quillbox', site: 'quillbox.com', sites, docs: 'quillbox.com' } }, ['https://help.quillbox.com/docs/docs-fr/api', 'https://help.quillbox.com/docs-ja/api', 'https://help.quillbox.com/docs/api', 'https://help.quillbox.com/docs-api/it'].map(hit)).map(c => c.url).sort()).toEqual(['https://help.quillbox.com/docs-api/it', 'https://help.quillbox.com/docs/api'])
+  })
+  it('a price that the writer left out counts only when it is the price of an app, an account or the API', () => {
+    const slack = library().get('slack')!, price = (id: string, statement: string) => claim(id, { question: 'cost', statement, quote: statement }), guide = { ...slack, claims: [...slack.claims.filter(c => c.question !== 'cost'), price('deep', 'Deep Review costs 1 credit ($1) per pull request.'), price('plan', 'The API needs the Pro plan, $30 a month.')] } as unknown as Guide
+    expect(viewOf(guide).costs.map(c => c.proof[0])).toEqual(['plan'])
+  })
+})

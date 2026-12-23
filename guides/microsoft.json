@@ -1637,7 +1637,7 @@
        ]
       }
      ],
-     "summary": "A multitenant app is open to users in other tenants. Until you are publisher verified, expect each customer's administrator to approve it. By default in new tenants, mail and calendar access needs an administrator anyway.",
+     "summary": "A multitenant app is open to users in other tenants. Until you are publisher verified, expect each customer's administrator to approve it. By default in new tenants, reading mail or calendars needs an administrator anyway.",
      "summaryClaimIds": [
       "microsoft-p2",
       "microsoft-12",
@@ -1691,7 +1691,7 @@
        ]
       }
      ],
-     "summary": "Any customer can connect to a multitenant app if their administrator approves it. Get publisher verified so the app is not treated as risky. By default in new tenants, mail and calendar access still needs an administrator.",
+     "summary": "Any customer can connect to a multitenant app if their administrator approves it. Get publisher verified so the app is not treated as risky. By default in new tenants, reading mail or calendars still needs an administrator.",
      "summaryClaimIds": [
       "microsoft-p2",
       "microsoft-4",

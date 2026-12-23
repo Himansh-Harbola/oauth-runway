@@ -6,7 +6,7 @@ import { leftAloneSince } from '../pages.ts'
 import { extractPrompt, judgePrompt, markedPrompt } from '../prompts.ts'
 import { repair, repairList } from '../repair.ts'
 import { Extraction, JUDGED, RawClaim, Verdicts, type Claim, type Guide, type Question } from '../schema.ts'
-import { conditions, saysNotNeeded, sentencesFor, worthShowing } from '../words.ts'
+import { AT_HOME, conditions, saysNotNeeded, sentencesFor, worthShowing } from '../words.ts'
 import type { LlmFailure } from '../llm.ts'
 import { ask, askWhy, canThink, type ReadPage, type Run } from './context.ts'
 
@@ -57,7 +57,11 @@ export const labelled = <T extends Pick<RawClaim, 'question' | 'polarity' | 'quo
 
 /** "You should receive a decision within a week" states a figure, though a model that looks for digits leaves it out. */
 const WITHIN_A = /\bwithin (?:about |around )?an? (business day|hour|day|week|month)\b/i
+/** "At most 32 characters" counts no people. Small models give such a figure the nearest unit they know, and two of them look like a disagreement. */
+const HEADS = ['user', 'workspace', 'install', 'connection'], THINGS = '(?:characters?|letters?|words?|pixels?|px|[KMG]B|scopes?|permissions?|(?:active )?(?:client )?secrets?|keys?|screenshots?|images?)'
+const countsThings = ({ quantity: q, quote }: Pick<RawClaim, 'quantity' | 'quote'>) => !!q && HEADS.includes(q.unit) && [q.min, q.max].some(n => n !== null && new RegExp(`\\b${n.toLocaleString('en').replace(',', ',?')}\\s?${THINGS}\\b`, 'i').test(quote))
 export function figured<T extends Pick<RawClaim, 'question' | 'quote' | 'quantity'>>(raw: T): T {
+  if (countsThings(raw)) return { ...raw, quantity: null }
   const unit = raw.question === 'review_time' && !raw.quantity ? WITHIN_A.exec(raw.quote)?.[1].toLowerCase().replace(' ', '_') : undefined
   return unit ? { ...raw, quantity: { min: null, max: 1, unit: unit as NonNullable<RawClaim['quantity']>['unit'], per: null } } : raw
 }
@@ -65,6 +69,9 @@ export function figured<T extends Pick<RawClaim, 'question' | 'quote' | 'quantit
 /** "Only needed to share the app beyond your own organization" speaks of the very first customer. Small models file it under everyone. */
 const BEYOND = /\b(?:beyond|outside)\s(?:of\s)?(?:\p{L}+\s){0,3}?(?:organi[sz]ation|workspace|company|account|team|tenant)\b/iu
 export const reaching = <T extends Pick<RawClaim, 'question' | 'polarity' | 'quote' | 'audience'>>(raw: T): T => raw.question === 'review_trigger' && raw.audience === 'everyone' && raw.polarity === 'asserts' && BEYOND.test(raw.quote) ? { ...raw, audience: 'pilot' } : raw
+
+/** "Only works for the account it was created in" shuts out customers, and never the developer's own account. */
+export const outside = <T extends Pick<RawClaim, 'question' | 'access' | 'quote' | 'audience'>>(raw: T): T => raw.question === 'pre_review_access' && (raw.access === 'closed' || raw.access === 'after_review') && raw.audience !== 'everyone' && AT_HOME.test(raw.quote) ? { ...raw, audience: 'pilot' } : raw
 
 /** "Up to 60 tickets per minute" is a limit, and says nothing about an app before its approval. */
 const BEFORE = /\b(?:review|approv|verif|publish|unpublish|draft|test|sandbox|develop|trial|unlisted|private|install|user|people|account|workspace|compan|organi[sz]ation|customer|connect|authori|distribut|until|before)/i
@@ -77,6 +84,13 @@ export const triggers = <T extends Pick<RawClaim, 'question' | 'audience' | 'quo
 /** "Use it with your customers immediately, without waiting for review" says who gets in before one. Small models leave that field empty. The second look still judges it. */
 const AT_ONCE = /\bwithout\b[^.]{0,60}\b(?:review|approv|submi|verif)\w*|\bimmediately\b|\bcan\b[^.]{0,80}\bbefore\b[^.]{0,40}\b(?:review|approv\w*|submi\w+)|\bno (?:review|approval)\b/i, NOT_YET = /\b(?:cannot|can[’']t|not|never|no app|prohibit\w*|forbid\w*|block\w*|only (?:after|once)|until)\b|\b(?:once|after|when|upon)\b[^.]{0,60}\b(?:approv|review|verif|publish|live)/i
 export const entering = <T extends Pick<RawClaim, 'question' | 'polarity' | 'access' | 'quote'>>(raw: T): T => raw.question === 'pre_review_access' && raw.access === null && raw.polarity === 'asserts' && AT_ONCE.test(raw.quote) && !NOT_YET.test(raw.quote) ? { ...raw, access: 'before_review' } : raw
+/** "To connect to 3rd party accounts, your app needs to be verified" lets others in only afterwards. With that field empty the sentence proved nothing, and the answer for customers was "not enough evidence". */
+const VETTED = '(?:verified|approved|reviewed|certified|vetted)', OTHERS = /\b(?:3rd|third)[- ]part(?:y|ies)\b|\b(?:other|outside|external|additional|more)\s(?:\p{L}+\s){0,2}?(?:users?|people|accounts?|customers?|workspaces?|organi[sz]ations?|companies|teams?|merchants?|stores?|athletes?|members?)\b|\bcustomers?\b|\banyone else\b/iu
+const ONLY_THEN = new RegExp(`\\b(?:apps?|applications?|integrations?)\\s(?:\\p{L}+\\s){0,2}?(?:needs?|must|ha(?:s|ve)|requires?)\\s(?:\\p{L}+\\s){0,3}?${VETTED}\\b|\\b(?:until|unless|only (?:after|once|when|if))\\b[^.]{0,60}\\b${VETTED}\\b`, 'iu')
+/** "Until it is approved, only 25 other users can connect" lets 25 in today. */
+const CAPPED = /\b(?:up to|only|at most|max(?:imum)?|limit(?:ed)? (?:to|of))\b[^.]{0,30}?\d/i
+const saysAfterwards = (raw: Pick<RawClaim, 'question' | 'quote'>) => raw.question === 'pre_review_access' && OTHERS.test(raw.quote) && ONLY_THEN.test(raw.quote) && !CAPPED.test(raw.quote)
+export const verifiedFirst = <T extends Pick<RawClaim, 'question' | 'access' | 'quote' | 'audience'>>(raw: T): T => raw.access === null && saysAfterwards(raw) ? { ...raw, access: 'after_review', audience: raw.audience === 'everyone' ? 'everyone' : 'pilot' } : raw
 /** Stars and comments of customers are called reviews too. "After 5 reviews your rating is shown" is not about getting an app approved. */
 const RATINGS = /\bratings?\b|\b(?:leave|write|positive|negative|customer|user|poor|good|\d+)\s(?:an?\s)?(?:app\s)?reviews?\b/i, ABOUT_REVIEW: Question[] = ['review_trigger', 'review_steps', 'review_time', 'limits_before_review', 'pre_review_access']
 export const aboutRatings = (raw: Pick<RawClaim, 'question' | 'quote'>) => ABOUT_REVIEW.includes(raw.question) && RATINGS.test(raw.quote) && !/\b(?:approv|submi|reject)/i.test(raw.quote)
@@ -89,7 +103,7 @@ const noRule = (raw: Pick<RawClaim, 'question' | 'quote'>) => raw.question === '
 export function check(run: Run, raws: RawClaim[], pages: ReadPage[], had: Claim[] = []): Facts {
   const claims: Claim[] = [], rejected: Rejected[] = [], count = new Map<string, number>(), seen = new Set(had.map(c => `${c.question}|${comparable(c.quote)}`))
   for (const c of had) { const [page, n] = c.id.split('.'); count.set(page, Math.max(count.get(page) ?? 0, Number(n))) }
-  for (const raw of raws.filter(r => !aboutRatings(r) && !noRule(r)).map(r => entering(triggers(filed(reaching(figured(labelled(r)))))))) {
+  for (const raw of raws.filter(r => !aboutRatings(r) && !noRule(r)).map(r => outside(verifiedFirst(entering(triggers(filed(reaching(figured(labelled(r)))))))))) {
     const named = pages.find(p => p.id === raw.pageId)
     let reason = named ? checkClaim(raw, named.text) : 'quote_not_on_page', page = named
     if (reason === 'quote_not_on_page') { const other = pages.find(p => p !== named && checkClaim(raw, p.text) === null); if (other) { page = other; reason = null } }
@@ -115,7 +129,7 @@ async function challenge(run: Run, facts: Facts, wrote: Map<string, string>): Pr
   if (verdicts.size) run.coverage.judged = true
   const claims: Claim[] = [], rejected = [...facts.rejected]
   for (const found of facts.claims) {
-    const verdict = items.includes(found) ? verdicts.get(found.id) : undefined, claim = verdict?.accessHolds === false ? { ...found, access: null } : found
+    const verdict = items.includes(found) ? verdicts.get(found.id) : undefined, claim = verdict?.accessHolds === false && !(found.access === 'after_review' && saysAfterwards(found)) ? { ...found, access: null } : found
     if (!verdict) { claims.push(claim); continue }
     if (verdict.verdict === 'yes') { claims.push({ ...claim, support: 'yes' }); continue }
     const narrower = verdict.verdict === 'narrowed' && verdict.fixed ? { ...claim, statement: verdict.fixed.slice(0, 300), support: 'narrowed' as const, supportNote: `First written as: ${claim.statement}` } : null

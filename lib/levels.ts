@@ -163,11 +163,14 @@ const NO_PROMISE = /\b(?:not guaranteed|no guarantees?|does not guarantee|cannot
 export type Wait = { needed: 'no' | 'optional' | 'yes' | 'unknown'; published: boolean; stages: Stage[]; totalMaxDays: number | null; /** A page of the provider that speaks of months while its figures add up to weeks. */ longer?: string; /** Decisions by the provider that the steps wait for and no published figure covers. */ unpublished: number; /** What the provider says about such a wait without a figure: "several weeks". */ vague?: string }
 const NEEDED: Record<Level, Wait['needed']> = { self_serve: 'no', limited: 'optional', review_first: 'yes', gated: 'yes', no_review_found: 'unknown', unclear: 'unknown' }
 
-/** Published figures only. No figure means "wait not published", never a guess. */
+/** Published figures only. No figure means "wait not published", never a guess. First customers who take the same route as everyone wait for the same reviews, also where the page speaks of everyone. */
 export function waitOf(route: DraftRoute, level: Level, facts: Facts, decisions = 0, waitingFor: string[] = []): Wait {
-  const needed = NEEDED[level], cited = needed === 'no' ? [] : route.waitStageClaimIds.map(id => facts.claims.get(id)).filter((c): c is Claim => !!c && firm(c) && c.question === 'review_time' && covers(c.audience, route.audience, 'demand'))
+  const needed = NEEDED[level], cited = needed === 'no' ? [] : route.waitStageClaimIds.map(id => facts.claims.get(id)).filter((c): c is Claim => !!c && firm(c) && c.question === 'review_time' && [route.audience, ...(facts.sameRoute ?? [])].some(a => covers(c.audience, a, 'demand')))
   const about = [...facts.claims.values()].filter(c => firm(c) && c.question === 'review_time' && !c.quantity && covers(c.audience, route.audience, 'demand')), rough = about.some(c => NO_PROMISE.test(c.statement))
-  const stages = cited.filter(c => c.quantity && DAYS[c.quantity.unit] && c.polarity === 'asserts').map(c => ({ claimId: c.id, min: c.quantity!.min, max: c.quantity!.max, unit: c.quantity!.unit, ...(USUAL.test(c.quote) ? { usual: true } : rough && { rough: true }), ...(/\b(?:see|view|shows?|appears?)\b[^.]{0,40}\bstatus\b/i.test(c.quote) && { first: true }) }))
+  const figures = cited.filter(c => c.quantity && DAYS[c.quantity.unit] && c.polarity === 'asserts').map(c => ({ claimId: c.id, min: c.quantity!.min, max: c.quantity!.max, unit: c.quantity!.unit, ...(USUAL.test(c.quote) ? { usual: true } : rough && { rough: true }), ...(/\b(?:see|view|shows?|appears?)\b[^.]{0,40}\bstatus\b/i.test(c.quote) && { first: true }) }))
+  // The steps wait for one decision, and each figure stands on a page of its own: one review told twice, not two stages. The longest figure counts, the others stay among the facts.
+  const days = (s: Stage) => (s.max ?? 0) * DAYS[s.unit]!, once = figures.length > 1 && decisions === 1 && figures.every(s => s.max !== null) && new Set(cited.map(c => c.finalUrl)).size === cited.length
+  const stages: Stage[] = once ? [figures.reduce((a, b) => days(b) > days(a) ? b : a)] : figures
   const known = stages.length > 0 && stages.every(s => s.max !== null), totalMaxDays = known ? stages.reduce((sum, s) => sum + s.max! * DAYS[s.unit]!, 0) : null
   const longer = needed === 'yes' && totalMaxDays !== null && totalMaxDays < 60 ? about.find(c => MONTHS.test(c.quote))?.id : undefined
   const unpublished = needed === 'yes' && stages.length ? Math.max(0, decisions - stages.length) : 0

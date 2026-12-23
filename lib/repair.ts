@@ -13,6 +13,14 @@ export function shorten(text: string, most: number): string {
   return ends.length ? head.slice(0, ends.at(-1)!.index + 1) : head.slice(0, Math.max(head.lastIndexOf(' ', most - 1), 1)).trimEnd() + '…'
 }
 
+/** "Keep the secret safe. ID: p4.1, p11.1." The numbers of the facts have a list of their own, and a small model writes them into the text as well, where they tell a reader nothing. */
+const FACT_IDS = /\s*[([]?\s*(?:\b(?:claims?|facts?|sources?|ids?|see|per|from)\b[ :]*)*\bp\d+\.\d+\b(?:(?:\s*[,;&]\s*|\s+and\s+)(?:claims? )?p\d+\.\d+\b)*\s*[)\]]?/gi, ONE_ID = /^p\d+\.\d+$/
+export function withoutIds(value: unknown): unknown {
+  if (typeof value === 'string') return ONE_ID.test(value) || !/\bp\d+\.\d+\b/.test(value) ? value : value.replace(FACT_IDS, '').replace(/([.!?:])\s*\.(?!\w)/g, '$1').replace(/\s+([.,;])/g, '$1').trim()
+  if (Array.isArray(value)) return value.map(withoutIds)
+  return value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, inside]) => [key, withoutIds(inside)])) : value
+}
+
 export function repair<T>(schema: z.ZodType<T>, value: unknown): Repaired<T> {
   const cut: string[] = [], dropped: string[] = []
   const fix = (value: unknown, at: Json, path: string): unknown => {

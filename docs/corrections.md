@@ -10,16 +10,16 @@ Two models worked on the ten library guides, Claude Opus 5.6 and Claude Fable 5.
 |---|---|---|---|---|---|
 | DocuSign | 47 | 40 | 10 | docusign-28, docusign-30 to docusign-32 | docusign-22, docusign-26, docusign-27 |
 | GitHub | 39 | 32 | 2 | github-28 to github-33, github-t3 | none |
-| Google | 75 | 54 | 8 | google-29 to google-30, google-33 to google-34, google-36 to google-38, google-a18 to google-a31 | none |
+| Google | 80 | 54 | 8 | google-29 to google-30, google-33 to google-34, google-36 to google-38, google-a18 to google-a36 | none |
 | HubSpot | 53 | 50 | 5 | hubspot-31, hubspot-33, hubspot-36 | none |
 | LinkedIn | 49 | 41 | 4 | linkedin-29 to linkedin-36 | none |
 | Microsoft | 58 | 42 | 8 | microsoft-29, microsoft-31 to microsoft-34, microsoft-a19 | microsoft-1, microsoft-9 to microsoft-11, microsoft-21 to microsoft-24, microsoft-26, microsoft-28 |
-| Notion | 37 | 30 | 3 | notion-29, notion-31 to notion-32, notion-a1 to notion-a4 | none |
-| Shopify | 70 | 52 | 11 | shopify-29 to shopify-33, shopify-35 to shopify-40, shopify-a19 to shopify-a21, shopify-p5, shopify-t3 to shopify-t4 | shopify-26 |
+| Notion | 39 | 30 | 3 | notion-29, notion-31 to notion-32, notion-a1 to notion-a6 | none |
+| Shopify | 72 | 52 | 11 | shopify-29 to shopify-33, shopify-35 to shopify-40, shopify-a19 to shopify-a23, shopify-p5, shopify-t3 to shopify-t4 | shopify-26 |
 | Slack | 62 | 55 | 11 | slack-29 to slack-30, slack-a21 to slack-a24, slack-t2 | none |
 | Spotify | 44 | 39 | 6 | spotify-28 to spotify-32 | none |
 
-No fact had to be removed. 72 facts came last, nine for each provider whose answer involves a review. A review of the finished site had found requirements that four guides left out, so we searched again for all eight. The other model read every one of the 72 quotes where it stands and had 24 facts reworded. Another 29 came from the third review: nine for Slack, six for Google, four each for Shopify, HubSpot and Microsoft, two for DocuSign. The fourth review added 11: five for Microsoft, five for Shopify, one for GitHub. The fifth added four: two for Google, two for Slack. One model found each gap, the other read the page. The last audit, on the evening of 23 December, added 26: fourteen for Google, four each for Slack and Notion, three for Shopify, one for Microsoft. Those 26 were found by Claude Opus 5.6 and compared with their pages by other Opus 5.6 agents, so no second model has read them.
+No fact had to be removed. 72 facts came last, nine for each provider whose answer involves a review. A review of the finished site had found requirements that four guides left out, so we searched again for all eight. The other model read every one of the 72 quotes where it stands and had 24 facts reworded. Another 29 came from the third review: nine for Slack, six for Google, four each for Shopify, HubSpot and Microsoft, two for DocuSign. The fourth review added 11: five for Microsoft, five for Shopify, one for GitHub. The fifth added four: two for Google, two for Slack. One model found each gap, the other read the page. The last audit, on the evening of 23 December, added 26: fourteen for Google, four each for Slack and Notion, three for Shopify, one for Microsoft. Then a separate agent tried to disprove those 26 on their pages. 19 held, six left something out, one said too much, and none was wrong. All seven were changed, and nine facts were added for what was missing: five for Google, two each for Shopify and Notion. All of these agents were Claude Opus 5.6, so no second model has read these 35.
 
 Most of the changed facts had a true quote and a statement that said too much, too little, or left out a condition. In a few, only a date or a better source was missing.
 
@@ -87,6 +87,7 @@ The site was changed after each of these. The one about our rules is narrowed, n
 | The Google guide has the rules that Google sets for AI agents | It lacked the one that decides most: from February 1, 2027 external agents have to use Google's own MCP servers or gwscli, not the plain Gmail API | An agent compared 19 statements of the library with the providers' pages, on the last evening |
 | The script for Composio is complete | It named no permissions. Composio then asks for its own default set, and for Gmail that is the whole mailbox | An agent followed the guides as a developer would |
 | "List every address that will call Shopify for your product" is enough for the allowlist | With Composio the calls come from Composio's addresses, and the guide did not say so | The same sample |
+| The scripts for Composio can run as they stand | TypeScript's strict setting refused every copy, because an environment value can be missing. And an app called 1Password would have got a variable that begins with a digit. The scripts now check their values first | We compiled all 19 copies against Composio's SDK 0.36.0 and ran them with the network replaced by a stand-in |
 
 ## A last sample of the guidance
 

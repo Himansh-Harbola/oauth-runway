@@ -1,8 +1,8 @@
 {
  "library": {
   "guides": 10,
-  "facts": 534,
-  "pages": 202,
+  "facts": 543,
+  "pages": 205,
   "copies": 1,
   "reported": 18,
   "matchedOn": "2026-12-23",
@@ -81,7 +81,7 @@
  "second": {
   "opened": 435,
   "changed": 68,
-  "added": 85,
+  "added": 94,
   "addedDeciding": [],
   "left": 14,
   "leftDeciding": [],
@@ -104,10 +104,10 @@
    },
    {
     "provider": "Google",
-    "facts": 75,
+    "facts": 80,
     "opened": 54,
     "changed": 8,
-    "added": 21,
+    "added": 26,
     "left": 0
    },
    {
@@ -136,18 +136,18 @@
    },
    {
     "provider": "Notion",
-    "facts": 37,
+    "facts": 39,
     "opened": 30,
     "changed": 3,
-    "added": 7,
+    "added": 9,
     "left": 0
    },
    {
     "provider": "Shopify",
-    "facts": 70,
+    "facts": 72,
     "opened": 52,
     "changed": 11,
-    "added": 17,
+    "added": 19,
     "left": 1
    },
    {
@@ -422,6 +422,11 @@
    "had": "\"List every address that will call Shopify for your product\" is enough for the allowlist",
    "truth": "With Composio the calls come from Composio's addresses, and the guide did not say so",
    "how": "The same sample"
+  },
+  {
+   "had": "The scripts for Composio can run as they stand",
+   "truth": "TypeScript's strict setting refused every copy, because an environment value can be missing. And an app called 1Password would have got a variable that begins with a digit. The scripts now check their values first",
+   "how": "We compiled all 19 copies against Composio's SDK 0.36.0 and ran them with the network replaced by a stand-in"
   }
  ],
  "trials": {

@@ -1,5 +1,5 @@
 import { aboutBuilding, developerHosts, docsSite, siteOf, sourceOf } from '../official.ts'
-import { canonical, linksIn, readPage, type Page } from '../pages.ts'
+import { canonical, linksIn, readPage, samePage, type Page } from '../pages.ts'
 import { safeFetch } from '../safe-fetch.ts'
 import type { Guide, Observation, SourceKind } from '../schema.ts'
 import type { Hit } from '../search.ts'
@@ -15,20 +15,20 @@ const MOST_CANDIDATES = 40, EACH_FURTHER = 5
 const WORTH: Record<SourceKind, number> = { official: 3, official_unconfirmed: 2, official_blog: 1, official_forum: 1, composio: 0, reported: -1 }
 
 /** The same help article in Italian and in Korean says nothing new, and takes the place of a page that does. */
-const TRANSLATED = /\/(?:ar|cs|da|de|es|fi|fr|he|hu|id|it|ja|ko|nb|nl|no|pl|pt|ro|ru|sv|th|tr|uk|vi|zh)(?:[-_][a-z]{2,4})?\/|^https?:\/\/(?:de|es|fr|it|ja|ko|nl|pl|pt|ru|zh)\./i
+const TRANSLATED = /\/(?:docs?[-_])?(?:ar|cs|da|de|es|fi|fr|he|hu|id|it|ja|ko|nb|nl|no|pl|pt|ro|ru|sv|th|tr|uk|vi|zh)(?:[-_][a-z]{2,4})?\/|^https?:\/\/(?:de|es|fr|it|ja|ko|nl|pl|pt|ru|zh)\./i
 
 export function rank(run: Pick<Run, 'subject'>, hits: (Hit & { bonus?: number })[]): Omit<Candidate, 'id'>[] {
   const byAddress = new Map<string, Omit<Candidate, 'id'>>(), names = run.subject.name.toLowerCase().split(/[()]/).map(n => n.replace(/[^\p{L}\p{N}]/gu, '')).filter(n => n.length > 1)
   // The same page with and without "?tab=2" is one page.
   const plainPaths = new Set(hits.map(h => canonical(h.url)).filter(u => !u.includes('?')))
   for (const hit of hits) {
-    const full = canonical(hit.url), bare = full.split('?')[0].replace(/\/$/, ''), url = plainPaths.has(bare) ? bare : full, source = sourceOf(url, run.subject.sites), seen = byAddress.get(url)
+    const full = canonical(hit.url), bare = full.split('?')[0].replace(/\/$/, ''), url = plainPaths.has(bare) ? bare : full, source = sourceOf(url, run.subject.sites), seen = byAddress.get(samePage(url))
     // Another company's page about its own review process answers the wrong question, however well it matches.
     if (TRANSLATED.test(url) || /^https?:\/\/[^/]*@|\/\.well-known\/|\.(?:json|xml|png|jpe?g|svg|zip)$|\/search\/?\?/i.test(url)) continue
     if (source === 'reported' && !names.some(n => `${hit.title} ${url}`.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(n))) continue
     const score = promise(hit).score + WORTH[source] + (hit.bonus ?? 0)
     if (seen) { seen.score = Math.max(seen.score, score) + 0.5; if (hit.excerpt.length > seen.excerpt.length) seen.excerpt = hit.excerpt; seen.title ||= hit.title; continue }
-    byAddress.set(url, { url, title: hit.title, excerpt: hit.excerpt, source, developerHost: null, score })
+    byAddress.set(samePage(url), { url, title: hit.title, excerpt: hit.excerpt, source, developerHost: null, score })
   }
   return [...byAddress.values()].sort((a, b) => b.score - a.score)
 }
@@ -99,6 +99,7 @@ export async function discover(run: Run): Promise<{ candidates: Candidate[]; oau
     { objective: `${name}'s own OAuth reference: sign-in address, scopes, rules for the redirect address, how long access and refresh tokens last`, queries: [`${name} OAuth 2.0 authorization scopes`, `${name} refresh token expiration`], max: 10 },
     { objective: `How an administrator of a ${name} customer allows or blocks third-party apps, and what changes after an app is approved`, queries: [`${name} admin approve third-party apps`, `${name} update approved app new scopes review`], max: 10 },
     { objective: `Whether ${name} still accepts new apps and API access requests: what it has closed, ended, limited or moved in the last twelve months, from what date, and what replaces it`, queries: [`${name} API no longer accepting new applications`, `${name} API deprecation shutdown announcement`, `${name} developer changelog access ends`], max: 10 },
+    { objective: `How a customer of ${name} lets another company's product into its own ${name} account: connect, authorize or install an app, act on behalf of another account, or hand over a key`, queries: [`${name} let customers connect their own ${name} account to my application`, `${name} authorize access to another account on behalf of customers`], max: 10 },
   ]
   const [metadata, developer, found, more] = await Promise.all([readMetadata(run), askDeveloperSites(run), Promise.all(questions.map(q => search(run, q))), Promise.all(further.map(q => search(run, q, true)))])
   // Without an answer about the review there is no guide worth waiting for, so what was refused is asked once more.
@@ -113,10 +114,10 @@ export async function discover(run: Run): Promise<{ candidates: Candidate[]; oau
   const ranked = rank(run, [...found.flatMap(f => f.hits.map(h => ({ ...h, bonus: 1 }))), ...listed])
   const doors = developer.hosts.map(page => ({ url: canonical(page.finalUrl), title: page.title, excerpt: page.text.slice(0, 400), source: sourceOf(page.finalUrl, run.subject.sites), developerHost: new URL(page.finalUrl).hostname, score: 4 }))
   const inHost = (url: string) => { try { const host = new URL(url).hostname; return doors.find(d => d.developerHost === host)?.developerHost ?? null } catch { return null } }
-  const rest = ranked.filter(c => !doors.some(d => d.url === c.url) && c.score > 0).map(c => ({ ...c, developerHost: inHost(c.url) }))
-  const list = [...doors, ...rest.slice(0, MOST_CANDIDATES - doors.length)], listedNow = new Set(list.map(c => c.url))
+  const rest = ranked.filter(c => !doors.some(d => samePage(d.url) === samePage(c.url)) && c.score > 0).map(c => ({ ...c, developerHost: inHost(c.url) }))
+  const list = [...doors, ...rest.slice(0, MOST_CANDIDATES - doors.length)], listedNow = new Set(list.map(c => samePage(c.url)))
   // Each further question adds its own best pages at the end, in the order of the search. It never pushes another page out.
-  for (const { hits } of more) for (const c of hits.flatMap(h => rank(run, [h])).filter(c => c.source.startsWith('official') && !listedNow.has(c.url)).slice(0, EACH_FURTHER)) if (!listedNow.has(c.url)) { listedNow.add(c.url); list.push({ ...c, developerHost: inHost(c.url) }) }
+  for (const { hits } of more) for (const c of hits.flatMap(h => rank(run, [h])).filter(c => c.source.startsWith('official') && !listedNow.has(samePage(c.url))).slice(0, EACH_FURTHER)) if (!listedNow.has(samePage(c.url))) { listedNow.add(samePage(c.url)); list.push({ ...c, developerHost: inHost(c.url) }) }
   const candidates = list.map((c, i) => ({ ...c, id: `u${i + 1}` }))
   return { candidates, ...metadata }
 }

@@ -1927,7 +1927,7 @@
      "variant": null,
      "kind": "api_create",
      "title": "Create the app from a JSON manifest",
-     "detail": "Call apps.manifest.create with a JSON manifest. Enter your redirect address as a Redirect URL under App Management. The redirect_uri you send must match that URL or be a subdirectory of it. Ask only for scopes your product uses: adding permissions later makes affected workspaces reinstall. If you plan to list the app, leave out legacy and restricted scopes such as search:read. Without token rotation the access token never expires. With it, the token expires every 12 hours. Composio's slack toolkit acts as the person who connects, so list its scopes as user scopes. For a bot, use its slackbot toolkit.",
+     "detail": "Call apps.manifest.create with a JSON manifest. Enter your redirect address as a Redirect URL under App Management. The redirect_uri you send must match that URL or be a subdirectory of it. Ask only for scopes your product uses: adding permissions later makes affected workspaces reinstall. If you plan to list the app, leave out legacy and restricted scopes such as search:read. Without token rotation the access token never expires. With it, the token expires every 12 hours. Composio's slack toolkit acts as the person who connects, so enter the scopes you chose as user scopes. For a bot, use its slackbot toolkit.",
      "doneWhen": "The app appears in your Slack app settings with your redirect address and scopes.",
      "claimIds": [
       "slack-25",

@@ -142,11 +142,15 @@ it('waiting for the administrator of a customer is not waiting for the provider'
 })
 
 it('the same figure on two pages is not a disagreement', () => {
-  const [first] = at('slack').claims, claim = (id: string, statement: string, min: number | null, max: number | null, polarity = 'asserts') => ({ ...first, id, question: 'limits_before_review', statement, quote: statement, polarity, quantity: { min, max, unit: 'user', per: null } })
+  const [first] = at('slack').claims, claim = (id: string, statement: string, min: number | null, max: number | null, polarity = 'asserts') => ({ ...first, id, finalUrl: `https://docs.slack.dev/${id}`, question: 'limits_before_review', statement, quote: statement, polarity, quantity: { min, max, unit: 'user', per: null } })
   const shown = (...claims: ReturnType<typeof claim>[]) => viewOf({ ...at('slack'), claims, computed: { ...at('slack').computed!, conflicts: [{ topic: 'User limit', claimIds: claims.map(c => c.id), by: 'writer' }] } } as unknown as Guide).conflicts.length
   expect(shown(claim('a', 'An app is limited to 10 users.', null, 10), claim('b', 'More than 10 users need approval.', 10, null))).toBe(0)
   expect(shown(claim('a', 'An app is limited to 10 users.', null, 10), claim('b', 'An app is limited to 25 users.', null, 25))).toBe(1)
   expect(shown(claim('a', 'An app is limited to 10 users.', null, 10), claim('b', 'There is no limit of 10 users.', null, 10, 'denies'))).toBe(1)
+  // Two sentences on one page are two rules, unless one says yes and the other no.
+  expect(shown(claim('a', 'An app is limited to 10 users.', null, 10), { ...claim('b', 'There is no limit of 10 users.', null, 10, 'denies'), finalUrl: 'https://docs.slack.dev/a' })).toBe(1)
+  expect(shown({ ...claim('a', 'Only a company may apply.', null, null), question: 'eligibility' }, { ...claim('b', 'A private person may not apply.', null, null, 'denies'), question: 'eligibility', finalUrl: 'https://docs.slack.dev/a' })).toBe(0)
+  expect(shown(claim('a', 'An app is limited to 10 users.', null, 10), { ...claim('b', 'An app is limited to 25 users.', null, 25), finalUrl: 'https://docs.slack.dev/a' })).toBe(0)
   // 250 posts and 1,000 replies a day are two limits, and a writer who says that two rules stand side by side is not reporting a conflict.
   const pair = [claim('a', 'An app may send 250 posts a day.', null, 250), claim('b', 'An app may send 1,000 replies a day.', null, 1000)]
   const marked = (topic: string, by: 'code' | 'writer') => viewOf({ ...at('slack'), claims: pair, computed: { ...at('slack').computed!, conflicts: [{ topic, claimIds: ['a', 'b'], by }] } } as unknown as Guide).conflicts.length

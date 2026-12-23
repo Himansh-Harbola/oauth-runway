@@ -42,6 +42,9 @@ const composio = new Composio() // reads COMPOSIO_API_KEY
 const request = await composio.connectedAccounts.link('your-user-id', 'ac_...')
 console.log(request.redirectUrl) // this person opens it, signs in and agrees`
 
+/** A toolkit that takes a key, or a server's own credentials, has no use for a redirect address or an OAuth script. */
+export const takesOauth = (composio: Guide['app']['composio']) => !composio || composio.auth.some(a => /^(?:OAUTH1|OAUTH2|DCR_OAUTH)$/.test(a))
+
 /** First: the address to register. Second: the keys, right before the first connection. `ownDomain`: the provider checks who owns the callback's domain. */
 export function composioSteps(guide: Pick<Guide, 'app'>, ownDomain = false): [ExtraStep, ExtraStep] {
   const { name, composio } = guide.app, env = secretNames(name), copyFirst = `Copy the client ID and the client secret from your app's page at ${name}. If it shows separate keys for development and production, take the pair for the accounts that will connect. `

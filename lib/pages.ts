@@ -1,5 +1,5 @@
 import { BlockedUrlError, safeFetch } from './safe-fetch.ts'
-import { decode, htmlToText, titleOf } from './text.ts'
+import { htmlToText, markdownToText, titleOf } from './text.ts'
 
 /** Reading one page, the same way for the library and for live runs, so a quote checked once checks again. */
 
@@ -15,6 +15,8 @@ export function publishedOf(url: string, html: string): string | null {
 
 /** The year in a page's copyright line, when it is an old one: nobody has touched the page since. A recent year says nothing. */
 export function leftAloneSince(text: string, thisYear = new Date().getFullYear()): string | null {
+  // One footer serves every article of a help centre, new ones too, so its year says nothing about this page.
+  if (/\bpowered by (?:zendesk|intercom|freshdesk|help ?scout)\b/i.test(text)) return null
   const last = Math.max(0, ...[...text.matchAll(/(?:©|\(c\)|\bcopyright\b)\s*(?:20\d\d\s*[-\u2013,]\s*)?(20\d\d)/gi)].map(m => Number(m[1])))
   return last && last <= thisYear - 3 ? `${last}-12-31` : null
 }
@@ -40,12 +42,15 @@ export function canonical(url: string): string {
   } catch { return url }
 }
 
+/** Many docs sites list a page twice: for people, and as Markdown with ".md" at the end. For comparing only. A page is opened at the address where it was found. */
+export const samePage = (url: string) => canonical(url).replace(/\.mdx?$/i, '')
+
 export async function readPage(url: string, { signal, timeoutMs = 12_000 }: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Page> {
   const page: Page = { url, finalUrl: url, title: '', status: 0, via: 'direct', text: '', links: [], fetchedAt: new Date().toISOString(), published: null, reason: null }
   try {
     const got = await safeFetch(url, { signal, timeoutMs }), html = /html/i.test(got.type) || /^\s*</.test(got.body)
     page.status = got.status; page.finalUrl = got.url; page.title = html ? titleOf(got.body) : (got.body.match(/^#\s+(.+)$/m)?.[1] ?? '').slice(0, 160)
-    page.text = html ? htmlToText(got.body) : decode(got.body); page.via = html ? 'direct' : 'markdown'; page.links = linksIn(got.body, got.url); page.published = publishedOf(got.url, got.body)
+    page.text = html ? htmlToText(got.body) : markdownToText(got.body); page.via = html ? 'direct' : 'markdown'; page.links = linksIn(html ? got.body : `${got.body}\n${page.text}`, got.url); page.published = publishedOf(got.url, got.body)
     const wall = WALL.test(page.title) || (page.text.length < 1500 && WALL.test(page.text))
     if (got.status === 200 && page.text.length >= ENOUGH && !wall) return page
     page.reason = wall ? 'asks for a human check' : got.status !== 200 ? `answered ${got.status}` : EMPTY

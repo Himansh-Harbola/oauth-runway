@@ -16,7 +16,7 @@ export function Lines({ lines, most = 4 }: { lines: Line[]; most?: number }) {
 }
 
 type Tone = 'go' | 'hold' | 'stop' | 'agent' | undefined
-const GATE: Record<RouteView['gates'][number]['kind'], [IconName, Tone]> = { payment: ['card', undefined], plan: ['card', undefined], eligibility: ['key', undefined], customer_admin: ['building', undefined], personal: ['closed', 'stop'], ai: ['alert', 'stop'], installs: ['users', 'hold'] }
+const GATE: Record<RouteView['gates'][number]['kind'], [IconName, Tone]> = { payment: ['card', undefined], plan: ['card', undefined], eligibility: ['key', undefined], customer_admin: ['building', undefined], personal: ['closed', 'stop'], ai: ['alert', 'stop'], installs: ['users', 'hold'], unlisted: ['right', 'go'] }
 const Tile = ({ icon, tone, title, children }: { icon: IconName; tone?: Tone; title: string; children: ReactNode }) => <div className="g-tile" data-tone={tone}><Icon name={icon} size={22} /><h3>{title}</h3><div>{children}</div></div>
 
 const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)

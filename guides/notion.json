@@ -933,7 +933,7 @@
    "audience": "me",
    "appliesTo": "Every app of this kind",
    "product": null,
-   "statement": "A new internal connection can open no page until someone grants it access. Without that, every API request returns an error.",
+   "statement": "A new internal connection can open no page until someone grants it access. Without that, requests for pages and databases return an error.",
    "quote": "A newly created connection has no page access by default. If you skip this step, any API request will return an error.",
    "quantity": null,
    "polarity": "asserts",
@@ -947,11 +947,11 @@
    "sourceKind": "official",
    "sourceDate": null,
    "via": "markdown",
-   "fetchedAt": "2026-12-23T17:41:12.753Z",
+   "fetchedAt": "2026-12-23T18:24:00.157Z",
    "pageHash": "d39b6a096fc7f68c",
    "context": "ction. step 4 search for your connection and select it. step 5 confirm the connection can access the page and all of its child pages. [!warning] your connection needs page access to make api requests a newly created connection has no page access by default. if you skip this step, any api request will return an error. use the content access tab or add connections menu to grant access before making requests. authentication internal connections authenticate every api request using the api token retrieved from the co",
    "support": "yes",
-   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Reworded after a second agent had tried to disprove it.",
    "check": null
   },
   {
@@ -1030,6 +1030,58 @@
    "context": "fore you create a shared connection. third-party tools that ask you to paste a notion token and should act with your notion permissions. notion workers development and deployment with the notion cli. don't use a pat to authenticate a product used by many notion users. create a public connection so each user can authorize access with oauth. for a team-owned automation that should not depend on one person's permissions, use an internal connection. how pats work crea",
    "support": "yes",
    "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "auth_type",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "A personal access token expires after 1 year at the latest. You choose the date when you create it.",
+   "quote": "Choose an **Expiration** of **7 days**, **30 days**, **90 days**, **180 days**, or **1 year**. The form shows the exact expiration date before and after you create the token. If you don't choose an expiration, the token expires after 1 year.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "notion-a5",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens",
+   "finalUrl": "https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens",
+   "pageTitle": "Personal access tokens",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T18:24:00.158Z",
+   "pageHash": "fd3bc4719e996a0b",
+   "context": "ilities and expiration. if a workspace picker appears, select the workspace the token belongs to. step 4 select create token, then copy the token value and store it securely. you can't view it again. choose an expiration of 7 days, 30 days, 90 days, 180 days, or 1 year. the form shows the exact expiration date before and after you create the token. if you don't choose an expiration, the token expires after 1 year. create a new pat and update your scripts or tools before then. expired tokens return an unauthorized error. revoke a pat revoke a pat immediately if it is exposed, no longer needed, or associated wit",
+   "support": "yes",
+   "supportNote": "Added in the night of December 23, after a second agent had tried to disprove the facts of the last audit. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "object_not_found can mean that the page or database has not been shared with your connection.",
+   "quote": "`\"object_not_found\"` | Given the bearer token used, the resource does not exist. This error can also indicate that the resource has not been shared with owner of the bearer token.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "notion-a6",
+   "url": "https://developers.notion.com/reference/status-codes",
+   "finalUrl": "https://developers.notion.com/reference/status-codes",
+   "pageTitle": "Status codes",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T18:24:00.159Z",
+   "pageHash": "cf52d22d21cc22fc",
+   "context": " invalid.\" 403 \"restricted resource\" the token lacks permission, or the request exceeds a workspace block limit. the message explains the cause. \"api token does not have access to this resource.\" 404 \"object not found\" given the bearer token used, the resource does not exist. this error can also indicate that the resource has not been shared with owner of the bearer token. if the connection name is available, it will be included in the error message. \"could not find database with id: be907abe-510e-4116-a3d1-7ea71018c06f. make sure the relevant pages and databases are s",
+   "support": "yes",
+   "supportNote": "Added in the night of December 23, after a second agent had tried to disprove the facts of the last audit. Found by one agent, compared with the page by another.",
    "check": null
   }
  ],
@@ -1163,10 +1215,11 @@
    ],
    "otherRoutes": [
     {
-     "text": "For your own scripts, a personal access token is quicker. It uses your own permissions, so you share no page with it. Do not use it for a product that other people use.",
+     "text": "For your own scripts, a personal access token saves the step of sharing pages. It uses your own permissions and expires after 1 year at the latest. Do not use it for a product that many Notion users use.",
      "claimIds": [
       "notion-a3",
-      "notion-a4"
+      "notion-a4",
+      "notion-a5"
      ]
     },
     {
@@ -1272,7 +1325,7 @@
      "variant": null,
      "kind": "console_form",
      "title": "Choose what the internal connection may do and which pages it sees",
-     "detail": "Open the connection's Configuration tab and choose its capabilities. They set what the connection may do. Then open the Content access tab, click Edit access and select the pages and databases it may reach. A new connection can open none of them, and without this step every API request returns an error.",
+     "detail": "Open the connection's Configuration tab and choose its capabilities. They set what the connection may do. Then open the Content access tab, click Edit access and select the pages and databases it may reach. A new connection can open none of them. Without this step, requests for your pages and databases return an error.",
      "doneWhen": "The Configuration tab shows your capabilities, and the Content access tab lists your pages.",
      "claimIds": [
       "notion-14",
@@ -1511,13 +1564,14 @@
      "cost": "minutes"
     },
     {
-     "symptom": "Every request with the internal token returns an error.",
-     "errorText": null,
+     "symptom": "Requests for your pages return an error with the internal token.",
+     "errorText": "object_not_found",
      "cause": "A new internal connection has no access to any page.",
      "fix": "Open the Content access tab, click Edit access and select the pages and databases it may reach.",
      "claimIds": [
       "notion-a1",
-      "notion-a2"
+      "notion-a2",
+      "notion-a6"
      ],
      "cost": "minutes"
     }

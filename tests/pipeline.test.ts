@@ -64,14 +64,14 @@ describe('a whole run', () => {
     expect(guide.computed!.routes[1].signLine).toBe('5 to 15 min, works for up to 25 users'); expect(guide.computed!.routes[2].signLine).toContain('review: usually within 6 business days')
     expect(guide.app.oauth.authorizeUrl).toBe('https://quillbox.com/oauth/authorize')
   })
-  it('asks five further questions, and their pages join the list without pushing one out', async () => {
-    const LATER = /terms for developers|testers, test users|OAuth reference|administrator of a|still accepts new apps/, many = (from: string, n: number) => hits(...Array.from({ length: n }, (_, i) => `${from}-app-review-${i}`))
+  it('asks six further questions, and their pages join the list without pushing one out', async () => {
+    const LATER = /terms for developers|testers, test users|OAuth reference|administrator of a|still accepts new apps|lets another company's product/, many = (from: string, n: number) => hits(...Array.from({ length: n }, (_, i) => `${from}-app-review-${i}`))
     const asked: Record<string, string[]> = { One: [], Two: [] }, two = (name: 'One' | 'Two'): SearchService => ({ name: `${name} (free)`, copyOrder: 1, copies: async () => [], search: async (r: SearchRequest) => { asked[name].push(r.objective); return LATER.test(r.objective) ? many(r.objective.replace(/\W+/g, '').slice(0, 24), 8) : many('first', 60) } })
     let list = ''; const { guide } = await run({ services: [two('One'), two('Two')], models: [model({ select: prompt => { list = prompt; return { picks: [{ n: 1, question: 'create_app' }, { n: 2, question: 'review_time' }, { n: 3, question: 'cost' }] } } })] })
     const shown = [...list.matchAll(/^(\d+)\. (\S+)$/gm)].map(m => m[2]), first = shown.filter(u => /\/first-app-review-/.test(u)).length
-    expect(shown.length).toBe(65); expect(shown.slice(-25).every(u => !/\/first-/.test(u))).toBe(true); expect(first).toBeGreaterThan(30)
+    expect(shown.length).toBe(70); expect(shown.slice(-30).every(u => !/\/first-/.test(u))).toBe(true); expect(first).toBeGreaterThan(30)
     // Each free service allows a limited number of calls an hour, so they share the work.
-    expect(asked.Two.length).toBeGreaterThanOrEqual(5); expect(asked.Two.slice(0, 5).every(o => LATER.test(o))).toBe(true); expect(asked.One.some(o => LATER.test(o))).toBe(false)
+    expect(asked.Two.length).toBeGreaterThanOrEqual(6); expect(asked.Two.slice(0, 6).every(o => LATER.test(o))).toBe(true); expect(asked.One.some(o => LATER.test(o))).toBe(false)
     expect(guide.coverage.searches.filter(s => s.ok).length).toBeGreaterThanOrEqual(8)
   })
   it('leaves out the address of a private person', () => {

@@ -48,7 +48,7 @@ describe('what the live page says, from what the pipeline tells it', () => {
   it('counts what was searched, read, kept and thrown out', async () => {
     const s = story(run(), stamp(await play()), true)
     expect(stop(s.stops, 'identify').sum).toBe('quillbox.com, matched in at least two ways.')
-    expect(stop(s.stops, 'discover').sum).toBe('9 searches, 27 results.')
+    expect(stop(s.stops, 'discover').sum).toBe('10 searches, 30 results.')
     expect(stop(s.stops, 'read')).toMatchObject({ state: 'done', trouble: '1 could not be read.' }); expect(stop(s.stops, 'read').details.find(d => d.bad)).toMatchObject({ where: 'quillbox.com', side: 'not read: answered 403', href: 'https://quillbox.com/blocked' })
     expect(stop(s.stops, 'extract').sum).toBe('3 facts kept, 1 thrown out by the quote check.'); expect(stop(s.stops, 'gap').sum).toMatch(/^Looked again for: who can connect before a review, .* and [a-z ]+\./)
     expect(s.facts).toBe(3); expect(s.groups.map(g => g.question)).toEqual(['create_app', 'review_trigger', 'review_time'])
@@ -60,7 +60,7 @@ describe('what the live page says, from what the pipeline tells it', () => {
   })
   it('a search that was refused never looks like a search that found nothing', async () => {
     const s = story(run(), stamp(await play({ services: [service('Down', { ok: false, reason: 'unauthorized' }), service('Fake', found)] })), true), { trouble, details, sum } = stop(s.stops, 'discover')
-    expect(sum).toBe('9 searches, 27 results.'); expect(trouble).toBe('9 attempts failed.'); expect(details.filter(d => d.bad).map(d => d.side)).toEqual(Array(9).fill('failed: Down refused our key')); expect(details).toHaveLength(18); expect(JSON.stringify(details)).not.toContain('"0 results"')
+    expect(sum).toBe('10 searches, 30 results.'); expect(trouble).toBe('10 attempts failed.'); expect(details.filter(d => d.bad).map(d => d.side)).toEqual(Array(10).fill('failed: Down refused our key')); expect(details).toHaveLength(20); expect(JSON.stringify(details)).not.toContain('"0 results"')
   })
   it('says that it waits, while it waits for a search service', async () => {
     const events = stamp([{ type: 'stage', stage: 'identify', state: 'start' }, { type: 'pause', seconds: 30 }])

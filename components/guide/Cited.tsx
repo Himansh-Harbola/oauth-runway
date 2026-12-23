@@ -18,7 +18,7 @@ export function Source({ proof, no }: { proof: Proof; no: number }) {
       <p>{proof.statement}</p>
       <blockquote>{proof.kind === 'tested' ? proof.quote : <q>{plain(proof.quote)}</q>}</blockquote>
       <figcaption>
-        {proof.label}. {proof.link ? <a href={proof.link} target="_blank" rel="noreferrer">{proof.page}</a> : proof.page}{proof.host && `, ${proof.host}`}. {proof.kind === 'tested' ? 'Done' : 'Read'} on {proof.read}.{proof.note && ` ${proof.note}`}
+        {proof.label}. {proof.link ? <a href={proof.link} target="_blank" rel="noreferrer">{proof.page}</a> : proof.page}{proof.host && `, ${proof.host}`}. {proof.kind === 'tested' ? 'Done' : 'Read'} on {proof.read}.{proof.about && ` About: ${proof.about}.`}{proof.note && ` ${proof.note}`}
         {proof.link && <span className="g-print">{proof.link.replace(/#.*$/, '')}</span>}
       </figcaption>
     </figure>
@@ -62,6 +62,7 @@ export function Proofs({ all, order, how, children }: { all: Record<string, Proo
                 <div><dt>In this guide it says</dt><dd>{p.statement}</dd></div>
                 <div><dt>{OURS(p) ? 'Where' : 'Page'}</dt><dd>{p.page}{p.host && <span className="soft"> on {p.host}</span>}</dd></div>
                 <div><dt>{p.kind === 'tested' ? 'Done on' : 'Read on'}</dt><dd>{p.read}</dd></div>
+                {p.about && <div><dt>About</dt><dd>{p.about}</dd></div>}
                 {p.note && <div><dt>Keep in mind</dt><dd>{p.note}</dd></div>}
                 {!OURS(p) && <div><dt>How this guide was checked</dt><dd>{how}</dd></div>}
               </dl>

@@ -1,4 +1,5 @@
 import { QUESTIONS, STEP_OWNER, WORK_MINUTES, type Claim, type DraftRoutes, type Observation, type Question } from './schema.ts'
+import { reachesUnlisted } from './words.ts'
 
 /** The words sent to the model. Page text is always data inside a boundary that is random for every run. */
 
@@ -29,10 +30,14 @@ ${allQuestions}
   are listed. They hold what is forbidden, what to hand in, and the forms that stand before the review.
 - Include the page about testing with other people before the approval (test users, sandbox, roles), and the OAuth page
   with the scopes, the redirect rules and how long a connection lasts, if they are listed.
+- Include the page about how a customer lets another company's product into its own ${app} account (connect, authorise or
+  install an app, act on behalf of another account), under whatever name ${app} has for it. An app that works only in
+  the account that made it does not answer how customers connect.
 - If a page says that the API, access to it or a kind of app is closed to new developers, ending or moving, pick it
   first, with the page about what replaces it. A changelog or an announcement of the last year often holds this.
 - Prefer today's docs over old forum threads.
-- Skip pages about people signing in to ${app} with another provider; that is the opposite direction.
+- Skip pages about people signing in to ${app} with another provider; that is the opposite direction. Skip pages about
+  another kind of review too: of a workspace, a sender of e-mail or messages, a message template or content.
 - When ${app} has an older and a newer kind of app side by side, pick the page about creating the newer one too.
 - Include at most 2 pages from other sites, and only when no official page seems to cover the question.
 
@@ -73,7 +78,8 @@ Rules
 3. quantity holds a number only if the quote states it. For "several weeks", use null.
 4. review_time covers only the provider's review of the app. Token lifetimes go under token_lifetime, request
    limits under rate_limits, secret expiry under renewal. A user's or staff member's report of their own wait is
-   review_time too, with appliesTo saying whose wait it was.
+   review_time too, with appliesTo saying whose wait it was. Approval of a workspace, a sender, a message template
+   or content is not the review of an app: no question about reviews covers it.
 5. Use polarity "denies" (for example "no review is needed") only when a sentence says so. If a page
    does not mention something, return nothing for it; the guide shows that as "not found".
 6. For pre_review_access set access: "before_review" if the passage says these people can connect with no
@@ -100,8 +106,13 @@ Easy to miss, and costly for the developer. Return each one the pages state:
 - every separate approval: review of the app, business or identity check, domain check, security audit, permission
   for a country or region, the switch that makes the app live, and which comes first.
 - exceptions and faster ways: early review, waivers, exemptions, who may ask and how.
+- whose accounts an app can reach: only the account, workspace or organisation that made it, or that it signs in as
+  itself and never for a user (client credentials only). Then it is no way in for customers (pre_review_access, "closed").
 - how an account outside the developer's own gets in: install link, package, distribution setting, tester list, its
-  administrator's approval.
+  administrator's approval. If any customer can install an app that no store lists, say so (pre_review_access).
+- whether customers may be asked for their own keys or tokens, or have to go through OAuth (eligibility).
+- what this kind of app cannot do for a customer who has agreed: actions, data or regions that it does not reach (scopes).
+- customers in another region or data centre who need another sign-in or API address.
 - for a test, sandbox or development mode: who can connect, the exact number, what does not work there, and the screen
   where an account is added. Often the developer's own account has to be added too.
 - test and live environments with their own client IDs, secrets, redirect addresses or limits: which is for what.
@@ -183,9 +194,9 @@ export function judgePrompt(items: Pick<Claim, 'id' | 'question' | 'statement' |
 in appliesTo. Use only the text given, not what you know about the provider.
 
 yes: a careful developer would accept the statement from this text alone.
-narrowed: the text supports a narrower statement. Write that statement in "fixed", using no number that
-  is not in the quote.
-no: the text is about something else, says less, or says the opposite.
+narrowed: the text supports a narrower or weaker statement, such as "should" where the statement says "must". Write
+  that statement in "fixed", using no number that is not in the quote.
+no: the text is about something else, or says the opposite.
 
 Look for these faults: a rule for one kind of app applied to all apps; "may", "should" or "up to" turned
 into a certainty; a time that is not about review or approval; a first-response time given as the whole
@@ -301,14 +312,33 @@ variant is null).
 ${facts(input)}`
 }
 
-/** Only for live runs with small models, after the question itself. Their steps were too few, and the list for customers began after the app existed. The library's questions stay as they are. */
+/** Only for live runs with small models, after the question itself. The library's questions stay as they are. Five of the first eleven real runs took the listing in the provider's store for the only way to everyone. */
+export const routeCare = (claims: Claim[]): string => {
+  const ways = claims.filter(c => reachesUnlisted(c.quote)).map(c => c.id).slice(0, 8)
+  return `
+
+Before you return the routes, check the one for "everyone" once more. "everyone" means any customer of the developer's
+own product. It does not mean being found in the provider's store.
+- If any customer can connect an app that is not listed there, that app is the route for "everyone" too, with the same
+  creation, review and claims as for "pilot". The listing is then a choice: put it in otherRoutes with its claims.
+- Keep the listing as the route for "everyone" only if a claim says that customers cannot connect without it, or caps
+  how many can.
+- Some providers approve a partner or a plan before they hand out the keys. Each such approval with a published time is
+  a stage of the wait: its claim belongs in waitStageClaimIds of every route that goes through it.${ways.length ? `\n- These claims speak about apps without a listing: ${ways.join(', ')}.` : ''}`
+}
+
+/** The same for the steps. There were too few, and the list for customers began after the app existed. */
 export const MORE_CARE = `
 
 Before you return the steps, check them:
 - A reader sees one list only: the steps of their audience, and the earlier ones with carriesOver true. Go through the
   three lists one by one. Each begins with the account and the creation of the app, and ends with one real connection by
   an account of that audience (test_connection). If customers use the same account, app or secret, set carriesOver to true
-  on those steps.
+  on those steps. Set it to false when a claim says that the app works only in the account that made it, or signs in as
+  itself (client credentials, a private app, a personal key): customers cannot use it. If no claim describes another
+  way in for them, write no steps for them.
+- What the provider approves before it hands out the keys (a partner application, a plan) is a step of its own and stands
+  before the step that gets the keys, not beside the final submission.
 - Most guides need 8 to 14 steps. Copying the client ID and secret, entering the redirect address, choosing scopes, the
   texts, links and pictures for a listing, and the test account or video for the reviewer are steps of their own when
   the claims ask for them.

@@ -1900,7 +1900,7 @@
     "audience": "everyone",
     "appliesTo": "Every app of this kind",
     "product": null,
-    "statement": "You keep all of your first $1,000,000 USD of lifetime app revenue and 85% of what comes after. A 2.9% processing fee applies to all billing.",
+    "statement": "You keep all of your first $1,000,000 USD of lifetime app revenue and 85% of what comes after. A 2.9% processing fee and sales tax apply to all billing.",
     "quote": "You keep 100% of your first $1,000,000 USD in lifetime gross app revenue, and 85% of earnings above that. Only revenue earned on or after January 1, 2025 counts toward this threshold. All billing is subject to a 2.9% processing fee and applicable sales tax.",
     "quantity": null,
     "polarity": "asserts",
@@ -1913,11 +1913,63 @@
     "sourceKind": "official",
     "sourceDate": null,
     "via": "markdown",
-    "fetchedAt": "2026-12-23T17:41:12.750Z",
+    "fetchedAt": "2026-12-23T18:24:00.150Z",
     "pageHash": "704eeb977d4603dd",
     "context": "are' md: 'https://shopify.dev/docs/apps/launch/distribution/revenue-share.md' --- revenue share for shopify app store developers shopify's revenue share model is designed to help app developers grow. you keep 100% of your first $1,000,000 usd in lifetime gross app revenue, and 85% of earnings above that. only revenue earned on or after january 1, 2025 counts toward this threshold. all billing is subject to a 2.9% processing fee and applicable sales tax. get started to access the revenue share plan, you need to register with the shopify app store for a one-time fee of $19 usd per partner account. if you distribute your app to multiple merchants, you ",
     "support": "yes",
-    "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+    "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Reworded after a second agent had tried to disprove it.",
+    "check": null
+   },
+   {
+    "id": "shopify-a22",
+    "question": "prerequisites",
+    "audience": "all",
+    "appliesTo": "Every app of this kind",
+    "product": null,
+    "statement": "If you run Composio in your own network, the requests come from that network and not from Composio's addresses.",
+    "quote": "A [BYOC deployment](/docs/deployment/byoc) or a self-hosted installation sends requests from its own network, not from these addresses. Allowlist that network's egress addresses instead.",
+    "quantity": null,
+    "polarity": "asserts",
+    "access": null,
+    "pageDate": null,
+    "speaker": null,
+    "url": "https://docs.composio.dev/docs/security/outbound-ips",
+    "finalUrl": "https://docs.composio.dev/docs/security/outbound-ips",
+    "pageTitle": "Outbound IP addresses (/docs/security/outbound-ips)",
+    "sourceKind": "composio",
+    "sourceDate": null,
+    "via": "markdown",
+    "fetchedAt": "2026-12-23T18:24:00.152Z",
+    "pageHash": "773686654ef71cb1",
+    "context": "ery address for your region. requests can come from any of them, so a partial list makes connections fail intermittently. if you use the same oauth app or credentials in both regions, add both lists. a byoc deployment or a self-hosted installation sends requests from its own network, not from these addresses. allowlist that network's egress addresses instead. if the service keeps separate allowlists, such as one for access tokens and one for refresh tokens, add every address to each. some services take each address as its own range, with the same start an",
+    "support": "yes",
+    "supportNote": "Added in the night of December 23, after a second agent had tried to disprove the facts of the last audit. Found by one agent, compared with the page by another.",
+    "check": null
+   },
+   {
+    "id": "shopify-a23",
+    "question": "cost",
+    "audience": "everyone",
+    "appliesTo": "Every app of this kind",
+    "product": null,
+    "statement": "Developers who earned $20,000,000 USD or more in the App Store in the year before, or whose company takes in $100,000,000 USD or more, pay 15% on all app revenue.",
+    "quote": "Developers who earned $20,000,000 USD or more through the Shopify App Store in the prior calendar year, or who have a gross company revenue of $100,000,000 USD or more, pay 15% revenue share on all app revenue.",
+    "quantity": null,
+    "polarity": "asserts",
+    "access": null,
+    "pageDate": null,
+    "speaker": null,
+    "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+    "finalUrl": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+    "pageTitle": "Revenue share for Shopify App Store developers",
+    "sourceKind": "official",
+    "sourceDate": null,
+    "via": "markdown",
+    "fetchedAt": "2026-12-23T18:24:00.153Z",
+    "pageHash": "704eeb977d4603dd",
+    "context": " in the dev dashboard. its app earnings is a gross figure for that app on that store, including credits and refunds. it isn't your progress toward the $1,000,000 usd threshold, and it isn't a payout. developers who earned $20,000,000 usd or more through the shopify app store in the prior calendar year, or who have a gross company revenue of $100,000,000 usd or more, pay 15% revenue share on all app revenue. the 0% rate on the first $1,000,000 usd doesn't apply. shopify reassesses eligibility for standard rates each year. this doesn't reset the $1,000,000 usd threshold. shopify will reach out to confirm ",
+    "support": "yes",
+    "supportNote": "Added in the night of December 23, after a second agent had tried to disprove the facts of the last audit. Found by one agent, compared with the page by another.",
     "check": null
    }
   ],
@@ -1960,27 +2012,30 @@
    },
    {
     "step": "Set an IP allowlist for the custom app",
-    "add": "If Composio makes the calls, add all of Composio's outbound addresses for your region. They are on its page Outbound IP addresses.",
+    "add": "If Composio Cloud makes the calls, add all of Composio's outbound addresses for your region, from its page Outbound IP addresses. If you run Composio in your own network, add that network's addresses instead.",
     "doneWhen": "The settings show every address that will call Shopify, including those of Composio if you use it.",
     "claimIds": [
      "shopify-a19",
-     "shopify-a20"
+     "shopify-a20",
+     "shopify-a22"
     ]
    },
    {
     "step": "Set and enforce an IP allowlist for the public app",
-    "add": "If Composio makes the calls, add all of Composio's outbound addresses for your region. They are on its page Outbound IP addresses.",
+    "add": "If Composio Cloud makes the calls, add all of Composio's outbound addresses for your region, from its page Outbound IP addresses. If you run Composio in your own network, add that network's addresses instead.",
     "doneWhen": "The Dev Dashboard shows the allowlist as enforced, and a call succeeds from wherever your product calls Shopify.",
     "claimIds": [
      "shopify-a19",
-     "shopify-a20"
+     "shopify-a20",
+     "shopify-a22"
     ]
    },
    {
     "step": "Take merchant payments through Shopify",
-    "add": "Count on a processing fee of 2.9% on all billing. Shopify takes no share of your first $1,000,000 USD of lifetime app revenue.",
+    "add": "Count on a processing fee of 2.9% plus sales tax on all billing. Shopify takes no share of your first $1,000,000 USD of lifetime app revenue and 15% of what comes after. Very large companies pay 15% from the start.",
     "claimIds": [
-     "shopify-a21"
+     "shopify-a21",
+     "shopify-a23"
     ]
    }
   ],
@@ -2047,9 +2102,10 @@
    },
    {
     "symptom": "API calls fail with a 403.",
-    "add": "If Composio makes the calls, its outbound addresses must be on the list too.",
+    "add": "With Composio Cloud, add its outbound addresses. If you run Composio yourself, add those of your own network.",
     "claimIds": [
-     "shopify-a19"
+     "shopify-a19",
+     "shopify-a22"
     ]
    }
   ]
