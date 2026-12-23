@@ -2,6 +2,8 @@
 
 **How long until my users can connect this app, and what do I do first?**
 
+**Try it: https://oauth-runway-six.vercel.app**
+
 A developer who builds an AI agent types an app, such as Slack or Gmail. The site answers for three cases: just me, my first customers, anyone. It shows the work, the provider's wait, and the steps in order, each with who acts: the developer's agent, the developer, a customer or the provider. Every fact links to the sentence it came from. A guide can be shared as a page, as Markdown, or as a prompt for a coding agent.
 
 ![The home page. Slack's three answers stand as rows on the left and as three runways on the right.](docs/home.jpg)
@@ -14,9 +16,9 @@ So this site answers that question and links to Composio's guides for the clicks
 
 ## Where to look first
 
-1. [Slack](http://127.0.0.1:3000/g/slack), once for "Just me" and once for "Anyone". That is the whole idea.
+1. [Slack](https://oauth-runway-six.vercel.app/g/slack), once for "Just me" and once for "Anyone". That is the whole idea.
 2. An app nobody prepared: type its name on the home page and watch.
-3. [How we checked](http://127.0.0.1:3000/checked): what we tried, what we had wrong, what nobody has proven.
+3. [How we checked](https://oauth-runway-six.vercel.app/checked): what we tried, what we had wrong, what nobody has proven.
 
 ## Run it
 
