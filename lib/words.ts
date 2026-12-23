@@ -1,0 +1,105 @@
+import { siteOf } from './official.ts'
+import type { Question } from './schema.ts'
+
+/**
+ * Plain word rules, used in three places: to rank pages before any are read, to look for a fact a model says is
+ * missing, and to pull out sentences when no model is available. They find text. They never decide what it means.
+ */
+
+const TIME = '(?:business |working )?(?:minutes?|hours?|days?|weeks?|months?)'
+const COUNT = '(?:\\d[\\d,]*|one|two|three|four|five|six|seven|ten|several|a few|a couple of)'
+const REVIEW = '(?:review|approv|verif|certif|assess)\\w*'
+const THINGS = '(?:users?|installs?|installations?|workspaces?|accounts?|athletes?|connections?|shops?|stores?|customers?|teams?|organi[sz]ations?)'
+
+/** A sentence that matches probably answers the question. */
+export const SAYS: Partial<Record<Question, RegExp>> = {
+  pre_review_access: new RegExp(`(?:before|until|prior to|without) [^.]{0,60}\\b${REVIEW}|\\b(?:test users?|testers?|development mode|test mode|testing mode|unverified|unpublished|unapproved)\\b[^.]{0,90}\\b(?:connect|install|authori[sz]e|access|users?|only|limit)|\\bonly\\b[^.]{0,40}\\b(?:your own|the owner|your team|your workspace|your organi[sz]ation)`, 'i'),
+  review_trigger: new RegExp(`\\b(?:must|needs? to|required to|have to|has to)\\b[^.]{0,50}\\b${REVIEW}|\\b(?:submit|request|apply)\\b[^.]{0,50}\\b(?:for )?${REVIEW}|\\b${REVIEW} (?:is|isn't|is not|are)(?: not)? (?:required|needed|necessary|mandatory)`, 'i'),
+  review_time: new RegExp(`\\b(?:${REVIEW}|respon\\w+|process\\w*)\\b[^.]{0,160}\\b${COUNT}(?: to \\d+| ?- ?\\d+)? ${TIME}|\\b${COUNT}(?: to \\d+| ?- ?\\d+)? ${TIME}\\b[^.]{0,120}\\b${REVIEW}`, 'i'),
+  limits_before_review: new RegExp(`\\b(?:up to|maximum|max|limit(?:ed)? (?:to|of)|only|first|cap of|no more than|more than|exceeds?)\\b[^.]{0,40}\\b\\d[\\d,]*\\b[^.]{0,30}\\b${THINGS}`, 'i'),
+  eligibility: /\b(?:only|exclusively) (?:available|open|offered) (?:to|for)\b|\b(?:partners?|enterprise)[ -]only\b|\bapply (?:to|for) (?:access|become|the)\b|\brequest access\b|\beligib\w+|\bnot (?:currently )?accepting\b|\bwait ?list\b|\bregistered (?:business|company|legal entity)/i,
+  create_app: /\b(?:create|register|add|set up)\b (?:an?|your|the|new)?[^.]{0,24}\b(?:apps?|applications?|clients?|integrations?|connectors?)\b/i,
+  redirect_rules: /\b(?:redirect|callback)[ _](?:ur[il]s?|addresses?|domains?)\b[^.]{0,140}\b(?:must|match\w*|https|exact\w*|localhost|wildcards?|allowed|register\w*)\b/i,
+  review_steps: /\b(?:submission|submit|review|verification)\b[^.]{0,120}\b(?:videos?|demo|screenshots?|test accounts?|privacy policy|screencast|credentials|logo)\b/i,
+  rejection_reasons: /\breject\w*|\bdeclined?\b|\bnot (?:be )?approved\b/i,
+  token_lifetime: /\b(?:access|refresh) tokens?\b[^.]{0,100}\b(?:expires?|valid|lasts?|lifetime)\b/i,
+  rate_limits: /\brate[ -]?limit\w*|\b\d[\d,]* (?:requests?|calls?) (?:per|an?|every|\/)/i,
+  irreversible: /\b(?:cannot|can't|can not) (?:be )?(?:changed?|undone|undo|revert\w*|reversed|edited|switch\w*)\b|\bpermanent(?:ly)?\b|\birreversibl\w+/i,
+  cost: /(?:\$|€|£|\busd ?)\d|\b(?:paid|premium|enterprise|business) (?:plan|subscription|tier)\b|\bfees?\b/i,
+  /** Capitals matter: "AI", not the "ai" inside a word. */
+  ai_rules: /\b[Aa]rtificial [Ii]ntelligence\b|\b(?:AI|LLMs?)\b|\b[Mm]achine [Ll]earning\b|\b[Ll]anguage [Mm]odels?\b/,
+}
+
+export function sentencesIn(text: string): string[] {
+  return text.split('\n').flatMap(line => line.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)).map(s => s.trim()).filter(s => s.length >= 20 && s.length <= 320)
+}
+
+export const sentencesFor = (question: Question, text: string, most = 3): string[] => {
+  const says = SAYS[question]
+  return says ? [...new Set(sentencesIn(text).filter(s => says.test(s)))].slice(0, most) : []
+}
+
+/** A heading, a piece that begins in the middle, or a line of code, of data or of a table, is no sentence. */
+const NO_SENTENCE = /^\s*#{1,6}\s|^[a-z]|^["'{\[(<|`]|"\s*:|=\s*https?:|\|\s|[{};]\s*$|^\w? ?"/
+/** "Add scheduling to your AI apps" is advertising. A rule says what one must or may not do. */
+const RULE = /\b(?:must|may not|cannot|can['’]t|don['’]t|do not|not allowed|required?|only|prohibit\w*|forbid\w*)\b/i
+/** For sentences that no model has read. Asked when they are found, and again when they are drawn: a saved page gets the rule of today. */
+export const worthShowing = (question: Question, sentence: string) => !NO_SENTENCE.test(sentence) && (question !== 'ai_rules' || RULE.test(sentence))
+
+/** What a condition sounds like, and what it is about. Together they mark a passage that is worth a second question. */
+const MUST = /\b(?:must|shall|requir\w+|mandatory|needs? to|needed|ha(?:ve|s) to|cannot|can't|can not|not (?:be )?(?:allowed|permitted|supported|available|accepted)|prohibit\w*|only|at (?:least|most)|no more than|up to|maximum|before|until|unless|except\w*|early|earlier|expedit\w*|exempt\w*|waive\w*|recommend\w*|include\w*|provide|following)\b/i
+const ABOUT = /\b(?:review\w*|approv\w*|verif\w*|publish\w*|unpublished|submi\w*|production|go(?:es|ing)? live|live mode|launch\w*|audit\w*|assess\w*|compan(?:y|ies)|business(?:es)?|partners?|regions?|countr(?:y|ies)|videos?|demo|screencast|test(?:ers?| users?| accounts?)|privacy policy|redirect\w*|callback\w*|allow ?list|domains?|client (?:id|key|secret)s?|credentials|sandbox|admin\w*|paid|fees?|re-?authori[sz]\w*|train(?:ing)?|scrap\w*|index(?:ing)?)\b/i
+const DECISIVE: Question[] = ['pre_review_access', 'limits_before_review', 'review_trigger', 'review_time', 'review_steps', 'eligibility', 'irreversible', 'redirect_rules', 'ai_rules', 'cost']
+
+/** The passages of a page that state a condition, best first in choosing and in page order in the answer. A list stays with the line that introduces it. */
+export function conditions(text: string, most = 30): string[] {
+  const lines = text.split('\n').map(l => l.replace(/\s+/g, ' ').trim()), found: { text: string; at: number; worth: number }[] = []
+  const worth = (s: string) => (DECISIVE.some(q => SAYS[q]!.test(s)) ? 3 : 0) + (MUST.test(s) && ABOUT.test(s) ? 2 : 0)
+  for (let i = 0; i < lines.length; i++) {
+    if (/^#{1,6} /.test(lines[i])) continue
+    if (/:$/.test(lines[i]) && lines[i].length >= 20 && worth(lines[i])) {
+      let block = lines[i], k = i + 1
+      for (; k < lines.length && k <= i + 16; k++) { if (/:$/.test(lines[k]) || block.length + lines[k].length > 900) break; if (lines[k]) block += `\n${lines[k]}` }
+      if (block !== lines[i]) { found.push({ text: block, at: i, worth: 4 }); i = k - 1; continue }
+    }
+    for (const s of lines[i].split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)) if (s.length >= 25 && s.length <= 700 && !s.endsWith('?') && worth(s) >= 2) found.push({ text: s, at: i, worth: worth(s) })
+  }
+  const seen = new Set<string>()
+  return found.filter(f => !seen.has(f.text) && !!seen.add(f.text)).sort((a, b) => b.worth - a.worth).slice(0, most).sort((a, b) => a.at - b.at).map(f => f.text)
+}
+
+const TOPICS = {
+  review: [4, /review|approv|verif|submi(?:t|ssion)|certif|go-?live|production|publish/i],
+  limits: [3, /limit|quota|sandbox|\btest(?:ing|ers?)?\b|development-?mode|unverified|draft/i],
+  create: [3, /oauth|authenti|authori[sz]|creat(?:e|ing)|regist(?:er|ration)|getting-?started|quick-?start|\bapps?\b/i],
+  rules: [2, /polic(?:y|ies)|\bterms\b|guideline|agreement|requirement|eligib|partner|\bai\b/i],
+  news: [1, /changelog|release-?notes|whats-?new|deprecat|announce/i],
+  /** What a customer pays is marketing. What a developer pays to call the API can decide whether a way in is open. Without the "^" a long excerpt is searched again from each of its letters, and the whole server waits. */
+  cost: [2, /^(?=.*\b(?:api|docs?|dev|developers?|platform|partners?)\b)(?=.*\b(?:pric(?:ing|es)|credits?|billing|fees?)\b)/is],
+} as const satisfies Record<string, readonly [number, RegExp]>
+export type Topic = keyof typeof TOPICS
+const OPPOSITE = /sign-?in-?with|log-?in-?with|social-?login|single-?sign|\bsso\b|\bsaml\b|\bcareers?\b|\bjobs?\b|\bwebinars?\b|\bcustomer-?stories\b/i
+/** One API call per page. Useful to a programmer, silent about approval. */
+const ONE_CALL = /\/(?:api-)?reference\/[^/]*(?:get|post|put|patch|delete|list|create|update)[-_]|\/(?:operations|methods|endpoints)\//i
+const OTHER_LANGUAGE = /\/(?:ja|de|fr|es|pt|ko|zh|it|nl|pl|ru|tr|id|vi|th|sv|cs|da|fi|nb|he|ar)(?:[-_][a-z]{2,4})?\//i
+
+/** How promising a page looks from its address, title and search excerpt alone. */
+export function promise(page: { url: string; title: string; excerpt: string }): { score: number; topics: Topic[] } {
+  let path = page.url
+  try { const u = new URL(page.url); path = u.hostname.replace(siteOf(page.url) ?? '', '') + u.pathname } catch { /* keep the whole address */ }
+  const name = `${page.title} ${path.replace(/[/_.]+/g, ' ')}`, topics: Topic[] = []
+  let score = 0
+  for (const [topic, [weight, words]] of Object.entries(TOPICS) as [Topic, readonly [number, RegExp]][]) {
+    const loud = words.test(name), quiet = words.test(page.excerpt)
+    if (loud || quiet) topics.push(topic)
+    score += loud ? weight : quiet ? weight / 3 : 0
+  }
+  if (OPPOSITE.test(name) || (/\bpricing\b/i.test(name) && !topics.includes('cost'))) score -= 4
+  if (ONE_CALL.test(page.url)) score -= 4
+  if (OTHER_LANGUAGE.test(page.url)) score -= 6
+  return { score, topics }
+}
+
+const NOT_NEEDED = /(?<!\b(?:might|may|could) )\b(?:not (?:required?|requiring|needed|necessary|mandatory)|(?:does|do|did|is|are)(?: not|n[’']t) (?:need|requir)\w*)\b/gi, DEMAND = /\b(?:requir\w+|must|needs? to|ha(?:ve|s) to|only after|until|before)\b/i
+/** "App Review: not required", and nothing beside it that asks for one after all. */
+export const saysNotNeeded = (statement: string) => statement.search(NOT_NEEDED) >= 0 && !DEMAND.test(statement.replace(NOT_NEEDED, ' '))

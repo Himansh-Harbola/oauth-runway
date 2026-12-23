@@ -1,0 +1,30 @@
+{
+  "aliases": { "x": "Twitter", "xcom": "Twitter", "xtwitter": "Twitter", "twitterx": "Twitter", "msteams": "Microsoft Teams", "teams": "Microsoft Teams", "gcal": "Google Calendar", "calendar": "Google Calendar", "gdrive": "Google Drive", "drive": "Google Drive", "gsheets": "Google Sheets", "sheets": "Google Sheets", "googlemail": "Gmail",
+    "office365": "Microsoft 365", "o365": "Microsoft 365", "sfdc": "Salesforce", "qbo": "QuickBooks", "fb": "Facebook", "ig": "Instagram", "mondaycom": "Monday", "aad": "Microsoft Entra ID", "azuread": "Microsoft Entra ID", "notionso": "Notion" },
+  "families": [
+    { "name": "Google", "aliases": ["google", "googleworkspace", "gsuite", "googleapps", "googleapi", "googleapis"], "first": ["Gmail", "Google Calendar", "Google Drive", "Google Sheets", "YouTube"], "prefix": "Google " },
+    { "name": "Microsoft", "aliases": ["microsoft", "microsoftgraph", "msgraph", "azure"], "first": ["Outlook", "Microsoft Teams", "OneDrive", "SharePoint", "Excel"], "prefix": "Microsoft " },
+    { "name": "Meta", "aliases": ["meta"], "first": ["Facebook", "Instagram", "WhatsApp", "Meta Ads", "Threads"], "prefix": "Meta " },
+    { "name": "Atlassian", "aliases": ["atlassian"], "first": ["Jira", "Confluence", "Trello", "Bitbucket", "Jira Service Management"], "prefix": "Atlassian " },
+    { "name": "Zoho", "aliases": ["zohocorp"], "first": ["Zoho", "Zoho Mail", "Zoho Books", "Zoho Desk", "Zoho Calendar"], "prefix": "Zoho " },
+    { "name": "Adobe", "aliases": ["adobe"], "first": [], "prefix": "Adobe " },
+    { "name": "Amazon", "aliases": ["amazon", "aws"], "first": [], "prefix": "Amazon " }
+  ],
+  "addresses": { "x.com": "Twitter", "google.com": "Google", "gmail.com": "Gmail", "atlassian.com": "Atlassian", "atlassian.net": "Atlassian", "microsoft.com": "Microsoft", "azure.com": "Microsoft", "office.com": "Microsoft", "live.com": "Outlook", "intuit.com": "QuickBooks",
+    "meta.com": "Meta", "slack.dev": "Slack", "shopify.dev": "Shopify", "notion.so": "Notion", "notion.com": "Notion", "youtu.be": "YouTube", "zoom.us": "Zoom" },
+  "sites": {
+    "slack.com": ["slack.dev"], "shopify.com": ["shopify.dev"], "notion.so": ["notion.com"], "notion.com": ["notion.so"], "github.com": ["github.blog"],
+    "google.com": ["gmail.com", "youtube.com"], "gmail.com": ["google.com"], "youtube.com": ["google.com"], "linkedin.com": ["learn.microsoft.com/en-us/linkedin/", "learn.microsoft.com/linkedin/"], "outlook.com": ["microsoft.com"], "live.com": ["microsoft.com"], "office.com": ["microsoft.com"], "microsoft.com": ["azure.com", "office.com"],
+    "sendgrid.com": ["twilio.com"], "facebook.com": ["meta.com"], "instagram.com": ["facebook.com", "meta.com"], "whatsapp.com": ["facebook.com", "meta.com"], "threads.net": ["facebook.com", "meta.com", "threads.com"], "threads.com": ["facebook.com", "meta.com", "threads.net"], "messenger.com": ["facebook.com", "meta.com"], "oculus.com": ["meta.com"], "fitbit.com": ["google.com"], "nest.com": ["google.com"], "waze.com": ["google.com"], "firebase.com": ["google.com"], "looker.com": ["google.com"], "powerbi.com": ["microsoft.com"], "sharepoint.com": ["microsoft.com"], "onedrive.com": ["microsoft.com"], "onenote.com": ["microsoft.com"], "yammer.com": ["microsoft.com"], "bing.com": ["microsoft.com"], "marketo.com": ["adobe.com"], "workfront.com": ["adobe.com"], "frame.io": ["adobe.com"], "magento.com": ["adobe.com"], "concur.com": ["sap.com"], "ariba.com": ["sap.com"], "successfactors.com": ["sap.com"], "quickbooks.com": ["intuit.com"],
+    "twitter.com": ["x.com"], "x.com": ["twitter.com"], "trello.com": ["atlassian.com"], "bitbucket.org": ["atlassian.com"], "canva.com": ["canva.dev"], "front.com": ["frontapp.com"], "pingone.com": ["pingidentity.com"]
+  },
+  "library": [
+    { "id": "google", "title": "Google (Gmail)", "about": "Gmail", "covers": ["Google", "Gmail", "YouTube", "Google *"],
+      "narrow": { "apps": ["Google Drive", "Google Docs", "Google Sheets", "Google Slides"], "claimId": "google-10", "who": "Anyone, only with drive.file", "big": "A simpler check", "small": "drive.file is a non-sensitive permission", "note": "With drive.file alone the check is simpler, because Google counts it as non-sensitive." } },
+    { "id": "microsoft", "title": "Microsoft (Outlook and Graph)", "about": "Microsoft Graph, mail first", "covers": ["Microsoft", "Outlook", "OneDrive", "SharePoint", "Excel", "Microsoft *"] },
+    { "id": "slack", "covers": ["Slack", "Slackbot"] },
+    { "id": "linkedin", "covers": ["LinkedIn", "LinkedIn Ads"] }
+  ],
+  "prepared": ["Google", "Microsoft", "Slack", "LinkedIn", "GitHub", "HubSpot", "Notion", "Shopify", "DocuSign", "Spotify", "Zoom", "Salesforce", "QuickBooks", "Figma", "Dropbox", "Discord", "TikTok", "Instagram", "WHOOP"],
+  "perCustomer": ["Snowflake", "Workday", "ServiceNow", "NetSuite", "SAP SuccessFactors", "Okta", "Databricks"]
+}

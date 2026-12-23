@@ -1,0 +1,704 @@
+{
+ "library": {
+  "guides": 10,
+  "facts": 508,
+  "pages": 187,
+  "copies": 1,
+  "reported": 18,
+  "matchedOn": "2026-12-23",
+  "byPerson": 0,
+  "open": 33,
+  "disagree": 3,
+  "tried": [
+   "GitHub",
+   "Google",
+   "Notion"
+  ],
+  "questions": [
+   {
+    "id": "docusign",
+    "name": "DocuSign",
+    "open": 5
+   },
+   {
+    "id": "github",
+    "name": "GitHub",
+    "open": 3
+   },
+   {
+    "id": "google",
+    "name": "Google",
+    "open": 3
+   },
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "open": 3
+   },
+   {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "open": 3
+   },
+   {
+    "id": "microsoft",
+    "name": "Microsoft",
+    "open": 3
+   },
+   {
+    "id": "notion",
+    "name": "Notion",
+    "open": 3
+   },
+   {
+    "id": "shopify",
+    "name": "Shopify",
+    "open": 3
+   },
+   {
+    "id": "slack",
+    "name": "Slack",
+    "open": 3
+   },
+   {
+    "id": "spotify",
+    "name": "Spotify",
+    "open": 4
+   }
+  ],
+  "noTime": [
+   "DocuSign",
+   "LinkedIn",
+   "Shopify",
+   "Spotify"
+  ]
+ },
+ "example": {
+  "sentence": "Your integration may be eligible for automatic promotion to production without a Docusign review.",
+  "now": "An integration may qualify for automatic promotion to production without a Docusign review. Others go to a Go-Live review.",
+  "url": "https://developers.docusign.com/docs/esign-rest-api/go-live/"
+ },
+ "second": {
+  "opened": 435,
+  "changed": 68,
+  "added": 59,
+  "addedDeciding": [],
+  "left": 14,
+  "leftDeciding": [],
+  "rows": [
+   {
+    "provider": "DocuSign",
+    "facts": 47,
+    "opened": 40,
+    "changed": 10,
+    "added": 4,
+    "left": 3
+   },
+   {
+    "provider": "GitHub",
+    "facts": 39,
+    "opened": 32,
+    "changed": 2,
+    "added": 7,
+    "left": 0
+   },
+   {
+    "provider": "Google",
+    "facts": 61,
+    "opened": 54,
+    "changed": 8,
+    "added": 7,
+    "left": 0
+   },
+   {
+    "provider": "HubSpot",
+    "facts": 53,
+    "opened": 50,
+    "changed": 5,
+    "added": 3,
+    "left": 0
+   },
+   {
+    "provider": "LinkedIn",
+    "facts": 49,
+    "opened": 41,
+    "changed": 4,
+    "added": 8,
+    "left": 0
+   },
+   {
+    "provider": "Microsoft",
+    "facts": 57,
+    "opened": 42,
+    "changed": 8,
+    "added": 5,
+    "left": 10
+   },
+   {
+    "provider": "Notion",
+    "facts": 33,
+    "opened": 30,
+    "changed": 3,
+    "added": 3,
+    "left": 0
+   },
+   {
+    "provider": "Shopify",
+    "facts": 67,
+    "opened": 52,
+    "changed": 11,
+    "added": 14,
+    "left": 1
+   },
+   {
+    "provider": "Slack",
+    "facts": 58,
+    "opened": 55,
+    "changed": 11,
+    "added": 3,
+    "left": 0
+   },
+   {
+    "provider": "Spotify",
+    "facts": 44,
+    "opened": 39,
+    "changed": 6,
+    "added": 5,
+    "left": 0
+   }
+  ]
+ },
+ "setups": [
+  {
+   "provider": "Notion (MCP server)",
+   "made": "A client, registered by a script",
+   "time": "1.3 seconds",
+   "happened": "No account and no person needed. The sign-in went on to Notion's own page",
+   "stopped": "Before anybody signs in"
+  },
+  {
+   "provider": "Linear (MCP server)",
+   "made": "A client, registered by a script",
+   "time": "0.8 seconds",
+   "happened": "No account and no person needed. The consent page showed our name and redirect address",
+   "stopped": "Before anybody agrees"
+  },
+  {
+   "provider": "GitHub",
+   "made": "An OAuth app, from the form",
+   "time": "At once",
+   "happened": "No review and no waiting. The consent screen worked straight away",
+   "stopped": "Before \"Authorize\""
+  },
+  {
+   "provider": "Google",
+   "made": "An OAuth app with a Gmail read permission, in testing mode",
+   "time": "About 8 minutes",
+   "happened": "The owner was locked out of their own app until they were added as a test user",
+   "stopped": "Before \"Continue\""
+  }
+ ],
+ "learned": [
+  {
+   "saw": "Creating an app takes seconds or minutes. Every long wait is in the review",
+   "now": "Your work and the provider's wait are shown as two separate things"
+  },
+  {
+   "saw": "Two providers needed no person at all, because their MCP servers register a client by themselves",
+   "now": "Where Composio offers such a server, the guide names it as a shortcut and says what it does not cover"
+  },
+  {
+   "saw": "Google blocks the owner at sign-in until they add themselves as a test user. The setup form does not say so",
+   "now": "It is in the Google guide under \"What usually goes wrong\", marked \"We tested this\""
+  },
+  {
+   "saw": "Google's form has a separate checkbox: \"Use this client for an AI-powered agent\"",
+   "now": "It is in the Google steps, because the readers of this site build agents"
+  },
+  {
+   "saw": "A logo is optional, but a published app with a logo needs verification",
+   "now": "The Google steps say to leave the logo out until you are ready for it"
+  }
+ ],
+ "consoles": 12,
+ "outdated": [
+  {
+   "provider": "Slack",
+   "old": "You need 5 active workspaces before you can submit",
+   "now": "You need 10, and must stay at 10 for the whole review",
+   "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+  },
+  {
+   "provider": "Spotify",
+   "old": "You need 250,000 monthly users before you can apply",
+   "now": "That minimum went on 8 December 2026. Any registered business can apply",
+   "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers"
+  },
+  {
+   "provider": "HubSpot",
+   "old": "Create a public app or a private app in your account",
+   "now": "Neither can be created any more. New apps are developer projects",
+   "url": "https://developers.hubspot.com/docs/apps/legacy-apps/overview"
+  },
+  {
+   "provider": "Google",
+   "old": "For your own account, stay in Testing and reconnect every week",
+   "now": "Personal mode needs no verification and has no 7-day limit. You cannot change it later",
+   "url": "https://support.google.com/cloud/answer/15549945"
+  },
+  {
+   "provider": "Shopify",
+   "old": "Offline tokens never expire",
+   "now": "Apps created since 1 December 2026 must use offline tokens that expire",
+   "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens"
+  },
+  {
+   "provider": "DocuSign",
+   "old": "Make 20 successful API calls before you go live",
+   "now": "Removed in October 2025. A blog post that the help pages link to still repeats it",
+   "url": "https://community.docusign.com/developer-tools-175/no-more-20-api-calls-introducing-the-streamlined-integration-go-live-experience-in-apps-keys-25623"
+  },
+  {
+   "provider": "GitHub",
+   "old": "An OAuth app can have only one callback address",
+   "now": "It can have up to 10",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+  },
+  {
+   "provider": "Google",
+   "old": "Every app that reads Gmail pays for a security assessment",
+   "now": "Only when a server can reach that data, stored or not. Google itself charges nothing",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+  },
+  {
+   "provider": "LinkedIn",
+   "old": "Development access allows 100 calls a day, 10 for each member",
+   "now": "500 a day, 100 for each member",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access"
+  },
+  {
+   "provider": "Microsoft",
+   "old": "Reading mail never needs an administrator",
+   "now": "In new tenants, normal users cannot approve Mail.Read",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies"
+  },
+  {
+   "provider": "Notion",
+   "old": "Access tokens never expire and cannot be renewed",
+   "now": "There are refresh tokens now. Each renewal returns a new pair",
+   "url": "https://developers.notion.com/guides/authorization/overview"
+  },
+  {
+   "provider": "Shopify",
+   "old": "Create a custom app in the Shopify admin",
+   "now": "New custom apps are created in the Dev Dashboard",
+   "url": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard"
+  },
+  {
+   "provider": "Spotify",
+   "old": "Connections last for ever",
+   "now": "Every user signs in again 6 months after agreeing",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md"
+  },
+  {
+   "provider": "Spotify",
+   "old": "Use http://localhost while you develop",
+   "now": "Spotify refuses localhost. Use a loopback address with a port",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri"
+  }
+ ],
+ "mistakes": [
+  {
+   "had": "Google's security assessment is for apps that store Gmail data on a server",
+   "truth": "It is for every app whose data a server can reach, stored or not. A hosted agent that only passes mail through needs it too",
+   "how": "On the last morning both models opened the 19 facts that decide an answer and had been read by one of them. Both objected to this one"
+  },
+  {
+   "had": "Listing a Slack app only lifts limits",
+   "truth": "Slack's API terms forbid commercial distribution without authorisation. For most apps, submitting to the Marketplace is how you get it",
+   "how": "The other model checked our text against the terms"
+  },
+  {
+   "had": "Our rules decide how hard an app is, so a careless model cannot",
+   "truth": "With one wrong word from the writing model, Slack, Google, HubSpot and LinkedIn became \"Self-serve\" against 6 to 12 facts about their reviews. Now every such fact has to be accounted for, or the answer is \"Unclear\"",
+   "how": "We tried to break our own rule"
+  },
+  {
+   "had": "\"Multitenant apps are available to users in other tenants\" proves that Microsoft asks for no review",
+   "truth": "It does not say so. Both models had read it that way. The fact is still shown and no longer decides anything",
+   "how": "A third reading of all facts of that kind"
+  },
+  {
+   "had": "\"This provider has no OAuth\", taken from Composio's catalog",
+   "truth": "The catalog says how Composio connects, no more. Coinbase is listed with an API key and does offer OAuth to approved partners. The site now says only what the catalog knows",
+   "how": "A check against the provider's page"
+  },
+  {
+   "had": "\"0 pages found\" for an app",
+   "truth": "The search service had refused the call because we had asked too often. A failed search is now shown as failed",
+   "how": "A number that looked too clean"
+  },
+  {
+   "had": "\"A second model challenged every fact\", in our own status line",
+   "truth": "It opened the pages behind most of them. The table above has the figures",
+   "how": "Counting for this page"
+  },
+  {
+   "had": "Composio's shared apps are approved",
+   "truth": "HubSpot's was still waiting for approval. The site says \"usually\" and names what a shared app means for you",
+   "how": "Reading Composio's own page"
+  },
+  {
+   "had": "The redirect address in most of Composio's guides",
+   "truth": "Its current documentation calls that one old and names another. We show the current one",
+   "how": "Comparing the guides with the documentation"
+  },
+  {
+   "had": "86 of Composio's guides use the old address",
+   "truth": "That count had matched either address. 27 name only the old one, 14 only the new one, 43 both and 15 neither",
+   "how": "Counting again before publishing"
+  },
+  {
+   "had": "An address with the brand's name in it is official",
+   "truth": "That rule accepted appsforstrava.com. An address now needs a link from the provider or evidence of that kind",
+   "how": "A trial on five apps"
+  },
+  {
+   "had": "Our number check keeps out invented numbers",
+   "truth": "It also deleted a true sentence because \"each one you need\" was read as the number 1, and refused true facts whose error code stood beside the quote",
+   "how": "The same trial"
+  },
+  {
+   "had": "Sentences over a length limit are dropped",
+   "truth": "In a trial, 10 of 10 routes were over a limit and would have vanished. Long text is now shortened, never dropped",
+   "how": "Counting what a rule would remove"
+  },
+  {
+   "had": "A list of steps needs no more than 28",
+   "truth": "Google's list for \"Anyone\" and Zoom's have 35. Both lost their last steps, among them the real connection at the end. The limit is gone, and a test looks at the end of every list",
+   "how": "Grading the guides line by line"
+  },
+  {
+   "had": "A guide with 40 facts covers what a review asks for",
+   "truth": "Slack also wants a landing page, a support page and a privacy policy. HubSpot has a policy to accept, Microsoft wants two roles on one person, Google wants a video. Shopify lists no app without a user interface. None of it was in our guides. 116 facts and 13 steps were added",
+   "how": "Reviews of the finished site"
+  },
+  {
+   "had": "The Markdown copy of a guide says the same as the page",
+   "truth": "For Spotify and for LinkedIn Pages it said that anyone can connect without a review. Both have one. The page was right, the copy had no line for a route that only businesses may use",
+   "how": "Both models, in the fourth review"
+  },
+  {
+   "had": "A Google app is set to In production at the end, when everything is approved",
+   "truth": "It has to come before the verification. While an app is in Testing, Google's own pages say that verification is not required. We moved the step",
+   "how": "Opus 5.6, in the fifth review. Fable 5.2 read the page and agreed"
+  },
+  {
+   "had": "\"Use GitHub MCP: its server registers your client by itself, so there is no app to create\"",
+   "truth": "GitHub's MCP server needs an OAuth app like the rest of its API, and so does Box's. The site had offered this for every app with an MCP server in Composio's catalog. It now does so only where the catalog says that clients register themselves",
+   "how": "The sixth and last review"
+  },
+  {
+   "had": "A run fits into 270 seconds, as the calculated clock had shown",
+   "truth": "That clock counted searches, pages and model answers, and not the time of our own code. In a live run without a model key, one search pattern kept the whole server busy for 45 seconds over a long text. The same run now takes 11 seconds, and a test watches the pattern",
+   "how": "The last live run before handing over"
+  }
+ ],
+ "trials": {
+  "read": 58,
+  "found": 262,
+  "kept": 244,
+  "rows": [
+   {
+    "app": "Strava",
+    "read": 12,
+    "found": 59,
+    "kept": 56,
+    "grade": 8.5,
+    "fault": "Waits reported on a forum stood next to the official figure as if they were equal"
+   },
+   {
+    "app": "Figma",
+    "read": 14,
+    "found": 41,
+    "kept": 39,
+    "grade": 7.5,
+    "fault": "It missed the request limits that depend on the customer's seat, and that a connection expires after 90 days"
+   },
+   {
+    "app": "OpenWeather",
+    "read": 10,
+    "found": 22,
+    "kept": 19,
+    "grade": 7,
+    "fault": "It mixed in facts about a different product of a sister company"
+   },
+   {
+    "app": "Etsy",
+    "read": 10,
+    "found": 55,
+    "kept": 50,
+    "grade": 5.5,
+    "fault": "It never read Etsy's own developer site, and called an official closure \"recent reports\""
+   },
+   {
+    "app": "Canva",
+    "read": 12,
+    "found": 85,
+    "kept": 80,
+    "grade": 4.5,
+    "fault": "It could not say whether you can connect your own account today, and it mixed two products"
+   }
+  ],
+  "ruleFaults": [
+   {
+    "fault": "The rule for difficulty could not see who can connect before a review",
+    "fix": "Asking for it, and counting it"
+   },
+   {
+    "fault": "True evidence was lost when it was written for a wider group than the one asked about",
+    "fix": "Access for everyone also covers you. A review that you need is also needed by everyone"
+   },
+   {
+    "fault": "\"Anyone: works for up to 9,999 users\", where a review comes first above 10",
+    "fix": "For \"Anyone\", a cap on users means a review comes first"
+   },
+   {
+    "fault": "A true sentence was deleted because its year stood in the page's date and not in the quote",
+    "fix": "The date of a page now supports its year"
+   },
+   {
+    "fault": "A wait was shown to people who never wait",
+    "fix": "A wait is shown only on a route that has one"
+   },
+   {
+    "fault": "The wrong cap was shown",
+    "fix": "The smallest cap that the provider gives for outsiders is shown"
+   },
+   {
+    "fault": "Summaries ran to 500 characters",
+    "fix": "The limit now stands in the prompt as well"
+   },
+   {
+    "fault": "Two ways of creating the same app were both counted as work",
+    "fix": "The writer has to pick one"
+   }
+  ],
+  "graded": {
+   "rows": [
+    {
+     "app": "Figma",
+     "kept": 183,
+     "first": 6.5,
+     "grade": 7.5,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "It leaves out the request limits that depend on the customer's seat, and the duties in the Developer Terms"
+    },
+    {
+     "app": "QuickBooks",
+     "kept": 166,
+     "first": null,
+     "grade": 7,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "It leaves out the form that has to be filled in before Intuit hands out live keys, and the limit of the free tier"
+    },
+    {
+     "app": "Dropbox",
+     "kept": 157,
+     "first": 6,
+     "grade": 6.5,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "No step for linking the 50 users that Dropbox wants before it normally starts a review"
+    },
+    {
+     "app": "WHOOP",
+     "kept": 127,
+     "first": null,
+     "grade": 6,
+     "right": 0,
+     "mostly": 3,
+     "wrong": 0,
+     "fault": "It does not warn that WHOOP's terms forbid competing products and medical advice"
+    },
+    {
+     "app": "Discord",
+     "kept": 123,
+     "first": 4,
+     "grade": 6,
+     "right": 1,
+     "mostly": 2,
+     "wrong": 0,
+     "fault": "It never says which user permissions to ask for, or how to build the sign-in link"
+    },
+    {
+     "app": "Instagram",
+     "kept": 138,
+     "first": 4.5,
+     "grade": 5.5,
+     "right": 1,
+     "mostly": 2,
+     "wrong": 0,
+     "fault": "It does not say that Meta now recommends another way to sign in for new apps"
+    },
+    {
+     "app": "TikTok",
+     "kept": 93,
+     "first": 5.5,
+     "grade": 5.5,
+     "right": 0,
+     "mostly": 3,
+     "wrong": 0,
+     "fault": "It adds launch forms that belong to mini games, and leaves out how to add your own account to the sandbox"
+    },
+    {
+     "app": "Zoom",
+     "kept": 201,
+     "first": 5.5,
+     "grade": 6,
+     "right": 1,
+     "mostly": 2,
+     "wrong": 0,
+     "fault": "It leaves out Zoom's rule against training AI models with customer content, and shows Zoom's own figure for a first answer only as a side note"
+    },
+    {
+     "app": "Salesforce",
+     "kept": 256,
+     "first": 4,
+     "grade": 4,
+     "right": 0,
+     "mostly": 2,
+     "wrong": 1,
+     "fault": "It never says that the app has to be packaged and installed at the customer, or that more than one customer needs the partner program"
+    }
+   ],
+   "answers": 27,
+   "right": 9,
+   "mostly": 17,
+   "wrong": 1
+  },
+  "timed": {
+   "rows": [
+    {
+     "app": "Typeform",
+     "seconds": 171,
+     "kept": 113,
+     "before": null,
+     "grade": 7.5,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "Customers in the EU are only half covered: how to tell where an account lives, and the sign-in address of the new EU data center, are missing"
+    },
+    {
+     "app": "Miro",
+     "seconds": 123,
+     "kept": 110,
+     "before": null,
+     "grade": 7,
+     "right": 1,
+     "mostly": 2,
+     "wrong": 0,
+     "fault": "It never warns that a customer's own Miro administrator may have to approve the app first"
+    },
+    {
+     "app": "Airtable",
+     "seconds": 132,
+     "kept": 154,
+     "before": null,
+     "grade": 6.5,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "It never warns that administrators of Airtable's largest plan can block an app until they allow its client ID"
+    },
+    {
+     "app": "Oura",
+     "seconds": 135,
+     "kept": 120,
+     "before": null,
+     "grade": 6.5,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "It speaks of an \"Aggregator\" and never says who that is: anyone who passes Oura data on to business customers"
+    },
+    {
+     "app": "Box",
+     "seconds": 163,
+     "kept": 206,
+     "before": null,
+     "grade": 6,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "It says that no review was found and never mentions the optional review for Box's own app directory"
+    },
+    {
+     "app": "Threads",
+     "seconds": 160,
+     "kept": 210,
+     "before": 5.5,
+     "grade": 6,
+     "right": 2,
+     "mostly": 1,
+     "wrong": 0,
+     "fault": "Its list of choices that cannot be undone held rules of Meta's store for VR headsets, as if they were about Threads (changed since, see below)"
+    },
+    {
+     "app": "Webflow",
+     "seconds": 179,
+     "kept": 216,
+     "before": 5.5,
+     "grade": 6,
+     "right": 1,
+     "mostly": 2,
+     "wrong": 0,
+     "fault": "It tells every developer to get a receipt from Webflow's Preflight check. This kind of app needs one only if it asks for the \"Custom code\" scope"
+    },
+    {
+     "app": "Reddit",
+     "seconds": 149,
+     "kept": 189,
+     "before": 3,
+     "grade": 5.5,
+     "right": 0,
+     "mostly": 3,
+     "wrong": 0,
+     "fault": "It warned at the top that new requests are not taken, but its steps still went through that request (changed since, see below)"
+    }
+   ],
+   "from": 123,
+   "to": 179,
+   "answers": 24,
+   "right": 12,
+   "mostly": 12,
+   "wrong": 0
+  }
+ },
+ "checks": {
+  "known": {
+   "tried": 35,
+   "right": 35
+  },
+  "typed": {
+   "tried": 27,
+   "right": 25
+  }
+ },
+ "composio": {
+  "guides": 99,
+  "redirect": 84,
+  "review": 53,
+  "caps": 28,
+  "waits": 0
+ },
+ "catalog": {
+  "apps": 2580
+ }
+}
