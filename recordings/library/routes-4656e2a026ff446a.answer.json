@@ -1,0 +1,48 @@
+{"producer": "claude-opus-5-6", "value": {
+"outcome":"own_app",
+"outcomeClaimIds":["google-27","google-p3","try-1"],
+"fork":{"question":"Will your app only send email, or also read or change it?","claimIds":["google-8","google-9"],"options":[{"label":"Only send email (sensitive scope)","key":"send_only"},{"label":"Read or change email (restricted scope)","key":"read_or_change"}]},
+"routes":[
+{"audience":"me","variant":null,"providerName":"Personal user type","exists":"yes","creation":"open","review":"not_needed","limitKind":"none","gates":[],
+"summary":"Only your own Google Account can connect, with no verification, no user cap and no early token expiry. The choice is permanent, so customers need a new project.",
+"summaryClaimIds":["google-1","google-2"],"accessClaimIds":["google-1"],"eligibilityClaimIds":[],"limitClaimIds":[],"reviewClaimIds":[],"costClaimIds":[],"waitStageClaimIds":[],
+"workItems":["create_account","create_app_console","redirect_and_scopes","first_connection"]},
+{"audience":"pilot","variant":null,"providerName":"External, In production, unverified","exists":"yes","creation":"open","review":"needed_above_cap","limitKind":"users",
+"gates":[{"kind":"eligibility","claimIds":["google-34"]}],
+"summary":"Fewer than 100 users can connect by clicking through a warning. The cap covers the project's lifetime. Google's personal-use exception covers only people you know personally.",
+"summaryClaimIds":["google-6","google-7","google-34","see-1"],"accessClaimIds":["google-6","google-p3","see-1"],"eligibilityClaimIds":[],"limitClaimIds":["google-7","see-1"],"reviewClaimIds":["google-13"],"costClaimIds":[],"waitStageClaimIds":[],
+"workItems":["create_app_console","redirect_and_scopes","promote_to_production"]},
+{"audience":"everyone","variant":"send_only","providerName":"Sensitive scope verification","exists":"yes","creation":"open","review":"needed_before_outside_users","limitKind":"users",
+"gates":[{"kind":"eligibility","claimIds":["google-23"]}],
+"summary":"Google must review a sensitive scope such as gmail.send before production use. Your branding must be verified and published first, and you must supply a demo video.",
+"summaryClaimIds":["google-13","google-8","google-15","google-16"],"accessClaimIds":[],"eligibilityClaimIds":["google-23"],"limitClaimIds":["google-7","see-1"],"reviewClaimIds":["google-13","google-15","google-16","google-11","see-2","google-14","google-32"],"costClaimIds":[],"waitStageClaimIds":["google-39","google-17"],
+"workItems":["domain_proof","privacy_policy_and_ai_disclosure","demo_video_or_test_account","reviewer_questions"]},
+{"audience":"everyone","variant":"read_or_change","providerName":"Restricted scope verification","exists":"yes","creation":"open","review":"needed_before_outside_users","limitKind":"users",
+"gates":[{"kind":"eligibility","claimIds":["google-23"]},{"kind":"payment","claimIds":["google-21","google-35"]}],
+"summary":"Google must review restricted scopes before production use. If a server can reach the data, you also need an outside security assessment, repeated at least every 12 months.",
+"summaryClaimIds":["google-13","google-9","google-35","google-22"],"accessClaimIds":[],"eligibilityClaimIds":["google-23"],"limitClaimIds":["google-7","see-1"],"reviewClaimIds":["google-13","google-35","google-15","google-16","google-11","google-22","see-2","google-14","google-32"],"costClaimIds":["google-21","google-29","google-30"],"waitStageClaimIds":["google-39","google-18"],
+"workItems":["domain_proof","privacy_policy_and_ai_disclosure","demo_video_or_test_account","reviewer_questions","security_assessment"]}
+],
+"otherRoutes":[
+{"text":"Internal user type: only members of your own Google Cloud organization can sign in. It has no unverified app screen and no 100-user cap.","claimIds":["google-p1","google-3"]},
+{"text":"Testing status: up to 100 test users that you list yourself can connect, after a warning. Each authorization expires seven days after consent. Use it for trials, not for customers.","claimIds":["google-4","google-5","google-p2","try-2"]},
+{"text":"Google Drive: the drive.file scope is non-sensitive and has a more streamlined verification. It does not give access to Gmail.","claimIds":["google-10"]}
+],
+"startEarly":[
+{"text":"Set up a callback URL on a domain you own and verify that domain with Google. You cannot verify composio.dev, so have your callback forward to Composio.","claimIds":["google-12","google-11"],"audience":"everyone"},
+{"text":"Get your branding verified and published. You cannot ask for scope review until that is done.","claimIds":["google-15","google-39"],"audience":"everyone"},
+{"text":"If a server can reach restricted Gmail data, ask outside assessors for a price. You agree the fee with the assessor, not with Google.","claimIds":["google-35","google-21"],"audience":"everyone"}
+],
+"clockNotes":[
+{"text":"Google does not guarantee its time estimates. They vary with how quickly you respond.","claimIds":["google-38"],"audience":"everyone"},
+{"text":"Another Google page says verification might take several months, depending on how sensitive the data is.","claimIds":["google-19"],"audience":"everyone"},
+{"text":"One developer reported that a gmail.send review had been open since early September 2026.","claimIds":["google-20"],"audience":"everyone"},
+{"text":"Google's Health API page says the security assessment can take 2-3 weeks for tier-2 apps and 4-6 weeks for tier-3 apps.","claimIds":["google-31"],"audience":"everyone"},
+{"text":"If you add a redirect URL or JavaScript origin, or change your product name after approval, you must go through verification again.","claimIds":["google-14"],"audience":"everyone"},
+{"text":"Changing the logo, homepage link or privacy policy link means doing brand verification again. The unverified app screen and the 100-user cap do not come back.","claimIds":["google-32","google-33"],"audience":"everyone"},
+{"text":"The user cap counts over the whole life of the project and cannot be reset.","claimIds":["google-7"],"audience":"pilot"}
+],
+"conflicts":[
+{"topic":"Sensitive scope verification: 10 business days in the FAQ, up to 10 days in the developer guide","claimIds":["google-17","google-37"]},
+{"topic":"Whether an unverified app may serve a small group of outside customers in production","claimIds":["google-6","google-13","google-34"]}
+]}}

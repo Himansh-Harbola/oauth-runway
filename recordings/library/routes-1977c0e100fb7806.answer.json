@@ -1,0 +1,39 @@
+{"producer":"claude-opus-5-6","value":{
+"outcome":"own_app",
+"outcomeClaimIds":["hubspot-2","hubspot-7","hubspot-9","hubspot-34"],
+"fork":{"question":"Which distribution type do you give the app?","claimIds":["hubspot-7","hubspot-9","hubspot-p2"],"options":[{"label":"Private: accounts you add to an allowlist","key":"private"},{"label":"Marketplace: any account with your install URL","key":"marketplace"}]},
+"routes":[
+{"audience":"me","variant":null,"providerName":"Private distribution OAuth app","exists":"yes","creation":"open","review":"not_needed","limitKind":"none","gates":[],
+"summary":"You can build an OAuth app with HubSpot's CLI and install it in your own account once you allowlist it. If no one else will ever connect, HubSpot says to use a Service Key instead.",
+"summaryClaimIds":["hubspot-2","hubspot-7","hubspot-5"],"accessClaimIds":["hubspot-7"],"eligibilityClaimIds":[],"limitClaimIds":[],"reviewClaimIds":[],"costClaimIds":[],"waitStageClaimIds":[],
+"workItems":["create_account","create_app_manifest","redirect_and_scopes","first_connection"]},
+{"audience":"pilot","variant":"private","providerName":"Private distribution OAuth app","exists":"yes","creation":"open","review":"not_needed","limitKind":"users","gates":[{"kind":"customer_admin","claimIds":["hubspot-23"]}],
+"summary":"Up to 10 accounts can install your app, but you must add each one to an allowlist first. People installing it see a banner that the app is unverified.",
+"summaryClaimIds":["hubspot-7","hubspot-11"],"accessClaimIds":["hubspot-7"],"eligibilityClaimIds":[],"limitClaimIds":["hubspot-7","hubspot-11","hubspot-30"],"reviewClaimIds":[],"costClaimIds":[],"waitStageClaimIds":[],
+"workItems":[]},
+{"audience":"pilot","variant":"marketplace","providerName":"Marketplace OAuth app before listing","exists":"yes","creation":"open","review":"needed_above_cap","limitKind":"users","gates":[{"kind":"customer_admin","claimIds":["hubspot-23"]}],
+"summary":"Up to 25 accounts can install your unlisted app, with no allowlist, once you sign the Acceptable Use Policy. Each installer sees a warning and must type \"I accept the risk\".",
+"summaryClaimIds":["hubspot-9","hubspot-p2","hubspot-10","hubspot-29"],"accessClaimIds":["hubspot-9","hubspot-p2","hubspot-p1"],"eligibilityClaimIds":[],"limitClaimIds":["hubspot-9","hubspot-10","hubspot-29","hubspot-11","hubspot-30"],"reviewClaimIds":["hubspot-p1","hubspot-12"],"costClaimIds":[],"waitStageClaimIds":[],
+"workItems":[]},
+{"audience":"everyone","variant":null,"providerName":"HubSpot Marketplace listing","exists":"yes","creation":"open","review":"needed_above_cap","limitKind":"users","gates":[{"kind":"customer_admin","claimIds":["hubspot-23"]}],
+"summary":"Your app stops at 25 installs until HubSpot reviews and lists it. You need three active outside installs before listing. An AI connector must use user-level access or HubSpot's MCP server.",
+"summaryClaimIds":["hubspot-p1","hubspot-12","hubspot-13","hubspot-14","hubspot-19"],"accessClaimIds":["hubspot-p1","hubspot-9"],"eligibilityClaimIds":[],"limitClaimIds":["hubspot-p1","hubspot-29","hubspot-11","hubspot-30"],"reviewClaimIds":["hubspot-12","hubspot-p1","hubspot-13","hubspot-14","hubspot-19","hubspot-36","hubspot-34","hubspot-35","hubspot-32","hubspot-18","hubspot-37","hubspot-17"],"costClaimIds":["hubspot-25"],"waitStageClaimIds":["hubspot-15","hubspot-16"],
+"workItems":["pilot_installs","listing_text_and_images","demo_video_or_test_account","reviewer_questions"]}
+],
+"otherRoutes":[
+{"text":"Legacy public apps and legacy private apps can no longer be created. Ignore older guides that start there.","claimIds":["hubspot-1"]},
+{"text":"An app with a static token instead of OAuth can be installed in only 1 standard HubSpot account at a time.","claimIds":["hubspot-6"]},
+{"text":"If you are a HubSpot Solutions Partner, a private app created in your partner portal can be installed in up to 100 customer portals.","claimIds":["hubspot-8"]},
+{"text":"Composio has a shared HubSpot app you can use instead of your own. It is still awaiting HubSpot approval.","claimIds":["hubspot-28"]}
+],
+"startEarly":[
+{"text":"Line up at least three customers outside your organization to install and use the app. Only production accounts with activity in the past 30 days count toward a listing.","claimIds":["hubspot-13","hubspot-14"],"audience":"everyone"},
+{"text":"If you want your domain shown to installers, start domain verification now. DNS changes can take up to 48 hours. The banner stays until HubSpot approves the app.","claimIds":["hubspot-31","hubspot-30"],"audience":"pilot"}
+],
+"clockNotes":[
+{"text":"Submit one app at a time. HubSpot rejects any other app you send while the first is in review.","claimIds":["hubspot-17"],"audience":"everyone"},
+{"text":"The 60 days for review and feedback count from when HubSpot shares feedback, not from when you submit.","claimIds":["hubspot-16"],"audience":"everyone"},
+{"text":"An app built with account-level access cannot be moved to user-level access. An AI connector built that way must be rebuilt as a new app, or built with HubSpot's MCP server, before it can be listed.","claimIds":["hubspot-20","hubspot-19"],"audience":"everyone"}
+],
+"conflicts":[{"topic":"Whether you can change the distribution type after the first upload","claimIds":["hubspot-3","hubspot-4"]}]
+}}

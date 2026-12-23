@@ -1,0 +1,693 @@
+{
+ "producer": "claude-opus-5-6",
+ "value": {
+  "steps": [
+   {
+    "audience": "me",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "account_signup",
+    "title": "Sign in to the Google Cloud console",
+    "detail": "Sign in with the Google Account that will own the app. Standard OAuth clients are made in this console. The oauthClients API is only for Workforce Identity Federation, so do not use it here.",
+    "doneWhen": "The Google Cloud console opens under your account.",
+    "claimIds": [
+     "google-27"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Create a project for your own account only",
+    "detail": "Make a new Google Cloud project and keep it for your own use. The next step ties it to the Personal user type for good, so do not reuse a project that customers will connect to.",
+    "doneWhen": "The new project is selected in the console.",
+    "claimIds": [
+     "google-2",
+     "google-27"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "choose_irreversible",
+    "title": "Set the user type to Personal",
+    "detail": "Personal suits an app that only your own Google Account will use. It needs no verification, has no user cap and avoids the early expiry that test users get. You cannot change this project to External or Internal later.",
+    "doneWhen": "The project shows Personal as its user type.",
+    "claimIds": [
+     "google-1",
+     "google-2"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "legal_accept",
+    "title": "Accept the Google API Services User Data Policy",
+    "detail": "Read the policy and accept it yourself. When we set up an app with an agent, a person had to do this part.",
+    "doneWhen": "The policy is accepted and the setup continues.",
+    "claimIds": [
+     "try-1"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Choose the Gmail scopes for your own app",
+    "detail": "For sending only, use gmail.send. Any Gmail scope that can read, create or modify message bodies, metadata or headers is restricted. In Personal mode neither kind needs verification.",
+    "doneWhen": "The scopes you chose are listed for the app.",
+    "claimIds": [
+     "google-8",
+     "google-9",
+     "google-1"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Create the OAuth client for your own app",
+    "detail": "Create an OAuth client in this project and enter the redirect address on it. The form has a checkbox named \"Use this client for an AI-powered agent\". Tick it if the client is for an agent that takes actions for you. A change to the redirect address may take 5 minutes to a few hours to work.",
+    "doneWhen": "The client appears in the console with your redirect address on it.",
+    "claimIds": [
+     "google-27",
+     "see-3",
+     "google-28"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "copy_secret",
+    "title": "Copy the client ID and secret of your own app",
+    "detail": "Copy both values from the client in the Personal project. Store them where only you can read them. Customers can never use this project, so do not reuse these values in your product.",
+    "doneWhen": "The client ID and secret are saved in your secret store.",
+    "claimIds": [
+     "google-27",
+     "google-2"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "test_connection",
+    "title": "Connect your own Google Account",
+    "detail": "Connect with the Google Account that owns the project. Then make one Gmail call that your scope allows.",
+    "doneWhen": "Your own account shows as connected and one Gmail call works.",
+    "claimIds": [
+     "google-1"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "draft_text",
+    "title": "List your pilot users and keep the number under 100",
+    "detail": "An unverified app can serve fewer than 100 users. The cap counts over the whole life of the project and cannot be reset. Google treats an app as personal use only if you know all of these people personally. If your pilot customers are strangers, plan for verification before they connect.",
+    "doneWhen": "You have a list of named pilot users, and you know which ones you know personally.",
+    "claimIds": [
+     "google-6",
+     "google-7",
+     "google-34",
+     "google-13",
+     "see-1"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Create a new project for the app customers will use",
+    "detail": "Make a separate Google Cloud project for customers. A project set to Personal cannot be changed to External. The unverified user cap belongs to this project for its whole life, so do not spend it on throwaway tests.",
+    "doneWhen": "The customer project is selected in the console.",
+    "claimIds": [
+     "google-2",
+     "google-7",
+     "google-27"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Set the user type to External",
+    "detail": "External is the user type for people outside your organization. Its publishing status decides who can connect: Testing admits only the test users you list, and In production admits any user with a Google Account.",
+    "doneWhen": "The Audience page shows External as the user type.",
+    "claimIds": [
+     "google-p3",
+     "google-4"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "legal_accept",
+    "title": "Accept the Google API Services User Data Policy for this project",
+    "detail": "Read the policy and accept it yourself. When we set up an app with an agent, a person had to do this part.",
+    "doneWhen": "The policy is accepted and the setup continues.",
+    "claimIds": [
+     "try-1"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Choose the narrowest Gmail scopes your product needs",
+    "detail": "Send-only products can use gmail.send, a sensitive scope. Any Gmail scope that can read, create or modify message bodies, metadata or headers is restricted. Both kinds need a Google review before production use. Restricted scopes can also bring a security assessment.",
+    "doneWhen": "Only the scopes your product needs are listed for the app.",
+    "claimIds": [
+     "google-8",
+     "google-9",
+     "google-13",
+     "google-35"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Create the OAuth client for your product",
+    "detail": "Create the client in the customer project and enter the redirect address on it. If you will seek verification, use a callback on your own domain that forwards to Composio, because you cannot verify composio.dev. Tick \"Use this client for an AI-powered agent\" if agents act for users. If you also offer standard features, make a separate client for them. A redirect change may take 5 minutes to a few hours to work.",
+    "doneWhen": "The client appears in the customer project with your redirect address on it.",
+    "claimIds": [
+     "google-27",
+     "google-12",
+     "see-3",
+     "google-25",
+     "google-28"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "copy_secret",
+    "title": "Copy the client ID and secret of the customer app",
+    "detail": "Copy both values from the client in the customer project, not from your Personal project. If you made two clients, copy each pair and label it by workflow.",
+    "doneWhen": "The client ID and secret of the customer app are saved in your secret store.",
+    "claimIds": [
+     "google-27",
+     "google-25"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "write_code",
+    "title": "Add protection against prompt injection",
+    "detail": "Google lists this among its required security measures for apps that handle Workspace user data. Use Model Armor from Google Cloud Platform or another prompt injection protection. Put it in place before customer mail reaches your agent.",
+    "doneWhen": "A test message with hidden instructions is caught before the agent acts on it.",
+    "claimIds": [
+     "google-26"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Publish the unverified app to In production",
+    "detail": "Change the publishing status from Testing to In production. Any Google Account can then connect, but the cap of 100 users still applies to unapproved scopes. In Testing, authorizations expire seven days after consent. Do not upload a logo yet: outside Testing, a logo means you must submit the app for verification.",
+    "doneWhen": "The Audience page shows In production.",
+    "claimIds": [
+     "google-p3",
+     "google-5",
+     "see-1",
+     "see-2"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "test_connection",
+    "title": "Connect one pilot customer",
+    "detail": "Ask a user from your list to connect. Tell them first that Google shows a screen saying \"Google hasn't verified this app\" and that they must click Continue. Then make one Gmail call that your scope allows.",
+    "doneWhen": "The pilot user shows as connected and one Gmail call works.",
+    "claimIds": [
+     "google-6",
+     "try-1"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "draft_text",
+    "title": "Write down how your product uses Gmail and check it is an approved use",
+    "detail": "Gmail scopes are for approved uses. One is an app that enhances the email experience for productivity, such as customer relationship management, delayed sending, mail merge or generative AI summaries. Also write down that you do not use the data to train AI models beyond that specific user's personalized model.",
+    "doneWhen": "You have a short statement that ties each scope to an approved use.",
+    "claimIds": [
+     "google-23",
+     "google-24"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "write_code",
+    "title": "Set up a callback on your own domain that forwards to Composio",
+    "detail": "Composio's standard callback puts composio.dev on your client, and you cannot verify that domain. Build a callback URL on your own domain that forwards to Composio, then register it on the client. Do this before you ask for review: a new redirect URL after verification means going through verification again.",
+    "doneWhen": "The client lists your own callback URL and no composio.dev address.",
+    "claimIds": [
+     "google-12",
+     "google-14"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "domain_proof",
+    "title": "Verify every domain your app uses",
+    "detail": "Google requires verification of all domains tied to the consent screen and the client credentials. Cover the domains of your callback, homepage and privacy policy.",
+    "doneWhen": "Each domain on your consent screen and client shows as verified.",
+    "claimIds": [
+     "google-11",
+     "google-32",
+     "google-12"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "draft_text",
+    "title": "Publish a homepage and a privacy policy",
+    "detail": "The consent screen shows links to both. Settle the addresses now, because changing either link later means doing brand verification again. Make sure the policy matches your AI use: you may not use the data to train models beyond that specific user's personalized model.",
+    "doneWhen": "Both pages open on your own domain without a login.",
+    "claimIds": [
+     "google-32",
+     "google-24"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Fill in the branding for the consent screen",
+    "detail": "Enter the app name, logo, homepage link and privacy policy link. Treat them as final. A later change to any of these, or to the redirect address, means doing brand verification again.",
+    "doneWhen": "The branding page is saved with your final name, logo and links.",
+    "claimIds": [
+     "google-32",
+     "see-2"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "submit_review",
+    "title": "Submit your branding for verification",
+    "detail": "Click the Verify Branding button. This comes first because your branding must be published before you can request verification for data access.",
+    "doneWhen": "The console shows that brand verification has started.",
+    "claimIds": [
+     "google-39",
+     "google-15"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "provider_review",
+    "title": "Wait for your branding to be verified, then publish it",
+    "detail": "The automated check typically takes a few minutes. If it cannot decide, a manual review usually takes 2-3 business days. Google does not guarantee its estimates. You cannot request scope review until the branding status is published.",
+    "doneWhen": "The console shows your branding as verified and published.",
+    "claimIds": [
+     "google-39",
+     "google-38",
+     "google-15"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "record_demo",
+    "title": "Record a demo video of the whole flow",
+    "detail": "Google asks for a demo video with sensitive and restricted scopes. Show the app from start to finish, including the OAuth grant. Use the customer app, not your Personal project.",
+    "doneWhen": "The video plays from the connect button to a finished task, with the OAuth grant visible.",
+    "claimIds": [
+     "google-16"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": "send_only",
+    "kind": "submit_review",
+    "title": "Submit the send-only app for sensitive scope verification",
+    "detail": "Request verification for data access for gmail.send. Your branding must already be published. Hand in the demo video that shows the end-to-end flow with the OAuth grant. Have your statement of how you use Gmail ready.",
+    "doneWhen": "The console shows that scope verification is in progress.",
+    "claimIds": [
+     "google-13",
+     "google-8",
+     "google-15",
+     "google-16",
+     "google-23"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": "send_only",
+    "kind": "provider_review",
+    "title": "Wait for Google to approve the sensitive scope",
+    "detail": "Google's FAQ estimates 10 business days, and its developer guide says up to 10 days. The times are not guaranteed and vary with how quickly you respond, so answer Google's messages at once. Another Google page says verification might take several months, depending on the data. One developer reported a gmail.send review open since early September 2026.",
+    "doneWhen": "Google confirms that the scope is approved.",
+    "claimIds": [
+     "google-17",
+     "google-37",
+     "google-38",
+     "google-19",
+     "google-20"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": "read_or_change",
+    "kind": "submit_review",
+    "title": "Submit the app for restricted scope verification",
+    "detail": "Request verification for data access for your restricted Gmail scopes. Your branding must already be published. Hand in the demo video that shows the end-to-end flow with the OAuth grant. Have your statement of how you use Gmail ready.",
+    "doneWhen": "The console shows that scope verification is in progress.",
+    "claimIds": [
+     "google-13",
+     "google-9",
+     "google-15",
+     "google-16",
+     "google-23"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": "read_or_change",
+    "kind": "sales_contact",
+    "title": "Agree a security assessment with an outside assessor",
+    "detail": "You need this if the app can access restricted data from or through a server, even if you store none of it. An app that never sends the data through a server can skip it. You agree the price with the assessor. Google sets no price and charges no fee. As a guide, Google's Health API page gives $500 to $4,500 USD for this kind of assessment.",
+    "doneWhen": "You have a price and a start date from an assessor.",
+    "claimIds": [
+     "google-35",
+     "google-21",
+     "google-29",
+     "google-30"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": "read_or_change",
+    "kind": "payment",
+    "title": "Pay the assessor",
+    "detail": "Pay the fee you agreed. It goes to the assessor, not to Google. Skip this if no server can access the restricted data.",
+    "doneWhen": "The assessor confirms the payment.",
+    "claimIds": [
+     "google-21",
+     "google-29",
+     "google-35"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": "read_or_change",
+    "kind": "answer_reviewer",
+    "title": "Complete the security assessment",
+    "detail": "Work with the assessor until you get the Letter of Assessment. Google's Health API page says this can take 2-3 weeks for tier-2 apps and 4-6 weeks for tier-3 apps. Note the approval date on the letter. You must be reverified and assessed again at least every 12 months after it to keep restricted scopes.",
+    "doneWhen": "You hold the Letter of Assessment and its date is in your calendar.",
+    "claimIds": [
+     "google-35",
+     "google-31",
+     "google-22"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": "read_or_change",
+    "kind": "provider_review",
+    "title": "Wait for Google to approve the restricted scopes",
+    "detail": "Google's FAQ estimates 6 weeks. The time is not guaranteed and varies with how quickly you respond, so answer Google's messages at once. Another Google page says verification might take several months, depending on how sensitive the data is.",
+    "doneWhen": "Google confirms that the scopes are approved.",
+    "claimIds": [
+     "google-18",
+     "google-38",
+     "google-19"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Set the verified app to In production",
+    "detail": "Check that the publishing status is In production, and change it if it is still Testing. In production makes the app available to any user with a Google Account. If you published it for a pilot, it already has this status.",
+    "doneWhen": "The Audience page shows In production and the scopes show as approved.",
+    "claimIds": [
+     "google-p3",
+     "google-13"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "test_connection",
+    "title": "Connect a customer account from outside your organization",
+    "detail": "Use a Google Account that was not part of your setup. Connect it through your product, then make one Gmail call that your scope allows.",
+    "doneWhen": "The customer account shows as connected and one Gmail call works.",
+    "claimIds": [
+     "google-p3"
+    ]
+   }
+  ],
+  "blockers": [
+   {
+    "symptom": "Google does not accept your reason for using Gmail data.",
+    "errorText": null,
+    "cause": "Gmail scopes are only for approved uses, such as apps that enhance the email experience for productivity.",
+    "fix": "Check your use against the approved list before you build. If it does not fit, change the product so it no longer needs Gmail scopes.",
+    "claimIds": [
+     "google-23"
+    ],
+    "cost": "dead_end"
+   },
+   {
+    "symptom": "New pilot users can no longer connect to the unverified app.",
+    "errorText": null,
+    "cause": "The project has used its cap of 100 users. The cap counts over the lifetime of the project and cannot be reset or changed.",
+    "fix": "Get the scopes verified. Until then, keep a list of users and do not spend places on test accounts.",
+    "claimIds": [
+     "google-7",
+     "see-1",
+     "google-p3"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "Your pilot customers are people you do not know personally.",
+    "errorText": null,
+    "cause": "Google counts an app as personal use only if you know all of its users personally. Other production apps cannot use sensitive or restricted scopes without review.",
+    "fix": "Limit the unverified app to people you know. Get the scopes verified before other customers connect.",
+    "claimIds": [
+     "google-34",
+     "google-13"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "An app with restricted scopes is asked for a security assessment.",
+    "errorText": null,
+    "cause": "The app can access restricted data from or through a server. This applies even if you store none of the data.",
+    "fix": "Contact assessors early and agree a price. If your product only sends email, use gmail.send, which is a sensitive scope.",
+    "claimIds": [
+     "google-35",
+     "google-21",
+     "google-8"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "The review takes much longer than the estimate.",
+    "errorText": null,
+    "cause": "Google does not guarantee its times. They depend on the data you ask for and how quickly you respond.",
+    "fix": "Ask for the narrowest scopes, answer Google the same day and do not promise customers a launch date before approval.",
+    "claimIds": [
+     "google-38",
+     "google-19",
+     "google-20"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "You cannot get your app verified because composio.dev is on the client.",
+    "errorText": null,
+    "cause": "Google wants every domain on the client verified, and you cannot verify composio.dev.",
+    "fix": "Register a callback on your own domain that forwards to Composio, and remove the Composio address before you submit.",
+    "claimIds": [
+     "google-12",
+     "google-11"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "A verified app has to go through verification again.",
+    "errorText": null,
+    "cause": "You added a redirect URL or JavaScript origin, or changed the name, logo or links, after approval.",
+    "fix": "Settle these before you submit. For changes to branding or the redirect address, the unverified app screen and the 100-user cap do not come back.",
+    "claimIds": [
+     "google-14",
+     "google-32",
+     "google-33"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "You cannot request verification for your scopes.",
+    "errorText": null,
+    "cause": "Your branding is not verified and published yet.",
+    "fix": "Verify the branding first. It typically takes a few minutes, or 2-3 business days if it goes to manual review.",
+    "claimIds": [
+     "google-15",
+     "google-39"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "You want to let customers into an app you set to Personal.",
+    "errorText": null,
+    "cause": "The Personal user type cannot be changed to External or Internal.",
+    "fix": "Create a new project for customers, with its own client ID and secret.",
+    "claimIds": [
+     "google-2"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "Sign-in still fails with redirect_uri_mismatch after you fix the address.",
+    "errorText": null,
+    "cause": "Changes to these settings may take 5 minutes to a few hours to work.",
+    "fix": "Check that the address is right, then wait and try again. Do not keep editing it.",
+    "claimIds": [
+     "google-28"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "A user, or even the project owner, is blocked at sign-in.",
+    "errorText": "Error 403: access_denied",
+    "cause": "The app is still in Testing, and the account is not on the list of test users.",
+    "fix": "For customers, set the publishing status to In production. While you are still testing, add the account as a test user.",
+    "claimIds": [
+     "try-2",
+     "google-p3"
+    ],
+    "cost": "minutes"
+   },
+   {
+    "symptom": "Users see a warning screen before they can connect.",
+    "errorText": "Google hasn't verified this app",
+    "cause": "The app has not been through verification.",
+    "fix": "Tell pilot users to expect the screen and click Continue. Verification is the lasting fix.",
+    "claimIds": [
+     "try-1",
+     "google-6"
+    ],
+    "cost": "minutes"
+   },
+   {
+    "symptom": "A connection that worked stops working.",
+    "errorText": null,
+    "cause": "With Gmail scopes, a password change can end the refresh token. A token not used for six months can also stop working.",
+    "fix": "Detect the failure and ask the user to connect again.",
+    "claimIds": [
+     "google-t2",
+     "google-t1"
+    ],
+    "cost": "minutes"
+   },
+   {
+    "symptom": "All connections stop after a long quiet period.",
+    "errorText": null,
+    "cause": "Google automatically deletes OAuth clients that have been inactive for six months.",
+    "fix": "Keep the client in use. If it has been deleted, create a new client and ask users to connect again.",
+    "claimIds": [
+     "google-36"
+    ],
+    "cost": "hours"
+   }
+  ],
+  "cannotUndo": [
+   {
+    "text": "A project set to the Personal user type cannot be changed to External or Internal. Other users need a new project.",
+    "claimIds": [
+     "google-2"
+    ]
+   },
+   {
+    "text": "The user cap for an unverified app counts over the entire lifetime of the project. It cannot be reset or changed.",
+    "claimIds": [
+     "google-7"
+    ]
+   },
+   {
+    "text": "Adding a redirect URL or JavaScript origin, or changing the product name, after verification means going through verification again.",
+    "claimIds": [
+     "google-14"
+    ]
+   },
+   {
+    "text": "Changing the name, logo, redirect address, homepage link or privacy policy link means completing brand verification again.",
+    "claimIds": [
+     "google-32"
+    ]
+   },
+   {
+    "text": "Outside Testing and internal-only apps, uploading a logo means you must submit the app for verification.",
+    "claimIds": [
+     "see-2"
+    ]
+   }
+  ],
+  "aiRules": [
+   {
+    "text": "You may not use Workspace data to create, train or improve an AI model beyond that specific user's personalized model.",
+    "claimIds": [
+     "google-24"
+    ]
+   },
+   {
+    "text": "If your product has both standard features and AI agent workflows, use a separate OAuth client ID for each.",
+    "claimIds": [
+     "google-25",
+     "see-3"
+    ]
+   },
+   {
+    "text": "Protect against prompt injection. Use Model Armor from Google Cloud Platform or another prompt injection protection.",
+    "claimIds": [
+     "google-26"
+    ]
+   }
+  ]
+ }
+}

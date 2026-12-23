@@ -1,0 +1,81 @@
+{"producer": "claude-opus-5-6", "value": {
+"outcome": "own_app",
+"outcomeClaimIds": ["microsoft-1", "microsoft-2", "microsoft-3", "microsoft-11"],
+"fork": null,
+"routes": [
+{
+"audience": "me",
+"variant": null,
+"providerName": "Single-tenant app",
+"exists": "yes",
+"creation": "open",
+"review": "not_needed",
+"limitKind": "none",
+"gates": [],
+"summary": "Register a single-tenant app in your own directory. Every user and guest there can use it, and people in other companies cannot. A personal Microsoft account without a directory is not enough.",
+"summaryClaimIds": ["microsoft-1", "microsoft-3", "microsoft-p1"],
+"accessClaimIds": ["microsoft-p1", "microsoft-1"],
+"eligibilityClaimIds": [],
+"limitClaimIds": [],
+"reviewClaimIds": [],
+"costClaimIds": [],
+"waitStageClaimIds": [],
+"workItems": ["create_account", "create_app_console", "redirect_and_scopes", "first_connection"]
+},
+{
+"audience": "pilot",
+"variant": null,
+"providerName": "Multitenant app",
+"exists": "yes",
+"creation": "open",
+"review": "optional_lifts_limit",
+"limitKind": "features",
+"gates": [
+{"kind": "customer_admin", "claimIds": ["microsoft-4", "microsoft-7", "microsoft-8", "microsoft-30", "microsoft-9"]}
+],
+"summary": "A multitenant app is open to users in other tenants. Until you are publisher verified, expect each customer's administrator to approve it. Under Microsoft's default policy, mail and calendar access needs an administrator anyway.",
+"summaryClaimIds": ["microsoft-p2", "microsoft-12", "microsoft-7", "microsoft-8"],
+"accessClaimIds": ["microsoft-p2"],
+"eligibilityClaimIds": [],
+"limitClaimIds": ["microsoft-7", "microsoft-8", "microsoft-30", "microsoft-13"],
+"reviewClaimIds": ["microsoft-12", "microsoft-p3"],
+"costClaimIds": [],
+"waitStageClaimIds": [],
+"workItems": []
+},
+{
+"audience": "everyone",
+"variant": null,
+"providerName": "Multitenant app with publisher verification",
+"exists": "yes",
+"creation": "open",
+"review": "optional_lifts_limit",
+"limitKind": "features",
+"gates": [
+{"kind": "customer_admin", "claimIds": ["microsoft-4", "microsoft-7", "microsoft-8", "microsoft-30", "microsoft-9"]},
+{"kind": "eligibility", "claimIds": ["microsoft-15", "microsoft-32", "microsoft-19"]}
+],
+"summary": "Any customer can connect to a multitenant app if their administrator approves it. Get publisher verified so the app is not treated as risky. Mail and calendar access still needs an administrator under Microsoft's default policy.",
+"summaryClaimIds": ["microsoft-p2", "microsoft-4", "microsoft-12", "microsoft-7", "microsoft-8"],
+"accessClaimIds": ["microsoft-p2", "microsoft-10"],
+"eligibilityClaimIds": [],
+"limitClaimIds": ["microsoft-7", "microsoft-8", "microsoft-30", "microsoft-13"],
+"reviewClaimIds": ["microsoft-12", "microsoft-p3", "microsoft-14", "microsoft-20", "microsoft-33", "microsoft-31"],
+"costClaimIds": ["microsoft-18"],
+"waitStageClaimIds": ["microsoft-16", "microsoft-17"],
+"workItems": ["partner_application", "domain_proof"]
+}
+],
+"otherRoutes": [],
+"startEarly": [
+{"text": "Enroll in the Microsoft AI Cloud Partner Program and finish its account verification. Publisher verification needs a Partner One ID from a verified account.", "claimIds": ["microsoft-14", "microsoft-16"], "audience": "everyone"},
+{"text": "Make sure your business is legally registered at the address you will give. Partner verification checks this.", "claimIds": ["microsoft-15"], "audience": "everyone"},
+{"text": "Ask each customer's administrator early to approve the app for the whole company through the admin consent endpoint.", "claimIds": ["microsoft-4"], "audience": "pilot"}
+],
+"clockNotes": [
+{"text": "Some partner account checks take longer if they need additional review or information.", "claimIds": ["microsoft-16"], "audience": "everyone"},
+{"text": "Publisher verification is quick only once every requirement is already met.", "claimIds": ["microsoft-17"], "audience": "everyone"},
+{"text": "An app registered with a personal Microsoft account cannot be publisher verified. Register it with a work or school account from the start.", "claimIds": ["microsoft-19"], "audience": "everyone"}
+],
+"conflicts": []
+}}

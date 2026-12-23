@@ -1,0 +1,32 @@
+{"producer": "claude-opus-5-6", "value": {
+"outcome": "own_app",
+"outcomeClaimIds": ["slack-p1", "slack-25", "slack-28"],
+"fork": null,
+"routes": [
+{"audience": "me", "variant": null, "providerName": "Undistributed app", "exists": "yes", "creation": "open", "review": "not_needed", "limitKind": "none", "gates": [],
+"summary": "An undistributed app works in the workspace it belongs to, with the full range of app capabilities. It cannot be installed in other workspaces.",
+"summaryClaimIds": ["slack-1"], "accessClaimIds": ["slack-1"], "eligibilityClaimIds": [], "limitClaimIds": ["slack-2"], "reviewClaimIds": [], "costClaimIds": [], "waitStageClaimIds": [],
+"workItems": ["create_account", "create_app_manifest", "redirect_and_scopes", "first_connection"]},
+{"audience": "pilot", "variant": null, "providerName": "Unlisted distributed app", "exists": "yes", "creation": "open", "review": "optional_lifts_limit", "limitKind": "rate", "gates": [],
+"summary": "Early customers can install an unlisted app without a Marketplace listing. Message history is tightly rate limited, and Slack's MCP server and Real-time Search API are off limits. You may charge only if you intend to list.",
+"summaryClaimIds": ["slack-3", "slack-p1", "slack-4", "slack-6", "slack-33", "slack-8"], "accessClaimIds": ["slack-3", "slack-p1", "slack-p3"], "eligibilityClaimIds": [], "limitClaimIds": ["slack-4", "slack-5", "slack-6", "slack-33"], "reviewClaimIds": [], "costClaimIds": ["slack-8"], "waitStageClaimIds": [],
+"workItems": ["promote_to_production"]},
+{"audience": "everyone", "variant": null, "providerName": "Slack Marketplace app", "exists": "yes", "creation": "open", "review": "needed_before_outside_users", "limitKind": "none",
+"gates": [{"kind": "eligibility", "claimIds": ["slack-10", "slack-11", "slack-12"]}],
+"summary": "Slack's API terms forbid commercial distribution without authorisation. For most apps that means submitting to the Marketplace. You need installs on 10 or more active workspaces before you submit.",
+"summaryClaimIds": ["slack-7", "slack-31", "slack-10"], "accessClaimIds": [], "eligibilityClaimIds": [], "limitClaimIds": [], "reviewClaimIds": ["slack-7", "slack-31", "slack-32", "slack-p2", "slack-10", "slack-12", "slack-18", "slack-19", "slack-20"], "costClaimIds": ["slack-9"], "waitStageClaimIds": ["slack-14", "slack-15"],
+"workItems": ["pilot_installs", "listing_text_and_images", "demo_video_or_test_account", "reviewer_questions"]}
+],
+"otherRoutes": [],
+"startEarly": [
+{"text": "Get your app installed on 10 or more active workspaces. A workspace counts as active only if it was used in the past 28 days.", "claimIds": ["slack-10", "slack-11"], "audience": "everyone"}
+],
+"clockNotes": [
+{"text": "During the preliminary review, each resubmission resets your place in the queue.", "claimIds": ["slack-17"], "audience": "everyone"},
+{"text": "If you submit with too little usage, you cannot resubmit for 30 days.", "claimIds": ["slack-13"], "audience": "everyone"},
+{"text": "Your app must stay at 10 or more installed workspaces for the whole review.", "claimIds": ["slack-12"], "audience": "everyone"},
+{"text": "Review time varies with volume. Check the current estimate on the submission page of your app settings.", "claimIds": ["slack-29"], "audience": "everyone"},
+{"text": "Slack cannot skip or speed up the review to fit your launch date.", "claimIds": ["slack-30"], "audience": "everyone"}
+],
+"conflicts": []
+}}

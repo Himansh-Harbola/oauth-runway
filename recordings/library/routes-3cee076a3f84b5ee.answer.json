@@ -1,0 +1,79 @@
+{"producer": "claude-opus-5-6", "value": {
+  "outcome": "own_app",
+  "outcomeClaimIds": ["notion-3", "notion-6"],
+  "fork": null,
+  "routes": [
+    {
+      "audience": "me",
+      "variant": null,
+      "providerName": "Internal connection",
+      "exists": "yes",
+      "creation": "open",
+      "review": "not_needed",
+      "limitKind": "none",
+      "gates": [{"kind": "eligibility", "claimIds": ["notion-10", "notion-11"]}],
+      "summary": "An internal connection gives you a token at once, with no OAuth to build. It works in one workspace only. You must be a workspace owner, unless a Business or Enterprise owner lets members create connections.",
+      "summaryClaimIds": ["notion-1", "notion-p1", "notion-10", "notion-11"],
+      "accessClaimIds": ["notion-p1"],
+      "eligibilityClaimIds": [],
+      "limitClaimIds": ["notion-31", "notion-19", "notion-32"],
+      "reviewClaimIds": [],
+      "costClaimIds": [],
+      "waitStageClaimIds": [],
+      "workItems": ["create_account", "create_app_console", "first_connection"]
+    },
+    {
+      "audience": "pilot",
+      "variant": null,
+      "providerName": "Public connection (Any workspace)",
+      "exists": "yes",
+      "creation": "open",
+      "review": "not_needed",
+      "limitKind": "none",
+      "gates": [],
+      "summary": "Outside users can connect through an unlisted public connection, with no Marketplace review. Choose Any workspace when you create it, because the installation scope cannot be changed later.",
+      "summaryClaimIds": ["notion-30", "notion-6", "notion-3", "notion-4"],
+      "accessClaimIds": ["notion-30", "notion-6"],
+      "eligibilityClaimIds": [],
+      "limitClaimIds": ["notion-19", "notion-32"],
+      "reviewClaimIds": [],
+      "costClaimIds": [],
+      "waitStageClaimIds": [],
+      "workItems": ["create_app_console", "redirect_and_scopes", "first_connection"]
+    },
+    {
+      "audience": "everyone",
+      "variant": null,
+      "providerName": "Public connection (Any workspace)",
+      "exists": "yes",
+      "creation": "open",
+      "review": "not_needed",
+      "limitKind": "none",
+      "gates": [],
+      "summary": "Any customer can connect once the client credentials and redirect URI are set. No Marketplace review is needed. Owners of Enterprise workspaces can restrict which connections their members install.",
+      "summaryClaimIds": ["notion-6", "notion-3", "notion-18"],
+      "accessClaimIds": ["notion-6", "notion-30"],
+      "eligibilityClaimIds": [],
+      "limitClaimIds": ["notion-19", "notion-32"],
+      "reviewClaimIds": [],
+      "costClaimIds": [],
+      "waitStageClaimIds": [],
+      "workItems": []
+    }
+  ],
+  "otherRoutes": [
+    {"text": "A Marketplace listing is optional. It needs a Notion security review, and Notion says to expect a reply by email within 5-10 business days. You cannot edit the listing while it waits for review.", "claimIds": ["notion-7", "notion-8", "notion-9"]},
+    {"text": "An OAuth integration limited to selected workspaces is meant for internal tools where each user authorizes their own access. No other workspace can install it, and it cannot be listed on the Marketplace.", "claimIds": ["notion-2", "notion-29"]},
+    {"text": "Notion's hosted MCP server is a separate product from the Notion API. Clients can register themselves there, so nobody creates an app in the portal. Keep the client ID, because registering again breaks existing connections.", "claimIds": ["notion-22", "notion-23", "try-1"]},
+    {"text": "Notion MCP connections last at most 180 days, then the user must authorize again. Enterprise admins can manage which AI apps connect through Notion MCP.", "claimIds": ["notion-24", "notion-26"]},
+    {"text": "An agent can use Notion MCP without a browser sign-in by sending an MCP token. A workspace owner creates it, and it needs a Business or Enterprise plan.", "claimIds": ["notion-25"]},
+    {"text": "The older /sse address for Notion MCP shuts down on February 23, 2027. Do not build on it.", "claimIds": ["notion-27"]}
+  ],
+  "startEarly": [],
+  "clockNotes": [
+    {"text": "On Enterprise plans, workspace owners can restrict which connections members install. Such a customer may need to approve yours before its members can connect.", "claimIds": ["notion-18"], "audience": "everyone"},
+    {"text": "Changing capabilities later makes connected users authorize again. Settle them before launch.", "claimIds": ["notion-15"], "audience": "everyone"},
+    {"text": "Installation scope is set once, at creation. If you limit it to chosen workspaces, you must create a new connection to open it to everyone.", "claimIds": ["notion-4"], "audience": "pilot"}
+  ],
+  "conflicts": []
+}}

@@ -1,0 +1,195 @@
+{"producer": "claude-opus-5-6", "value": {
+  "steps": [
+    {
+      "audience": "me", "carriesOver": true, "variant": "pages", "kind": "identity_check",
+      "title": "Check that your organization can apply for the Community Management API",
+      "detail": "LinkedIn gives this API only to registered legal organizations with a commercial use case. It is available only to developers LinkedIn has approved. Have your organization's registration details and a business email address ready. A personal email address does not pass the vetting.",
+      "doneWhen": "You have the registration details of your organization, a business email address and a written commercial use case.",
+      "claimIds": ["linkedin-9", "linkedin-10", "linkedin-p1"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": null, "kind": "draft_text",
+      "title": "Publish a privacy policy and note its URL",
+      "detail": "The form that creates a LinkedIn app asks for a privacy policy URL. Put the page online before you start the form.",
+      "doneWhen": "The privacy policy opens in a browser at its own URL.",
+      "claimIds": ["linkedin-6"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": null, "kind": "choose_irreversible",
+      "title": "Choose the LinkedIn Page your app will belong to for good",
+      "detail": "The create form asks for a LinkedIn Page, by name or URL. The link between an app and its Page is permanent, and the app cannot move to another Page. If customers will use this app, choose your company's Page.",
+      "doneWhen": "You have the name or URL of the Page that will own the app.",
+      "claimIds": ["linkedin-5", "linkedin-7"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "member", "kind": "console_form",
+      "title": "Create the app",
+      "detail": "Enter your Page in the LinkedIn Page box and your policy address in the Privacy policy URL box. Products open to individual developers still need a Page: LinkedIn has a default page that you must select to go on. The redirect address goes in the Redirect URLs of the app's configuration. The address your sign-in link sends must match one saved there.",
+      "doneWhen": "The app exists, shows your Page, and has your redirect address in its Redirect URLs.",
+      "claimIds": ["linkedin-5", "linkedin-6", "linkedin-36", "linkedin-24"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "pages", "kind": "console_form",
+      "title": "Create a new app that will hold only the Community Management API",
+      "detail": "This API must be the only product on the app, so do not add Share, Sign in or Ads products. Leave every part of the LinkedIn and Microsoft names and logos out of the app, such as Linked or In. Enter your organization's Page and your privacy policy URL. If your main app already has other products, this new app is used only for verification and can be discarded after approval. The redirect address goes in the app's Redirect URLs, and the address you send must match one saved there.",
+      "doneWhen": "A new app exists with no other product, linked to your organization's Page.",
+      "claimIds": ["linkedin-11", "linkedin-31", "linkedin-5", "linkedin-6", "linkedin-30", "linkedin-24"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "member", "kind": "identity_check",
+      "title": "Get the Page super admin to approve the app",
+      "detail": "If your app must be associated with a company Page, a super admin of that Page has to approve the request. They have 30 days to do it. Ask them on the day you create the app.",
+      "doneWhen": "The app shows that its link to the Page is approved.",
+      "claimIds": ["linkedin-8"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "pages", "kind": "identity_check",
+      "title": "Get a super admin of your organization's Page to verify the app",
+      "detail": "A super admin of the Page must have verified the app before you apply for the API. They have 30 days to approve the request. Ask them on the day you create the app, because you cannot apply before this is done.",
+      "doneWhen": "The app shows that the Page has verified it.",
+      "claimIds": ["linkedin-34", "linkedin-8"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "member", "kind": "console_form",
+      "title": "Add the sign-in and sharing products to the app",
+      "detail": "Add Sign in with LinkedIn using OpenID Connect and Share on LinkedIn. Their permissions are open to all developers without special approval. Share on LinkedIn gives the w_member_social scope, which lets the app post, comment and like as the member who signed in. A scope works only after the product that grants it is on the app.",
+      "doneWhen": "The app lists both products, and w_member_social is among its scopes.",
+      "claimIds": ["linkedin-1", "linkedin-3", "linkedin-27"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "pages", "kind": "submit_review",
+      "title": "Request Development tier access to the Community Management API",
+      "detail": "Send the access request from the new app. Use your business email address and describe your commercial use case. List only use cases you can show working, because the later Standard tier request needs a screen recording of each one. If this request is rejected, the same app cannot apply for Development tier again, so check every answer first.",
+      "doneWhen": "The access request is sent.",
+      "claimIds": ["linkedin-p1", "linkedin-2", "linkedin-10", "linkedin-9", "linkedin-12", "linkedin-17"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "pages", "kind": "answer_reviewer",
+      "title": "Complete the vetting survey",
+      "detail": "LinkedIn vets your company and use case with a survey that appears in the Developer Portal. You must complete it within 21 days from the date it is triggered. Check the portal often after you send the request.",
+      "doneWhen": "The survey is submitted in the Developer Portal.",
+      "claimIds": ["linkedin-14"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "pages", "kind": "provider_review",
+      "title": "Wait for LinkedIn to approve Development tier",
+      "detail": "Approved apps start on Development tier. If the request is closed only for insufficient details, use the Reapply option to send a new request with the same app. If it is rejected, you must create a new app to apply again.",
+      "doneWhen": "The app has Development tier access to the Community Management API.",
+      "claimIds": ["linkedin-p1", "linkedin-13", "linkedin-12"]
+    },
+    {
+      "audience": "me", "carriesOver": false, "variant": "member", "kind": "test_connection",
+      "title": "Connect your own LinkedIn account",
+      "detail": "Sign in to LinkedIn through your app and approve it. Ask only for scopes that are assigned to the app. Then make one post as yourself with w_member_social to check that the connection works.",
+      "doneWhen": "Your account is connected and your test post shows on LinkedIn.",
+      "claimIds": ["linkedin-3", "linkedin-24", "linkedin-27"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": "pages", "kind": "test_connection",
+      "title": "Connect your own account and work with your own Page",
+      "detail": "Sign in through the approved app and try each use case you listed on your own Page. Development tier allows 500 API calls for the app and 100 for each member in 24 hours, so keep tests small.",
+      "doneWhen": "Your account is connected and each listed use case works on your own Page.",
+      "claimIds": ["linkedin-15", "linkedin-33", "linkedin-p1"]
+    },
+    {
+      "audience": "pilot", "carriesOver": true, "variant": "member", "kind": "legal_accept",
+      "title": "Check your product against LinkedIn's self-serve API terms",
+      "detail": "The self-serve terms are for apps that do not expect more than 100,000 lifetime users. They also exclude apps that rely on the APIs as a fundamental aspect of the business. The terms list automated posting among the things you agree not to do, except where they expressly allow it. Decide how your agent posts before customers connect.",
+      "doneWhen": "You have written down how your product meets each of these terms.",
+      "claimIds": ["linkedin-20", "linkedin-21", "linkedin-22"]
+    },
+    {
+      "audience": "pilot", "carriesOver": true, "variant": "pages", "kind": "write_code",
+      "title": "Build LinkedIn's data limits into your product",
+      "detail": "Store member social activity data for at most 48 hours and most member profile data for at most 24 hours. Do not use member data for advertising, sales or recruiting. That includes finding sales prospects.",
+      "doneWhen": "Stored member data is deleted on time, and no sales, advertising or recruiting feature reads it.",
+      "claimIds": ["linkedin-35", "linkedin-23"]
+    },
+    {
+      "audience": "pilot", "carriesOver": true, "variant": null, "kind": "write_code",
+      "title": "Ask users to reconnect when their access token expires",
+      "detail": "Access tokens last 60 days. Only a limited set of partners get programmatic refresh tokens. In any other app, a member whose token has expired must go through the LinkedIn authorization again. Send each user a reconnect link before the token runs out.",
+      "doneWhen": "A user with an expired token sees a reconnect link, and it works.",
+      "claimIds": ["linkedin-25", "linkedin-26", "linkedin-t2"]
+    },
+    {
+      "audience": "pilot", "carriesOver": false, "variant": "member", "kind": "test_connection",
+      "title": "Connect one outside customer's LinkedIn account",
+      "detail": "Ask one pilot customer to sign in to LinkedIn through your app and approve it. The open permissions need no special approval from LinkedIn. Have the customer make one post through your product.",
+      "doneWhen": "The customer's account is connected and their post shows on LinkedIn.",
+      "claimIds": ["linkedin-1", "linkedin-3"]
+    },
+    {
+      "audience": "pilot", "carriesOver": false, "variant": "pages", "kind": "test_connection",
+      "title": "Connect one outside customer who manages a company Page",
+      "detail": "Ask one pilot customer to sign in through your approved app and work with their Page. All customers together share 500 API calls in 24 hours on Development tier, and each member gets 100. Keep the pilot small enough to stay under both.",
+      "doneWhen": "The customer's account is connected and one action on their Page works.",
+      "claimIds": ["linkedin-15", "linkedin-33", "linkedin-p1"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": "member", "kind": "test_connection",
+      "title": "Connect a new customer's account through your live product",
+      "detail": "Have a customer who was not part of your tests sign in through your product. Open permissions are available without special approval, so there is no LinkedIn review to wait for.",
+      "doneWhen": "The new customer's account is connected and one post made through your product shows on LinkedIn.",
+      "claimIds": ["linkedin-1", "linkedin-3"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": "pages", "kind": "record_demo",
+      "title": "Record your app doing every use case you listed",
+      "detail": "The Standard tier request needs a screen recording of your app. It must show each use case that you specified in the access request form. Check the recording against that form before you send it.",
+      "doneWhen": "The recording shows every use case from your access request form.",
+      "claimIds": ["linkedin-17"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": "pages", "kind": "draft_text",
+      "title": "Write the company overview and prepare test credentials",
+      "detail": "Prepare the other items for the Standard tier request: a company overview, a product overview, a description of your use case, and test credentials that let LinkedIn's reviewers use your app.",
+      "doneWhen": "The overviews and use case text are ready, and the test credentials sign in to your app.",
+      "claimIds": ["linkedin-32"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": "pages", "kind": "submit_review",
+      "title": "Request Standard tier access",
+      "detail": "Send the recording, the company and product overview, the use case description and the test credentials. Apply within twelve months on Development tier, or LinkedIn removes your API access. A rejection ends this app's chance at Standard tier, so check every item before you send.",
+      "doneWhen": "The Standard tier request is sent.",
+      "claimIds": ["linkedin-16", "linkedin-17", "linkedin-32", "linkedin-29"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": "pages", "kind": "provider_review",
+      "title": "Wait for LinkedIn to approve Standard tier",
+      "detail": "Keep the test credentials working while reviewers use your app. If LinkedIn rejects the request, review the qualifications, create a new app and send a new Development tier request. The same app cannot apply for Standard tier again.",
+      "doneWhen": "LinkedIn has approved the app for Standard tier.",
+      "claimIds": ["linkedin-29", "linkedin-32"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": "pages", "kind": "test_connection",
+      "title": "Connect a new customer's Page on Standard tier",
+      "detail": "Have a customer who was not part of the pilot sign in through your live product and work with their Page. The redirect address you send must match one saved in the app.",
+      "doneWhen": "The new customer's account is connected and one action on their Page works.",
+      "claimIds": ["linkedin-p1", "linkedin-24"]
+    }
+  ],
+  "blockers": [
+    {"symptom": "Your product does not fit the self-serve terms.", "errorText": null, "cause": "The terms exclude apps that expect more than 100,000 lifetime users, and apps that rely on the APIs as a fundamental aspect of the business.", "fix": "Check both rules before you build. Most other permissions and partner programs need LinkedIn's explicit approval.", "claimIds": ["linkedin-20", "linkedin-21", "linkedin-2"], "cost": "dead_end"},
+    {"symptom": "You cannot get the Community Management API as an individual.", "errorText": null, "cause": "The API is only for registered legal organizations with a commercial use case.", "fix": "Apply on behalf of a registered legal organization, with a business email address.", "claimIds": ["linkedin-9", "linkedin-10"], "cost": "dead_end"},
+    {"symptom": "LinkedIn rejects your Standard tier request.", "errorText": null, "cause": "The app does not meet the qualifications. The same app cannot apply for Standard tier again.", "fix": "Review the qualifications, create a new app and send a new Development tier request.", "claimIds": ["linkedin-29"], "cost": "weeks"},
+    {"symptom": "LinkedIn rejects your Development tier request.", "errorText": null, "cause": "The request did not pass the vetting. A personal email address is one thing that fails it.", "fix": "Create a new app and apply again with a business email address. If the request was closed only for insufficient details, use Reapply with the same app.", "claimIds": ["linkedin-12", "linkedin-10", "linkedin-13"], "cost": "weeks"},
+    {"symptom": "The app cannot apply for the API because the Page has not verified it.", "errorText": null, "cause": "A super admin of the Page must act first, and has 30 days to approve the request.", "fix": "Find out who the super admin is and ask them on the day you create the app.", "claimIds": ["linkedin-34", "linkedin-8"], "cost": "weeks"},
+    {"symptom": "Your Community Management API access disappears.", "errorText": null, "cause": "You did not apply for Standard tier within twelve months.", "fix": "Send the Standard tier request within twelve months.", "claimIds": ["linkedin-16"], "cost": "weeks"},
+    {"symptom": "You cannot use the Community Management API on your existing app.", "errorText": null, "cause": "It must be the only product on an app, and your app already has another one.", "fix": "Create a new app with no other product and apply with that one.", "claimIds": ["linkedin-11", "linkedin-30"], "cost": "hours"},
+    {"symptom": "API calls stop working during a Page pilot.", "errorText": null, "cause": "Development tier allows 500 API calls for the app and 100 for each member in 24 hours.", "fix": "Make fewer calls, keep the pilot small, and prepare your Standard tier request.", "claimIds": ["linkedin-15", "linkedin-33"], "cost": "hours"},
+    {"symptom": "A customer's connection stops working after about two months.", "errorText": null, "cause": "Access tokens last 60 days, and only a limited set of partners get refresh tokens.", "fix": "Send the customer through the LinkedIn authorization again. Ask before the token expires.", "claimIds": ["linkedin-25", "linkedin-26", "linkedin-t2"], "cost": "hours"},
+    {"symptom": "LinkedIn says the scope is invalid at sign-in.", "errorText": null, "cause": "The scope you ask for is not assigned to your app.", "fix": "Add the product that grants the scope to the app, then try again.", "claimIds": ["linkedin-27"], "cost": "minutes"},
+    {"symptom": "Sign-in fails because of the redirect address.", "errorText": null, "cause": "The address you send does not match any of the Redirect URLs in the app's configuration.", "fix": "Save the address in the app's Redirect URLs and send the same one.", "claimIds": ["linkedin-24"], "cost": "minutes"}
+  ],
+  "cannotUndo": [
+    {"text": "An app belongs to its LinkedIn Page for good. It cannot be moved to another Page.", "claimIds": ["linkedin-7"]},
+    {"text": "After a Development tier rejection, the same app cannot apply for Development tier again. You need a new app.", "claimIds": ["linkedin-12"]},
+    {"text": "After a Standard tier rejection, the same app cannot apply for Standard tier again. You start over with a new app and a new Development tier request.", "claimIds": ["linkedin-29"]}
+  ],
+  "aiRules": [
+    {"text": "Do not use the LinkedIn APIs or content to automate posting, except where the terms expressly allow it.", "claimIds": ["linkedin-22"]},
+    {"text": "Do not use member data from the Community Management APIs for advertising, sales or recruiting. That includes finding sales prospects.", "claimIds": ["linkedin-23"]},
+    {"text": "Store member social activity data for at most 48 hours, and most member profile data for at most 24 hours.", "claimIds": ["linkedin-35"]}
+  ]
+}}

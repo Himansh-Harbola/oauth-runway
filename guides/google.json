@@ -1,0 +1,3239 @@
+{
+ "id": "google",
+ "slug": "google",
+ "version": 1,
+ "status": "library",
+ "producer": "claude-opus-5-6",
+ "createdAt": "2026-12-23T00:00:00.000Z",
+ "quotesMatchedAt": "2026-12-23",
+ "challengedBy": "claude-fable-5-2 and claude-opus-5-6, each on the other's facts",
+ "personReadAt": null,
+ "outcome": "own_app",
+ "outcomeBasis": "catalog",
+ "outcomeClaimIds": [],
+ "app": {
+  "name": "Google",
+  "site": "google.com",
+  "identity": "library",
+  "officialSites": [
+   {
+    "site": "google.com",
+    "signals": [
+     "library"
+    ]
+   }
+  ],
+  "composio": {
+   "page": "gmail",
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ],
+   "managed": true,
+   "guideUrl": "https://composio.dev/auth/googleapps",
+   "mcpTwin": null
+  },
+  "oauth": {
+   "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+   "tokenUrl": "https://oauth2.googleapis.com/token",
+   "pkce": [],
+   "registers": false
+  },
+  "console": {
+   "url": "https://console.cloud.google.com",
+   "seenOn": "https://support.google.com/cloud/answer/15549945"
+  }
+ },
+ "claims": [
+  {
+   "question": "pre_review_access",
+   "audience": "me",
+   "appliesTo": "Projects configured with a user type of Personal",
+   "product": null,
+   "statement": "If only your own Google Account will connect, Personal mode needs no verification and avoids the user cap and the 7-day expiry.",
+   "quote": "Personal mode apps do not require OAuth app verification, are not subject to the OAuth user cap or 7-day test user token expiration",
+   "quantity": null,
+   "polarity": "denies",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-1",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "application. you can configure a project in personal mode and generate an oauth 2.0 client in a single step using the personal mode onboarding page (see quick setup for personal use (personal mode)). personal mode apps do not require oauth app verification, are not subject to the oauth user cap or 7-day test user token expiration, and do not display the unverified app screen. if your account belongs to a google workspace organization, user authorization of scopes associated with restricted google workspace services might stil",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "me",
+   "appliesTo": "A project configured with a user type of Personal",
+   "product": null,
+   "statement": "Personal mode is permanent: that project can never become External or Internal, so other users need a new project.",
+   "quote": "once a project is configured with a user type of Personal, it cannot be changed to External or Internal",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-2",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "uration by your organization's administrators (see control which third-party and internal apps access google workspace data). personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of personal, it cannot be changed to external or internal, and existing external or internal applications cannot be switched to personal. note: an client user mismatch authorization error is displayed when authorization is requested from any google account ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "me",
+   "appliesTo": "Apps designated as internal-only, used by people in the owning Workspace or Cloud Identity organization",
+   "product": null,
+   "statement": "An Internal app for your own Workspace organization has no unverified-app screen and no 100-user cap.",
+   "quote": "Your app will not be subject to the unverified app screen or the 100-user cap if it's designated as internal-only.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-3",
+   "url": "https://support.google.com/cloud/answer/13464323",
+   "finalUrl": "https://support.google.com/cloud/answer/13464323",
+   "pageTitle": "When is verification not needed - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:08.692Z",
+   "pageHash": "4c2d6f8e9b8a2e1b",
+   "context": "n, and its oauth consent screen must be configured for internal use. in this case, your app might need approval from an organization administrator. learn to designate your app as internal-only. note: your app will not be subject to the unverified app screen or the 100-user cap if it's designated as internal-only. however, only users in the workspace or cloud identity organization will be able to use your app. google workspace admin-trusted or marketplace-installed apps: an administrator can add a third-party ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Projects configured with a publishing status of Testing",
+   "product": null,
+   "statement": "In Testing, at most 100 listed test users can connect.",
+   "quote": "Projects configured with a publishing status of Testing are limited to up to 100 test users listed in the OAuth consent screen.",
+   "quantity": {
+    "min": null,
+    "max": 100,
+    "unit": "user",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-4",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "xternal application is in test or production mode. (note: publishing status is not applicable to internal or personal projects and is not displayed on the audience page for those user types.) testing projects configured with a publishing status of testing are limited to up to 100 test users listed in the oauth consent screen. a test user consumes a project's test user quota once added to the project. google will display a warning message before allowing a specified test user to authorize scopes requested by your project's",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Test users of an External app in Testing, unless it asks only for name, email and profile",
+   "product": null,
+   "statement": "In Testing, each connection, including its refresh token, stops working seven days after consent.",
+   "quote": "Authorizations by a test user will expire seven days from the time of consent. If your OAuth client requests an offline access type and receives a refresh token, that token will also expire.",
+   "quantity": {
+    "min": 7,
+    "max": 7,
+    "unit": "day",
+    "per": "test user authorization"
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-5",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "y your project's oauth clients. the warning message confirms the user has test access to your project but should consider the risks associated with granting access to their data to an unverified app. authorizations by a test user will expire seven days from the time of consent. if your oauth client requests an offline access type and receives a refresh token, that token will also expire. a brand account may authorize scopes requested by your project's oauth clients if a specified test user manages the brand account. the only exception to this behavior is if your app requests a subset",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "pilot",
+   "appliesTo": "Limited Audience apps (fewer than 100 users)",
+   "product": null,
+   "statement": "An app for fewer than 100 users can run without verification; users click through a warning screen.",
+   "quote": "If the app is intended for a limited audience (fewer than 100 users), you and your limited number of users can continue using the app without going through verification",
+   "quantity": {
+    "min": null,
+    "max": 100,
+    "unit": "user",
+    "per": null
+   },
+   "polarity": "denies",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-6",
+   "url": "https://support.google.com/cloud/answer/13464323",
+   "finalUrl": "https://support.google.com/cloud/answer/13464323",
+   "pageTitle": "When is verification not needed - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:08.692Z",
+   "pageHash": "4c2d6f8e9b8a2e1b",
+   "context": "sonal mode, a project cannot be shared with other users or converted to an external or internal app, and existing external or internal apps cannot be switched to personal mode. limited audience apps: if the app is intended for a limited audience (fewer than 100 users), you and your limited number of users can continue using the app without going through verification(users will be allowed to click through \"unverified app\" warning screens during sign-in). such apps will need to complete a verification, if they want to grow their user base beyond 100. development/t",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "pilot",
+   "appliesTo": "Projects requesting unapproved sensitive or restricted scopes",
+   "product": null,
+   "statement": "The unverified user cap counts over the whole life of the project and cannot be reset.",
+   "quote": "The user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-7",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "tions based on the risk level of the oauth scopes an app uses. the user cap limits the number of users that can grant permission to your app when requesting unapproved sensitive or restricted scopes. the user cap applies over the entire lifetime of the project, and it cannot be reset or changed. verified apps will still display the user cap on this page, but the user cap does not apply if you are requesting only approved sensitive or restricted scopes. if your users are seeing the \"unverifie",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "all",
+   "appliesTo": "Apps that only send email",
+   "product": null,
+   "statement": "Send-only email can use gmail.send, a sensitive scope, instead of the restricted full-mailbox scope.",
+   "quote": "you will need to migrate off SMTP protocol and use the sensitive https://www.googleapis.com/auth/gmail.send scope instead",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-8",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "finalUrl": "https://support.google.com/cloud/answer/13463817",
+   "pageTitle": "Frequently Asked Questions - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.459Z",
+   "pageHash": "8d738965e48c768e",
+   "context": "sing the broad access https://mail.google.com/ scope just for sending emails with the smtp protocol violates the minimum scope policy. to use the gmail api and continue with the verification process, you will need to migrate off smtp protocol and use the sensitive https://www.googleapis.com/auth/gmail.send scope instead. privacy policy what if my privacy policy covers multiple types of data, including non-restricted scope data? only data from restricted scopes needs to comply with our additional requirements for spe",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "all",
+   "appliesTo": "Gmail API scopes",
+   "product": null,
+   "statement": "Any Gmail scope that can read, create or modify message bodies, metadata or headers is restricted.",
+   "quote": "Google Workspace Restricted scopes include:\n\n1. Any Gmail API scope that permits an application to:\n\n   1. Read, create, or modify message bodies (including attachments), metadata, or headers",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-9",
+   "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "finalUrl": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "pageTitle": "# Google Workspace user data and developer policy",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:14.486Z",
+   "pageHash": "b2e0b87dc7ecf874",
+   "context": "suspected security incident, and in any such event, to notify google at security@google.com before you make any public statements regarding any known or suspected security incident. restricted scopes google workspace restricted scopes include: 1. any gmail api scope that permits an application to: 1. read, create, or modify message bodies (including attachments), metadata, or headers; or 2. control mailbox access, email forwarding, or admin settings. 2. any drive api scope that permits an application to: 1. read, modify, or manage the content or metadata of a user's drive files, ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "all",
+   "appliesTo": "Apps using Google Drive",
+   "product": null,
+   "statement": "For Drive, the drive.file scope is non-sensitive and gets a simpler verification than full Drive access.",
+   "quote": "Since `drive.file` is non-sensitive, it\n  allows for a more streamlined verification process.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-10",
+   "url": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+   "finalUrl": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+   "pageTitle": "# Choose Google Drive API scopes",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:55:41.937Z",
+   "pageHash": "11c4f6875d252189",
+   "context": " the main app. - convenience: apps can apply filters for certain drive file types (such as google docs, sheets, and photos) when using a filter on google picker files. - straightforward verification: since drive.file is non-sensitive, it allows for a more streamlined verification process. securely store refresh tokens to access private data using the drive api, your app must obtain an access token that grants access to that api. a single access token can grant varying degrees of acces",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "redirect_rules",
+   "audience": "everyone",
+   "appliesTo": "Apps going through brand verification",
+   "product": null,
+   "statement": "Google requires you to verify every domain tied to your consent screen and OAuth client credentials.",
+   "quote": "Google requires verification of all\ndomains that are associated with an application's OAuth consent screen and\ncredentials.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-11",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "pageTitle": "All apps that access Google APIs must verify that they accurately represent",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:15.225Z",
+   "pageHash": "cd19b93e1212bd76",
+   "context": "ferent features of an oauth consent screen from a project with approved brand information. figure 1. mock-up of the oauth consent screen. authorized domains as part of the brand verification process, google requires verification of all domains that are associated with an application's oauth consent screen and credentials. we ask you to verify the domain component available for registration on a public suffix: the \"top private domain.\" for example, an oauth consent screen that's configured with an application home page",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "redirect_rules",
+   "audience": "everyone",
+   "appliesTo": "Apps you plan to verify with Google using Composio’s callback",
+   "product": null,
+   "statement": "Composio’s standard callback blocks Google verification, because you cannot verify composio.dev. Use a callback on your own domain that forwards to it.",
+   "quote": "this Composio callback puts composio.dev on the client, which you can’t verify. Register a callback URL on your own domain that forwards to Composio instead.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-12",
+   "url": "https://composio.dev/auth/googleapps",
+   "finalUrl": "https://composio.dev/auth/googleapps",
+   "pageTitle": "description: In this guide, I’ll share the process for customising the auth config for Google using the new Auth Platform dashboard in GCP. So let’s begin. Sett",
+   "sourceKind": "composio",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:06.247Z",
+   "pageHash": "2a16a4d75acdf93d",
+   "context": "orized redirect uris: https://backend.composio.dev/api/v1/auth-apps/add planning to verify your app with google? google requires you to verify every domain on your oauth client in search console, and this composio callback puts composio.dev on the client, which you can't verify. register a callback url on your own domain that forwards to composio instead. see use a callback url on your own domain. 1. pick a url on a domain you own, for example https://auth.yourapp.com/oauth/callback. 2. make that url send a 302 redirect to https://backend.composio.dev",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_trigger",
+   "audience": "everyone",
+   "appliesTo": "Production apps that use sensitive or restricted scopes",
+   "product": null,
+   "statement": "Sensitive and restricted scopes cannot be used in a production app without review.",
+   "quote": "Certain scopes are classified as \"sensitive\" or \"restricted,\" and they can't be\nused in production apps without review.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-08-05",
+   "speaker": null,
+   "id": "google-13",
+   "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/policies",
+   "pageTitle": "Last modified: August 5, 2026",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:11.725Z",
+   "pageHash": "5b83136508a3eb65",
+   "context": "ipt. if your script requires different scopes, you must specify these scopes explicitly in your script's manifest file. submit production apps that use sensitive or restricted scopes for verification certain scopes are classified as \"sensitive\" or \"restricted,\" and they can't be used in production apps without review. if your production app uses sensitive or restricted scopes, you must submit your use of those scopes for verification. you can submit for verification in the google cloud console from the consent scr",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_trigger",
+   "audience": "everyone",
+   "appliesTo": "Apps already verified",
+   "product": null,
+   "statement": "Changing a redirect URL, JavaScript origin or product name after approval means verifying again, so move to your own callback domain first.",
+   "quote": "If you add any new redirect URLs or JavaScript origins, or if you change your product name after verification, you have to go through verification again.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-14",
+   "url": "https://support.google.com/cloud/answer/7454865",
+   "finalUrl": "https://support.google.com/cloud/answer/7454865",
+   "pageTitle": "Unverified apps - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:07.396Z",
+   "pageHash": "4eb91138e9957fcb",
+   "context": "ubmit or save. if a verification required dialog displays: add information in the text boxes for google to verify your oauth consent screen. when you're finished entering details, click submit. note: if you add any new redirect urls or javascript origins, or if you change your product name after verification, you have to go through verification again. verification for apps script if a new apps script script requests oauth access to data that belongs to consumers or users in other domains, the \"unverified app\" screen might display before the oauth ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps requesting sensitive or restricted scopes",
+   "product": null,
+   "statement": "Branding must be verified and published before you can ask for scope review.",
+   "quote": "Note that you must have a published branding\n    status before you can request verification for data access.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-15",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "pageTitle": "Certain Google APIs (the ones that accept [Sensitive](https://support.google.com/cloud/answer/9110914#sensitive-scopes) or",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.006Z",
+   "pageHash": "cd611c47e36e4ca8",
+   "context": "ication for sensitive or restricted scopes, navigate to the oauth verification center to track your data access status and provide any additional information requested, such as a demonstration video. note that you must have a published branding status before you can request verification for data access. 11. use the add or remove scopes button to declare all scopes requested by your app. an initial set of scopes that are necessary for google sign-in are pre-filled in the non-sensitive scopes section.",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps requesting access to sensitive or restricted scopes",
+   "product": null,
+   "statement": "You must supply a demo video showing the whole flow, including the OAuth grant.",
+   "quote": "Must show the end-to-end flow of your app including the OAuth grant process",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-16",
+   "url": "https://support.google.com/cloud/answer/13464321",
+   "finalUrl": "https://support.google.com/cloud/answer/13464321",
+   "pageTitle": "Verification requirements - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:09.942Z",
+   "pageHash": "337594a7b50e45bc",
+   "context": "oogle developer page. in order to do this, we ask you to provide a link to a demonstration video of your app when submitting your app for verification. the video must meet the following requirements: must show the end-to-end flow of your app including the oauth grant process must show the same application you have submitted for verification (including app name, branding) show the complete oauth consent screen. the consent screen must also show the same exact scopes you a",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Sensitive Scope Verification",
+   "product": null,
+   "statement": "Google’s FAQ lists 10 business days as the expected time for sensitive scope verification. It is an estimate, not a ceiling.",
+   "quote": "minimum scope requirements, to protect user data per the Google API policy and the Additional Requirements for Specific API Scopes.\n| 10 Business days",
+   "quantity": {
+    "min": 10,
+    "max": 10,
+    "unit": "business_day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-17",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "finalUrl": "https://support.google.com/cloud/answer/13463817",
+   "pageTitle": "Frequently Asked Questions - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.459Z",
+   "pageHash": "8d738965e48c768e",
+   "context": " domain ownership, etc. 2-3 business days sensitive scope verification ensure that an app's usage of sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data per the google api policy and the additional requirements for specific api scopes. 10 business days restricted scope verification ensure that an app does not misuse user data obtained using restricted scopes per the google api policy and the additional requirements for specific api scopes. an addit",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Restricted Scope Verification",
+   "product": null,
+   "statement": "Google’s FAQ lists 6 weeks as the expected time for restricted scope verification. It is an estimate, not a ceiling.",
+   "quote": "demonstrate a minimum level of capability in handling data securely and deleting user data upon user request.\n| 6 weeks",
+   "quantity": {
+    "min": 6,
+    "max": 6,
+    "unit": "week",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-18",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "finalUrl": "https://support.google.com/cloud/answer/13463817",
+   "pageTitle": "Frequently Asked Questions - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.459Z",
+   "pageHash": "8d738965e48c768e",
+   "context": "t an app does not misuse user data obtained using restricted scopes per the google api policy and the additional requirements for specific api scopes. an additional security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request. 6 weeks please note that these estimates are not guaranteed and will vary based on developer responsiveness what happens if my app gets rejected from the verification process? if the app has been rejected fo",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Apps whose verification depends on the sensitivity of the data requested",
+   "product": null,
+   "statement": "Another Google page warns that verification can take several months, depending on how sensitive the data is.",
+   "quote": "Depending on the sensitivity of the data being requested, verification might require several months for the app to complete.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-19",
+   "url": "https://support.google.com/cloud/answer/7454865",
+   "finalUrl": "https://support.google.com/cloud/answer/7454865",
+   "pageTitle": "Unverified apps - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:07.396Z",
+   "pageHash": "4eb91138e9957fcb",
+   "context": "what's in your oauth consent screen. security checkup security checkup might show your app as risky and unverified. when an app is \"unverified,\" it has not fully completed the oauth app verification. depending on the sensitivity of the data being requested, verification might require several months for the app to complete. unverified app user cap to protect users and google systems from abuse, apps that use oauth and cloud identity have certain quota restrictions based on the risk level of the oauth scopes an app uses.",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "One developer’s app requesting gmail.send, posted 28 October 2026",
+   "product": null,
+   "statement": "A developer reported in late October that a gmail.send review had been open since early September 2026, well past the FAQ estimate.",
+   "quote": "has been under data access verification for the sensitive scope gmail.send since early September 2026",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-10-28",
+   "speaker": "unknown",
+   "id": "google-20",
+   "url": "https://discuss.google.dev/t/oauth-verification-gmail-send-under-review-since-early-september-2026-no-trust-safety-email-received-and-a-question-about-adding-a-scope/409025",
+   "finalUrl": "https://discuss.google.dev/t/oauth-verification-gmail-send-under-review-since-early-september-2026-no-trust-safety-email-received-and-a-question-about-adding-a-scope/409025",
+   "pageTitle": "# OAuth verification (gmail.send) under review since early September 2026, no Trust & Safety email received, and a question about adding a scope",
+   "sourceKind": "reported",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:55:01.296Z",
+   "pageHash": "13dda3e6a19a1143",
+   "context": "d: october 28, 2026, 3:15pm utc posts on this page: 4 page: 1 <div class=\"post-metadata\" author: kapacity @kapacity post date: october 28, 2026, 3:15pm utc </div hello, our app (pii removed by staff) has been under data access verification for the sensitive scope gmail.send since early september 2026. current status in the verification center: - branding: verified and shown to users. - homepage requirements and branding guidelines: approved, last reviewed on october 21, 2026. - privacy policy req",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "cost",
+   "audience": "everyone",
+   "appliesTo": "Apps that need a security assessment for restricted scopes",
+   "product": null,
+   "statement": "Any assessor fee is agreed between you and the outside assessor; Google takes no part in setting the price.",
+   "quote": "The cost for such a service is agreed on between the developer and the assessor without any involvement from Google.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-21",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "finalUrl": "https://support.google.com/cloud/answer/13463817",
+   "pageTitle": "Frequently Asked Questions - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.459Z",
+   "pageHash": "8d738965e48c768e",
+   "context": "conducted by casa authorized independent security assessors. the app defense alliance (ada) provides industry standard based requirements against which the independent security assessor tests an app. the cost for such a service is agreed on between the developer and the assessor without any involvement from google. we encourage our developers to reachout to multiple assessors to find what works best for them. if i have gone through a security assessment once for restricted scopes, do i need to go through the as",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "everyone",
+   "appliesTo": "Apps with verified restricted scopes; the assessment part applies when data is accessed from or through a server",
+   "product": null,
+   "statement": "Restricted access must be reverified and reassessed at least every 12 months.",
+   "quote": "to keep access to any verified restricted scopes, apps\nmust be reverified for compliance and complete a security assessment at least\nevery 12 months after your assessor's Letter of Assessment (LOA) approval date.",
+   "quantity": {
+    "min": null,
+    "max": 12,
+    "unit": "month",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-22",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "pageTitle": "Certain Google APIs (the ones that accept [Sensitive](https://support.google.com/cloud/answer/9110914#sensitive-scopes) or",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.006Z",
+   "pageHash": "cd611c47e36e4ca8",
+   "context": "delete user data upon a user's request. to standardize our security assessment we use the app defense alliance and the cloud application security assessment framework (casa). as mentioned previously, to keep access to any verified restricted scopes, apps must be reverified for compliance and complete a security assessment at least every 12 months after your assessor's letter of assessment (loa) approval date. if your app adds a new restricted scope, your app might need to be reassessed to cover the additional scope if it wasn't included in a prior security assessment. the google review team emails you whe",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Apps requesting Gmail scopes",
+   "product": null,
+   "statement": "Gmail scopes are only for approved uses; email productivity tools, including generative AI summaries, are on the list.",
+   "quote": "Applications that enhance the email experience for productivity purposes (such as applications for customer relationship management, delayed sending of email or mail merge, or providing generative AI summaries)",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-23",
+   "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "finalUrl": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "pageTitle": "# Google Workspace user data and developer policy",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:14.486Z",
+   "pageHash": "b2e0b87dc7ecf874",
+   "context": " to gmail scopes permissions are: 1. built-in and web email clients that allow users to compose, send, read, and process email via a user interface. 2. applications that automatically backup email 3. applications that enhance the email experience for productivity purposes (such as applications for customer relationship management, delayed sending of email or mail merge, or providing generative ai summaries) 4. applications that use information from emails to provide reporting or monitoring services for the benefit of users that improve the email experience (such as applications that automate travel itin",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Apps using Google Workspace user data",
+   "product": null,
+   "statement": "You may not use Workspace data to train or improve any AI model beyond that specific user’s own personalized model.",
+   "quote": "Transferring, selling, or using user data to create, train, or improve a machine learning or artificial intelligence model beyond that specific user's personalized model",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-24",
+   "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "finalUrl": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "pageTitle": "# Google Workspace user data and developer policy",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:14.486Z",
+   "pageHash": "b2e0b87dc7ecf874",
+   "context": "g user data for serving ads, including retargeting, personalized or interest-based advertising. 3. transferring, selling, or using user data to determine credit-worthiness or for lending purposes. 4. transferring, selling, or using user data to create, train, or improve a machine learning or artificial intelligence model beyond that specific user's personalized model for the appropriate use case or user-facing feature. you must ensure that your employees, agents, contractors, and successors comply with this google user data and developer policy. an affirmative or",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Applications that provide both standard user-interactive features and AI agent workflows",
+   "product": null,
+   "statement": "If your product has both normal features and AI agent workflows, each needs its own OAuth client ID.",
+   "quote": "you must create and maintain separate OAuth 2.0 client IDs for each workflow",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-25",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "finalUrl": "https://support.google.com/cloud/answer/15549257",
+   "pageTitle": "Manage OAuth Clients - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:56.512Z",
+   "pageHash": "b4e70b4cb906a364",
+   "context": "actices for agent client isolation if your application provides both standard user-interactive features (such as traditional web or mobile interfaces calling google rest apis) and ai agent workflows, you must create and maintain separate oauth 2.0 client ids for each workflow: standard client id: use for human-driven, interactive sessions and direct api integrations. agentic client id: use exclusively for ai agents, automated tool execution, and model context protocol (mc",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Apps handling Google Workspace user data",
+   "product": null,
+   "statement": "Google lists prompt injection protection among its required security measures.",
+   "quote": "Protecting against prompt injection techniques by either using Google Cloud Platform's [Model Armor](https://docs.cloud.google.com/model-armor/overview) or other prompt injection protection.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-26",
+   "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "finalUrl": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "pageTitle": "# Google Workspace user data and developer policy",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:14.486Z",
+   "pageHash": "b2e0b87dc7ecf874",
+   "context": "ccess and refresh tokens, encrypted at rest. 4. ensuring keys and key material are managed appropriately, such as stored in a hardware security module or equivalent-strength key management system. 5. protecting against prompt injection techniques by either using google cloud platform's model armor or other prompt injection protection. required security measures for restricted scopes also include following the cloud application security assessment (casa). in addition, depending on the api being accessed and number of user grants or",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "agent_access",
+   "audience": "all",
+   "appliesTo": "Standard OAuth 2.0 client IDs",
+   "product": null,
+   "statement": "Standard OAuth clients are made in the Cloud console; the IAM oauthClients API is only for workforce federation.",
+   "quote": "These steps and the `projects.locations.oauthClients` API are only for Workforce Identity Federation. To create and manage standard OAuth 2.0 client IDs for Google Cloud users or services, go to the Google Cloud console",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-27",
+   "url": "https://docs.cloud.google.com/iam/docs/workforce-manage-oauth-app",
+   "finalUrl": "https://docs.cloud.google.com/iam/docs/workforce-manage-oauth-app",
+   "pageTitle": "You can create, view, update, and delete OAuth clients and client credentials to",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:55:06.425Z",
+   "pageHash": "929843687ec74881",
+   "context": " users sign in to your applications and access google cloud resources. <br / [!important] important: oauth application integration works only with identity-aware proxy and looker. <br / [!note] note: these steps and the projects.locations.oauthclients api are only for workforce identity federation. to create and manage standard oauth 2.0 client ids for google cloud users or services, go to the google cloud console, then go to apis & services credentials. at a high level, to integrate an oauth-based application, you do the following: 1. create an oauth client. 2. create an oauth client credential. 3. in the oau",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "all",
+   "appliesTo": "Changes to redirect URIs and origins on an OAuth client",
+   "product": null,
+   "statement": "If you still see redirect_uri_mismatch after fixing the URI, wait: changes take from 5 minutes to a few hours.",
+   "quote": "It may take 5 minutes to a few hours for changes made to these settings to take effect",
+   "quantity": {
+    "min": 5,
+    "max": null,
+    "unit": "minute",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-28",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "finalUrl": "https://support.google.com/cloud/answer/15549257",
+   "pageTitle": "Manage OAuth Clients - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:56.512Z",
+   "pageHash": "b4e70b4cb906a364",
+   "context": "er, e.g., %00, %c0%80) if the redirect uri passed in the authorization request does not match an authorized redirect uri for the oauth client id, you will receive a redirect uri mismatch error. note: it may take 5 minutes to a few hours for changes made to these settings to take effect native applications (android, ios, desktop, chrome extensions, tv and limited input) if your application is going to be installed on a device or computer (such as a system running android, ios, unive",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "cost",
+   "audience": "everyone",
+   "appliesTo": "Developers whose apps need a security assessment",
+   "product": null,
+   "statement": "Google itself charges developers no fee for the security assessment.",
+   "quote": "Google does not charge the developer any fees for security assessment.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-29",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "finalUrl": "https://support.google.com/cloud/answer/13463817",
+   "pageTitle": "Frequently Asked Questions - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.459Z",
+   "pageHash": "8d738965e48c768e",
+   "context": ", each data type is given a risk weight to affect the tier calculation the amount of users per type of data accessed internal risk indicators why is google charging a fee for the security assessment? google does not charge the developer any fees for security assessment. security assessments are conducted by casa authorized independent security assessors. the app defense alliance (ada) provides industry standard based requirements against which the independent securi",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "cost",
+   "audience": "everyone",
+   "appliesTo": "Apps verifying restricted Google Health API scopes, which use the same CASA assessment; Gmail pages give no figure",
+   "product": null,
+   "statement": "The only price Google publishes is on its Health API page: assessor fees from $500 to $4,500 USD, depending on the app’s complexity.",
+   "quote": "involves fees payable to the third-party assessor, ranging from $500 to $4,500 USD, depending on your app's complexity",
+   "quantity": {
+    "min": 500,
+    "max": 4500,
+    "unit": "currency",
+    "per": "assessment"
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-30",
+   "url": "https://developers.google.com/health/app-verification",
+   "finalUrl": "https://developers.google.com/health/app-verification",
+   "pageTitle": "If your app requests access to sensitive user data using restricted scopes, it",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T20:00:42.810Z",
+   "pageHash": "93e925869599d529",
+   "context": "requirements, which reduces the time required to complete the casa assessment. the security assessment can take 2-3 weeks for tier-2 applications and 4-6 weeks for tier-3 applications to complete and involves fees payable to the third-party assessor, ranging from $500 to $4,500 usd, depending on your app's complexity. trust and safety will tell the developer when to start the casa process. after you get your letter of validation (lov), submit the letter to google's trust and safety team to complete your security ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Apps verifying restricted Google Health API scopes, which use the same CASA assessment",
+   "product": null,
+   "statement": "The same page says the assessment alone can take 2-3 weeks for tier-2 apps and 4-6 weeks for tier-3 apps.",
+   "quote": "The security assessment can take 2-3 weeks for tier-2 applications and 4-6 weeks for tier-3 applications to complete",
+   "quantity": {
+    "min": 2,
+    "max": 6,
+    "unit": "week",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-31",
+   "url": "https://developers.google.com/health/app-verification",
+   "finalUrl": "https://developers.google.com/health/app-verification",
+   "pageTitle": "If your app requests access to sensitive user data using restricted scopes, it",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T20:00:42.810Z",
+   "pageHash": "93e925869599d529",
+   "context": "ust, soc 2, or iso/iec 27001 documentation. the casa assessor checks off these certifications against their list of casa requirements, which reduces the time required to complete the casa assessment. the security assessment can take 2-3 weeks for tier-2 applications and 4-6 weeks for tier-3 applications to complete and involves fees payable to the third-party assessor, ranging from $500 to $4,500 usd, depending on your app's complexity. trust and safety will tell the developer when to start the casa process. af",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_trigger",
+   "audience": "everyone",
+   "appliesTo": "Verified apps that change name, logo, redirect URI, homepage link or privacy policy link",
+   "product": null,
+   "statement": "Changing the redirect URI, name, logo or links of a verified app means completing brand verification again.",
+   "quote": "If you make any modifications to your app's name, logo/icon, redirect URI, homepage link, or privacy policy link displayed on your OAuth consent screen, your app will be required to complete brand verification again",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-32",
+   "url": "https://support.google.com/cloud/answer/13464018",
+   "finalUrl": "https://support.google.com/cloud/answer/13464018",
+   "pageTitle": "Changes to approved app - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:38.241Z",
+   "pageHash": "5961c940fcc42ea8",
+   "context": "will be subject to the 100-user cap.we strongly recommend you get your app verified and approved for the new scopes, before making code changes to use the scopes. changes made to oauth consent screen if you make any modifications to your app's name, logo/icon, redirect uri, homepage link, or privacy policy link displayed on your oauth consent screen, your app will be required to complete brand verification again if there are no changes to requested scopes, you will not be required to provide additional scope justification and instead can proceed to submit for verification. note: these changes will not be vis",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_trigger",
+   "audience": "everyone",
+   "appliesTo": "Verified apps changing name, logo, redirect URI or links, with no change to scopes",
+   "product": null,
+   "statement": "Those branding and redirect changes do not bring back the unverified app screen or the 100-user cap.",
+   "quote": "These changes do not trigger the unverified app screen or the 100-user cap.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-33",
+   "url": "https://support.google.com/cloud/answer/13464018",
+   "finalUrl": "https://support.google.com/cloud/answer/13464018",
+   "pageTitle": "Changes to approved app - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:38.241Z",
+   "pageHash": "5961c940fcc42ea8",
+   "context": "you will not be required to provide additional scope justification and instead can proceed to submit for verification. note: these changes will not be visible to the users till the app is reverified. these changes do not trigger the unverified app screen or the 100-user cap. was this helpful? how can we improve it? yes no submit true support 1 of 10 oauth app verification help center 2 of 10 submitting your app for verification 3 of 10 verification requirements 4 of 10 w",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "pilot",
+   "appliesTo": "Apps claiming to be for personal use rather than production under the OAuth 2.0 policies",
+   "product": null,
+   "statement": "Google’s policy counts an app as personal use, not production, only if it is unshared or used by fewer than 100 people who are all known personally to you.",
+   "quote": "An app is considered to be for personal use if it's not shared with anyone else or will be used by fewer than 100 people (all of whom are known personally to you).",
+   "quantity": {
+    "min": null,
+    "max": 100,
+    "unit": "user",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-08-05",
+   "speaker": null,
+   "id": "google-34",
+   "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/policies",
+   "pageTitle": "Last modified: August 5, 2026",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:11.725Z",
+   "pageHash": "5b83136508a3eb65",
+   "context": " for 30 days following deletion. use separate projects for testing and production for the purposes of these requirements, a \"production\" app meets the following criteria: - it isn't for personal use. an app is considered to be for personal use if it's not shared with anyone else or will be used by fewer than 100 people (all of whom are known personally to you). - it isn't used for development, testing, or staging. - it isn't for internal use; that is, restricted to people in your google workspace or cloud identity organization. some policies and requirement",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps with restricted scopes whose data can be reached from or through a server",
+   "product": null,
+   "statement": "A security assessment is required as soon as a server can reach the restricted data, even if you store none of it. An app that never sends the data through a server is not covered by this rule.",
+   "quote": "Every app that requests access to Google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-35",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "pageTitle": "Certain Google APIs (the ones that accept [Sensitive](https://support.google.com/cloud/answer/9110914#sensitive-scopes) or",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T03:29:10.669Z",
+   "pageHash": "cd611c47e36e4ca8",
+   "context": "lect no options for the what features will you use? question when you submit the app for verification. the google api's verification team will then determine the application type. security assessment every app that requests access to google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment from google-empanelled security assessors. this assessment helps keep google users' data safe by verifying that all apps that access google user data demonstrate the capability to handle data securel",
+   "support": "narrowed",
+   "supportNote": "First written as: The security assessment is required when you store or transmit restricted scope data on servers, not for every restricted-scope app.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "all",
+   "appliesTo": "OAuth 2.0 clients with no token requests and no setting changes",
+   "product": null,
+   "statement": "An OAuth client left inactive for six months is deleted automatically, so a rarely used connection can stop working.",
+   "quote": "OAuth 2.0 clients that have been inactive for six months are automatically deleted.",
+   "quantity": {
+    "min": 6,
+    "max": 6,
+    "unit": "month",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-36",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "finalUrl": "https://support.google.com/cloud/answer/15549257",
+   "pageTitle": "Manage OAuth Clients - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:56.512Z",
+   "pageHash": "b4e70b4cb906a364",
+   "context": "eamlessly with the new client secret, you are safe to delete the disabled old secret. to delete the secret, click the delete button next to it. note that this cannot be undone. unused client deletion oauth 2.0 clients that have been inactive for six months are automatically deleted. this mitigates risks associated with unused client credentials, such as potential app impersonation or unauthorized data access if credentials are compromised. note: deletion applies only to individu",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "The sensitive scope verification process",
+   "product": null,
+   "statement": "Google’s developer guide says sensitive scope verification can take up to 10 days.",
+   "quote": "The sensitive scope verification process can take up to 10 days to complete.",
+   "quantity": {
+    "min": null,
+    "max": 10,
+    "unit": "day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-37",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "pageTitle": "If your app asks for permission to use Google APIs to access Google users' data,",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.758Z",
+   "pageHash": "efc2a80dc237e00d",
+   "context": "sers in your app's actions and in your privacy policy. be sure to account for the time needed to complete verification into your launch plan for your app or any new features that require a new scope. the sensitive scope verification process can take up to 10 days to complete. note that your app might be eligible to complete brand verification as a subset of your sensitive scope verification request. understand sensitive scopes sensitive scopes require review by google bef",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Brand, sensitive scope and restricted scope verification estimates in the FAQ",
+   "product": null,
+   "statement": "Google says its verification time estimates are not guaranteed and vary with how quickly the developer responds.",
+   "quote": "these estimates are not guaranteed and will vary based on developer responsiveness",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-38",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "finalUrl": "https://support.google.com/cloud/answer/13463817",
+   "pageTitle": "Frequently Asked Questions - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.459Z",
+   "pageHash": "8d738965e48c768e",
+   "context": "fic api scopes. an additional security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request. 6 weeks please note that these estimates are not guaranteed and will vary based on developer responsiveness what happens if my app gets rejected from the verification process? if the app has been rejected for sensitive or restricted scopes, users' access to the unapproved sensitive or restricted scopes in ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Brand verification",
+   "product": null,
+   "statement": "Software checks your branding, typically in a few minutes. If it cannot decide, a manual review usually takes 2 to 3 business days.",
+   "quote": "The automated brand verification process typically takes a few minutes after you click the Verify Branding button. In some cases, where a result cannot be automatically determined, your app may undergo a manual review process that usually takes 2-3 business days",
+   "quantity": {
+    "min": 2,
+    "max": 3,
+    "unit": "business_day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-39",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "pageTitle": "All apps that access Google APIs must verify that they accurately represent",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T03:29:11.151Z",
+   "pageHash": "cd19b93e1212bd76",
+   "context": "ess to your app. verified brand information can also lead to fewer revocations later on when a user or google workspace administrator reviews third-party apps and services with access to the account. the automated brand verification process typically takes a few minutes after you click the verify branding button. in some cases, where a result cannot be automatically determined, your app may undergo a manual review process that usually takes 2-3 business days. [!note] note: if you change any of the details that appear on your oauth consent screen, such as the app's logo, name, home page, privacy policy uri, or authorized domains, the changes are saved as ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "me",
+   "appliesTo": "Projects with a user type of Internal",
+   "product": null,
+   "statement": "An Internal project limits sign-in to members of your own Google Cloud organization.",
+   "quote": "Projects associated with a Google Cloud Organization can configure Internal users to limit authorization requests to members of the organization.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-p1",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "ured with a user type of external are available to any user with a google account. a user's ability to authorize your app's requested scopes are impacted by your project's publishing status. internal projects associated with a google cloud organization can configure internal users to limit authorization requests to members of the organization. for more information about migrating a project into a google cloud organization resource, see migrating projects into an organization. user authorization of scopes associated with restricted google w",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "pilot",
+   "appliesTo": "External projects with a publishing status of Testing",
+   "product": null,
+   "statement": "In Testing, each listed test user sees a warning before connecting that the app is unverified.",
+   "quote": "Google will display a warning message before allowing a specified test user to authorize scopes requested by your project's OAuth clients.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-p2",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "ects configured with a publishing status of testing are limited to up to 100 test users listed in the oauth consent screen. a test user consumes a project's test user quota once added to the project. google will display a warning message before allowing a specified test user to authorize scopes requested by your project's oauth clients. the warning message confirms the user has test access to your project but should consider the risks associated with granting access to their data to an unverified app. authorizations by a test user w",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "everyone",
+   "appliesTo": "External projects with a publishing status of In production",
+   "product": null,
+   "statement": "Once published to In production, the app is open to any user with a Google Account. The user cap still applies while it requests sensitive or restricted scopes Google has not approved.",
+   "quote": "Projects configured with a publishing status of In production are available to any user with a Google Account.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-p3",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.605Z",
+   "pageHash": "ec0e9c64d61e7e2a",
+   "context": "e account or configured restrictions. a google workspace may control which third-party apps access its data or an account enrolled in advanced protection may block most non-google apps. in production projects configured with a publishing status of in production are available to any user with a google account. a project's publishing status is considered in production after selecting the publish app button. your project's configuration may be subject to verification before its name and logo are displayed on",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "token_lifetime",
+   "audience": "everyone",
+   "appliesTo": "Refresh tokens",
+   "product": null,
+   "statement": "A refresh token can stop working when it has not been used for six months.",
+   "quote": "The refresh token has not been used for six months.",
+   "quantity": {
+    "min": 6,
+    "max": 6,
+    "unit": "month",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-t1",
+   "url": "https://developers.google.com/identity/protocols/oauth2",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2",
+   "pageTitle": "# Using OAuth 2.0 to Access Google APIs",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:06.227Z",
+   "pageHash": "cb4abd83f512e408",
+   "context": "to anticipate the possibility that a granted refresh token might no longer work. a refresh token might stop working for one of these reasons: - shield locked the user has revoked your app's access. - the refresh token has not been used for six months. - the user changed passwords and the refresh token contains gmail scopes. - the user account has exceeded a maximum number of granted (live) refresh tokens. - the user granted time-based access to yo",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "token_lifetime",
+   "audience": "everyone",
+   "appliesTo": "Refresh tokens that contain Gmail scopes",
+   "product": null,
+   "statement": "A refresh token with Gmail scopes can stop working when the user changes their password, so the user must connect again.",
+   "quote": "The user changed passwords and the refresh token contains Gmail scopes.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-t2",
+   "url": "https://developers.google.com/identity/protocols/oauth2",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2",
+   "pageTitle": "# Using OAuth 2.0 to Access Google APIs",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:06.227Z",
+   "pageHash": "cb4abd83f512e408",
+   "context": "oken might no longer work. a refresh token might stop working for one of these reasons: - shield locked the user has revoked your app's access. - the refresh token has not been used for six months. - the user changed passwords and the refresh token contains gmail scopes. - the user account has exceeded a maximum number of granted (live) refresh tokens. - the user granted time-based access to your app and the access expired. - if an admin set any of the services reque",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps that request sensitive or restricted scopes",
+   "product": null,
+   "statement": "Upload the demo video to YouTube Studio, set it to Unlisted, and paste its link in the YouTube link field.",
+   "quote": "Upload the video to YouTube Studio and set its **Visibility** as **Unlisted** . You need to provide a link to the demonstration video in the YouTube link field.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a1",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "pageTitle": "",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.688Z",
+   "pageHash": "e760424ca62a0ba2",
+   "context": ".\" 2. prepare a video that fully demonstrates how a user initiates and grants access to the requested scopes and shows, in detail, the usage of the granted sensitive and restricted scopes in the app. upload the video to youtube studio and set its visibility as unlisted. you need to provide a link to the demonstration video in the youtube link field. 1. show the oauth grant process that users will experience, in english. this includes the consent flow and, if you use google sign-in, the sign-in flow. 2. show that the oauth consent screen correctl",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps that request sensitive or restricted scopes",
+   "product": null,
+   "statement": "The demo video must show your OAuth client ID in the browser address bar of the consent screen.",
+   "quote": "Show that the browser address bar of the OAuth consent screen correctly includes your app's OAuth client ID.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a2",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "pageTitle": "",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.689Z",
+   "pageHash": "e760424ca62a0ba2",
+   "context": "cess that users will experience, in english. this includes the consent flow and, if you use google sign-in, the sign-in flow. 2. show that the oauth consent screen correctly displays the app name. 3. show that the browser address bar of the oauth consent screen correctly includes your app's oauth client id. 4. to show how the data will be used, demonstrate the functionality that's enabled by each sensitive scope that you request. after you publish your branding or submit a data access request, google's ",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps that request sensitive or restricted scopes",
+   "product": null,
+   "statement": "The demo video must show the correct app name on the consent screen.",
+   "quote": "Show that the OAuth consent screen correctly displays the App Name.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a3",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "pageTitle": "",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.690Z",
+   "pageHash": "e760424ca62a0ba2",
+   "context": "onstration video in the youtube link field. 1. show the oauth grant process that users will experience, in english. this includes the consent flow and, if you use google sign-in, the sign-in flow. 2. show that the oauth consent screen correctly displays the app name. 3. show that the browser address bar of the oauth consent screen correctly includes your app's oauth client id. 4. to show how the data will be used, demonstrate the functionality that's enabled by e",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps that request sensitive or restricted scopes",
+   "product": null,
+   "statement": "The demo video must show the OAuth grant process in English.",
+   "quote": "Show the OAuth grant process that users will experience, in English.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a4",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "pageTitle": "",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.692Z",
+   "pageHash": "e760424ca62a0ba2",
+   "context": " sensitive and restricted scopes in the app. upload the video to youtube studio and set its visibility as unlisted. you need to provide a link to the demonstration video in the youtube link field. 1. show the oauth grant process that users will experience, in english. this includes the consent flow and, if you use google sign-in, the sign-in flow. 2. show that the oauth consent screen correctly displays the app name. 3. show that the browser address bar of the oau",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps that request sensitive scopes",
+   "product": null,
+   "statement": "For each sensitive scope, write a detailed reason and explain why a narrower scope is not enough.",
+   "quote": "Prepare a detailed justification for each requested sensitive scope, as well as an explanation for why a narrower scope isn't sufficient.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a5",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "pageTitle": "",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.693Z",
+   "pageHash": "e760424ca62a0ba2",
+   "context": "icted. 12. provide up to three links to any relevant documentation for related features in your app. 13. provide any additional information that's requested about your app in the subsequent steps. 1. prepare a detailed justification for each requested sensitive scope, as well as an explanation for why a narrower scope isn't sufficient. for example: \"my app will use https://www.googleapis.com/auth/calendar to show a user's google calendar data on the scheduling screen of my app. this lets users manage their schedules through my app ",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps that request restricted scopes",
+   "product": null,
+   "statement": "Describe how your app will use the restricted scopes and why more limited scopes are not enough.",
+   "quote": "Describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a6",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "pageTitle": "",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:50.154Z",
+   "pageHash": "8085d0a6d2d95f02",
+   "context": "le clients, and therefore have multiple oauth client ids, show how the data is accessed on each oauth client. 5. select your permitted application type from the \"what features will you use?\" list. 6. describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient. after you publish your branding or submit a data access request, google's trust & safety team may follow up by email with any additional information they need or steps you must complete. check your e",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "rejection_reasons",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for OAuth app verification",
+   "product": null,
+   "statement": "Google may reject your verification request if your reason for the scopes is not good enough.",
+   "quote": "If your justification is deemed insufficient, your app verification request may be rejected.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a7",
+   "url": "https://support.google.com/cloud/answer/13464321",
+   "finalUrl": "https://support.google.com/cloud/answer/13464321",
+   "pageTitle": "Verification requirements - Google Cloud Platform Console Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:12:51.184Z",
+   "pageHash": "be63fc320dcfd19f",
+   "context": "our justification and seek additional clarification as required. if the requested scope(s) goes beyond the usage needed, you will be directed to request a narrower scope to proceed with verification. if your justification is deemed insufficient, your app verification request may be rejected. example of an acceptable justification: my app will use https://www.googleapis.com/auth/calendar to show a user's google calendar data on the scheduling screen of my app, so that users can manage the",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps that request restricted scopes and use multiple OAuth clients",
+   "product": null,
+   "statement": "For restricted scopes: if your app uses more than one OAuth client, the demo video must show how data is accessed on each one.",
+   "quote": "If you use multiple clients, and therefore have multiple OAuth client IDs, show how the data is accessed on each OAuth client.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a8",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "pageTitle": "",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:51.185Z",
+   "pageHash": "8085d0a6d2d95f02",
+   "context": "nt screen correctly includes your app's oauth client id. 4. to show how the data will be used, demonstrate the functionality that's enabled by each sensitive and restricted scope that you request. 5. if you use multiple clients, and therefore have multiple oauth client ids, show how the data is accessed on each oauth client. 5. select your permitted application type from the \"what features will you use?\" list. 6. describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient. af",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "everyone",
+   "appliesTo": "Apps whose branding passed verification but is not yet published",
+   "product": null,
+   "statement": "Publish verified branding within 7 days. After that the status changes to Need to re-verify and you must run the verification again.",
+   "quote": "Compliant verification results are valid for 7 days. If you do not publish within that time frame, the status will change to Need to re-verify and you will have to run the verification again.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a9",
+   "url": "https://support.google.com/cloud/answer/15549049",
+   "finalUrl": "https://support.google.com/cloud/answer/15549049",
+   "pageTitle": "Manage OAuth App Branding - Google Cloud Platform Console Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:12:51.831Z",
+   "pageHash": "e550c19b6995defb",
+   "context": "on. publish your brand if all checks pass, the status will change to ready to publish. you must then click the publish branding button to make the new branding live on the oauth consent screen. note: compliant verification results are valid for 7 days. if you do not publish within that time frame, the status will change to need to re-verify and you will have to run the verification again. understand brand versioning your app can have two brand versions at any given time, allowing you to make and verify changes without affecting your live app: draft branding: this is your saved draft v",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "You verify ownership of your domains in Google Search Console, with a Google Account that is an Owner or Editor of the same project.",
+   "quote": "Verify ownership of your project's authorized domains within the Google Search Console. Use a Google Account that's associated with your API Console project as an Owner or an Editor.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a10",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "pageTitle": "All apps that access Google APIs must verify that they accurately represent",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:40:29.487Z",
+   "pageHash": "26695fbf2c3cdc65",
+   "context": "ication requirements section. 2. ensure that your app complies with the branding requirements of the associated apis or product. for example, see the branding guidelines for google sign-in scopes. 3. verify ownership of your project's authorized domains within the google search console. use a google account that's associated with your api console project as an owner or an editor. 4. make sure all branding information on the oauth consent screen, such as the app name, support email, home page uri, privacy policy uri, etc., accurately represents the app's identity. application ",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The home page must be public, not only visible to people who are logged in.",
+   "quote": "Your home page must be publicly accessible, and not just accessible to your site's logged-in users.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a11",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "pageTitle": "All apps that access Google APIs must verify that they accurately represent",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:40:29.488Z",
+   "pageHash": "26695fbf2c3cdc65",
+   "context": " support email, home page uri, privacy policy uri, etc., accurately represents the app's identity. application home page requirements make sure that your home page meets the following requirements: - your home page must be publicly accessible, and not just accessible to your site's logged-in users. - the relevance of your home page to the app that's under review must be clear. - links to your app's listing on the google play store or its facebook page aren't considered valid application home pa",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The privacy policy must be on the same domain as the home page. The home page must describe what the app does and link to the privacy policy.",
+   "quote": "The privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the OAuth consent screen of the Google API Console. Note that the home page must include a description of the app's functionality, as well as links to the privacy policy and optional terms of service.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a12",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "pageTitle": "All apps that access Google APIs must verify that they accurately represent",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:40:29.489Z",
+   "pageHash": "26695fbf2c3cdc65",
+   "context": "le play store or its facebook page aren't considered valid application home pages. application privacy policy link requirements make sure your app's privacy policy meets the following requirements: - the privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the oauth consent screen of the google api console. note that the home page must include a description of the app's functionality, as well as links to the privacy policy and optional terms of service. - the privacy policy must disclose the manner in which your application accesses, uses, stores, or shares google user data. you must limit your use of google user data to the practices that your publ",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The privacy policy must say how the app accesses, uses, stores or shares Google user data.",
+   "quote": "The privacy policy must disclose the manner in which your application accesses, uses, stores, or shares Google user data.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a13",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "pageTitle": "All apps that access Google APIs must verify that they accurately represent",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:48:52.599Z",
+   "pageHash": "26695fbf2c3cdc65",
+   "context": " oauth consent screen of the google api console. note that the home page must include a description of the app's functionality, as well as links to the privacy policy and optional terms of service. - the privacy policy must disclose the manner in which your application accesses, uses, stores, or shares google user data. you must limit your use of google user data to the practices that your published privacy policy discloses. how to submit your app for brand verification a google cloud console project organizes all o",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The demo video must show the feature behind each sensitive scope that you request.",
+   "quote": "To show how the data will be used, demonstrate the functionality that's enabled by each sensitive scope that you request.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a14",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+   "pageTitle": "If your app asks for permission to use Google APIs to access Google users' data,",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:48:52.600Z",
+   "pageHash": "e760424ca62a0ba2",
+   "context": "sign-in flow. 2. show that the oauth consent screen correctly displays the app name. 3. show that the browser address bar of the oauth consent screen correctly includes your app's oauth client id. 4. to show how the data will be used, demonstrate the functionality that's enabled by each sensitive scope that you request. after you publish your branding or submit a data access request, google's trust & safety team may follow up by email with any additional information they need or steps you must complete. check your e",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The consent screen in the demo video must show exactly the scopes that you request.",
+   "quote": "The consent screen must also show the same exact scopes you are requesting",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a15",
+   "url": "https://support.google.com/cloud/answer/13464321",
+   "finalUrl": "https://support.google.com/cloud/answer/13464321",
+   "pageTitle": "Verification requirements - Google Cloud Platform Console Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:48:52.601Z",
+   "pageHash": "4f225a6961fb49ec",
+   "context": "end-to-end flow of your app including the oauth grant process must show the same application you have submitted for verification (including app name, branding) show the complete oauth consent screen. the consent screen must also show the same exact scopes you are requesting (or you have already been verified for) when you submit your app for re-verification. please ensure the language setting on the bottom-left corner of the consent screen is toggled to \"english\". note:",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "While an app is in Testing, the Branding page and the Verification Center show a single card that says verification is not required.",
+   "quote": "If your application is configured in Personal mode, Internal mode, or Testing mode, both the Branding page and Verification Center display a single Verification status card confirming that verification is not required.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a16",
+   "url": "https://support.google.com/cloud/answer/15549049",
+   "finalUrl": "https://support.google.com/cloud/answer/15549049",
+   "pageTitle": "Manage OAuth App Branding - Google Cloud Platform Console Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T05:15:36.779Z",
+   "pageHash": "2c54651627755088",
+   "context": "s tracks the verification of the specific data (scopes) your app is requesting to access. note: you must have a published branding status before you can request verification for data access (scopes). if your application is configured in personal mode, internal mode, or testing mode, both the branding page and verification center display a single verification status card confirming that verification is not required. manage app audience configuration publishing status manage your app publishing status in the audience page of the google auth platform. user type manage your app audience in the audience page of the ",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "redirect_rules",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "If the toolkit and the provider support it, a callback address of your own goes into both the provider's OAuth app and oauth_redirect_uri of the Composio auth config.",
+   "quote": "If the toolkit and provider support a custom redirect URI, you can register an HTTPS endpoint you control, such as `https://your-app.com/oauth/provider-callback`, in both the provider's OAuth app and the auth config's `oauth_redirect_uri`.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a17",
+   "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+   "finalUrl": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+   "pageTitle": "White-labeling authentication (/docs/authentication/white-labeling-authentication)",
+   "sourceKind": "composio",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T05:15:36.783Z",
+   "pageHash": "c7f4ba8d923abe14",
+   "context": "pplication callback is set. short links and provider-specific steps may add other hops. optional: register your own provider callback endpoint [ optional-register-your-own-provider-callback-endpoint] if the toolkit and provider support a custom redirect uri, you can register an https endpoint you control, such as https://your-app.com/oauth/provider-callback, in both the provider's oauth app and the auth config's oauth redirect uri. for an oauth2 provider that returns the authorization response in a get query, that endpoint must return a browser redirect to the fixed composio callback, preserving the original query string, inclu",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  }
+ ],
+ "observations": [
+  {
+   "id": "try-1",
+   "kind": "attempt",
+   "audience": "me",
+   "statement": "An agent set up a Google OAuth app with a Gmail read scope in testing mode, in about 8 minutes.",
+   "detail": "A person had to accept the Google API Services User Data Policy. The sign-in page then showed \"Google hasn't verified this app\" with a Continue link.",
+   "observedAt": "2026-12-23",
+   "logRef": "docs/setup-attempts.md",
+   "reached": "consent_screen",
+   "notTested": "Not tested: granting access, publishing, verification, the security assessment or a token exchange."
+  },
+  {
+   "id": "try-2",
+   "kind": "attempt",
+   "audience": "me",
+   "statement": "The project owner was locked out of their own app until they were added as a test user.",
+   "detail": "\"Access blocked: OAuth guide setup test has not completed the Google verification process ... can only be accessed by developer-approved testers. Error 403: access_denied\". Adding the account as a test user fixed it at once.",
+   "observedAt": "2026-12-23",
+   "logRef": "docs/setup-attempts.md",
+   "reached": null,
+   "notTested": null
+  },
+  {
+   "id": "see-1",
+   "kind": "portal",
+   "audience": "pilot",
+   "statement": "The Audience page gives the cap before verification as 100 users, counted over the entire lifetime of the app.",
+   "detail": "\"Allowed user cap prior to app verification is 100, and is counted over the entire lifetime of the app.\"",
+   "observedAt": "2026-12-23",
+   "logRef": "docs/setup-attempts.md",
+   "reached": null,
+   "notTested": null
+  },
+  {
+   "id": "see-2",
+   "kind": "portal",
+   "audience": "all",
+   "statement": "Uploading a logo makes verification necessary unless the app is internal or still in testing.",
+   "detail": "\"After you upload a logo, you will need to submit your app for verification unless the app is configured for internal use only or has a publishing status of 'Testing'.\"",
+   "observedAt": "2026-12-23",
+   "logRef": "docs/setup-attempts.md",
+   "reached": null,
+   "notTested": null
+  },
+  {
+   "id": "see-3",
+   "kind": "portal",
+   "audience": "all",
+   "statement": "The create-client form has a separate checkbox for AI agents: \"Use this client for an AI-powered agent\".",
+   "detail": "\"Designates this client for AI agents that take actions on behalf of users. ... If your application supports both AI agent workflows and standard user features, use separate OAuth clients for each.\"",
+   "observedAt": "2026-12-23",
+   "logRef": "docs/setup-attempts.md",
+   "reached": null,
+   "notTested": null
+  }
+ ],
+ "draft": {
+  "routes": {
+   "outcome": "own_app",
+   "outcomeClaimIds": [
+    "google-27",
+    "google-p3",
+    "try-1"
+   ],
+   "fork": {
+    "question": "Will your app only send email, or also read or change it?",
+    "claimIds": [
+     "google-8",
+     "google-9"
+    ],
+    "options": [
+     {
+      "label": "Only send email (sensitive scope)",
+      "key": "send_only"
+     },
+     {
+      "label": "Read or change email (restricted scope)",
+      "key": "read_or_change"
+     }
+    ]
+   },
+   "routes": [
+    {
+     "audience": "me",
+     "variant": null,
+     "providerName": "Personal user type",
+     "exists": "yes",
+     "creation": "open",
+     "review": "not_needed",
+     "limitKind": "none",
+     "gates": [],
+     "summary": "Only your own Google Account can connect, with no verification, no user cap and no early token expiry. The choice is permanent, so customers need a new project.",
+     "summaryClaimIds": [
+      "google-1",
+      "google-2"
+     ],
+     "accessClaimIds": [
+      "google-1"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [],
+     "reviewClaimIds": [],
+     "costClaimIds": [],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "create_account",
+      "create_app_console",
+      "redirect_and_scopes",
+      "first_connection"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "variant": null,
+     "providerName": "External, In production, unverified",
+     "exists": "yes",
+     "creation": "open",
+     "review": "needed_above_cap",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "eligibility",
+       "claimIds": [
+        "google-34"
+       ]
+      }
+     ],
+     "summary": "Fewer than 100 users can connect by clicking through a warning. The cap covers the project's lifetime. Google's personal-use exception covers only people you know personally.",
+     "summaryClaimIds": [
+      "google-6",
+      "google-7",
+      "google-34",
+      "see-1"
+     ],
+     "accessClaimIds": [
+      "google-6",
+      "google-p3",
+      "see-1"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [
+      "google-7",
+      "see-1"
+     ],
+     "reviewClaimIds": [
+      "google-13"
+     ],
+     "costClaimIds": [],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "create_app_console",
+      "redirect_and_scopes",
+      "promote_to_production"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "variant": "send_only",
+     "providerName": "Sensitive scope verification",
+     "exists": "yes",
+     "creation": "open",
+     "review": "needed_before_outside_users",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "eligibility",
+       "claimIds": [
+        "google-23"
+       ]
+      }
+     ],
+     "summary": "Google must review a sensitive scope such as gmail.send before production use. Your branding must be verified and published first, and you must supply a demo video.",
+     "summaryClaimIds": [
+      "google-13",
+      "google-8",
+      "google-15",
+      "google-16"
+     ],
+     "accessClaimIds": [],
+     "eligibilityClaimIds": [
+      "google-23"
+     ],
+     "limitClaimIds": [
+      "google-7",
+      "see-1"
+     ],
+     "reviewClaimIds": [
+      "google-13",
+      "google-15",
+      "google-16",
+      "google-11",
+      "see-2",
+      "google-14",
+      "google-32"
+     ],
+     "costClaimIds": [],
+     "waitStageClaimIds": [
+      "google-39",
+      "google-17"
+     ],
+     "workItems": [
+      "domain_proof",
+      "privacy_policy_and_ai_disclosure",
+      "demo_video_or_test_account",
+      "reviewer_questions"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "variant": "read_or_change",
+     "providerName": "Restricted scope verification",
+     "exists": "yes",
+     "creation": "open",
+     "review": "needed_before_outside_users",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "eligibility",
+       "claimIds": [
+        "google-23"
+       ]
+      },
+      {
+       "kind": "payment",
+       "claimIds": [
+        "google-21",
+        "google-35"
+       ]
+      }
+     ],
+     "summary": "Google must review restricted scopes before production use. If a server can reach the data, you also need an outside security assessment, repeated at least every 12 months.",
+     "summaryClaimIds": [
+      "google-13",
+      "google-9",
+      "google-35",
+      "google-22"
+     ],
+     "accessClaimIds": [],
+     "eligibilityClaimIds": [
+      "google-23"
+     ],
+     "limitClaimIds": [
+      "google-7",
+      "see-1"
+     ],
+     "reviewClaimIds": [
+      "google-13",
+      "google-35",
+      "google-15",
+      "google-16",
+      "google-11",
+      "google-22",
+      "see-2",
+      "google-14",
+      "google-32"
+     ],
+     "costClaimIds": [
+      "google-21",
+      "google-29",
+      "google-30"
+     ],
+     "waitStageClaimIds": [
+      "google-39",
+      "google-18"
+     ],
+     "workItems": [
+      "domain_proof",
+      "privacy_policy_and_ai_disclosure",
+      "demo_video_or_test_account",
+      "reviewer_questions",
+      "security_assessment"
+     ]
+    }
+   ],
+   "otherRoutes": [
+    {
+     "text": "Internal user type: only members of your own Google Cloud organization can sign in. It has no unverified app screen and no 100-user cap.",
+     "claimIds": [
+      "google-p1",
+      "google-3"
+     ]
+    },
+    {
+     "text": "Testing status: up to 100 test users that you list yourself can connect, after a warning. Each authorization expires seven days after consent. Use it for trials, not for customers.",
+     "claimIds": [
+      "google-4",
+      "google-5",
+      "google-p2",
+      "try-2"
+     ]
+    },
+    {
+     "text": "Google Drive: the drive.file scope is non-sensitive and has a more streamlined verification. It does not give access to Gmail.",
+     "claimIds": [
+      "google-10"
+     ]
+    }
+   ],
+   "startEarly": [
+    {
+     "text": "Set up a callback URL on a domain you own and verify that domain with Google. You cannot verify composio.dev, so have your callback forward to Composio.",
+     "claimIds": [
+      "google-12",
+      "google-11"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "Get your branding verified and published. You cannot ask for scope review until that is done.",
+     "claimIds": [
+      "google-15",
+      "google-39"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "If a server can reach restricted Gmail data, ask outside assessors for a price. You agree the fee with the assessor, not with Google.",
+     "claimIds": [
+      "google-35",
+      "google-21"
+     ],
+     "audience": "everyone"
+    }
+   ],
+   "clockNotes": [
+    {
+     "text": "Google does not guarantee its time estimates. They vary with how quickly you respond.",
+     "claimIds": [
+      "google-38"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "Another Google page says verification might take several months, depending on how sensitive the data is.",
+     "claimIds": [
+      "google-19"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "One developer reported that a gmail.send review had been open since early September 2026.",
+     "claimIds": [
+      "google-20"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "Google's Health API page says the security assessment can take 2-3 weeks for tier-2 apps and 4-6 weeks for tier-3 apps.",
+     "claimIds": [
+      "google-31"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "If you add a redirect URL or JavaScript origin, or change your product name after approval, you must go through verification again.",
+     "claimIds": [
+      "google-14"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "Changing the logo, homepage link or privacy policy link means doing brand verification again. The unverified app screen and the 100-user cap do not come back.",
+     "claimIds": [
+      "google-32",
+      "google-33"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "The user cap counts over the whole life of the project and cannot be reset.",
+     "claimIds": [
+      "google-7"
+     ],
+     "audience": "pilot"
+    }
+   ],
+   "conflicts": [
+    {
+     "topic": "Sensitive scope verification: 10 business days in the FAQ, up to 10 days in the developer guide",
+     "claimIds": [
+      "google-17",
+      "google-37"
+     ]
+    },
+    {
+     "topic": "Whether an unverified app may serve a small group of outside customers in production",
+     "claimIds": [
+      "google-6",
+      "google-13",
+      "google-34"
+     ]
+    }
+   ]
+  },
+  "steps": {
+   "steps": [
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "account_signup",
+     "title": "Sign in to the Google Cloud console",
+     "detail": "Sign in with the Google Account that will own the app. Standard OAuth clients are made in this console. The oauthClients API is only for Workforce Identity Federation, so do not use it here.",
+     "doneWhen": "The Google Cloud console opens under your account.",
+     "claimIds": [
+      "google-27"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Create a project for your own account only",
+     "detail": "Make a new Google Cloud project and keep it for your own use. The next step ties it to the Personal user type for good, so do not reuse a project that customers will connect to.",
+     "doneWhen": "The new project is selected in the console.",
+     "claimIds": [
+      "google-2",
+      "google-27"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "choose_irreversible",
+     "title": "Set the user type to Personal",
+     "detail": "Personal suits an app that only your own Google Account will use. It needs no verification, has no user cap and avoids the early expiry that test users get. You cannot change this project to External or Internal later.",
+     "doneWhen": "The project shows Personal as its user type.",
+     "claimIds": [
+      "google-1",
+      "google-2"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "legal_accept",
+     "title": "Accept the Google API Services User Data Policy",
+     "detail": "Read the policy and accept it yourself. When we set up an app with an agent, a person had to do this part.",
+     "doneWhen": "The policy is accepted and the setup continues.",
+     "claimIds": [
+      "try-1"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Choose the Gmail scopes for your own app",
+     "detail": "For sending only, use gmail.send. Any Gmail scope that can read, create or modify message bodies, metadata or headers is restricted. In Personal mode neither kind needs verification.",
+     "doneWhen": "The scopes you chose are listed for the app.",
+     "claimIds": [
+      "google-8",
+      "google-9",
+      "google-1"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Create the OAuth client for your own app",
+     "detail": "Create an OAuth client in this project and enter the redirect address on it. The form has a checkbox named \"Use this client for an AI-powered agent\". Tick it if the client is for an agent that takes actions for you. A change to the redirect address may take 5 minutes to a few hours to work.",
+     "doneWhen": "The client appears in the console with your redirect address on it.",
+     "claimIds": [
+      "google-27",
+      "see-3",
+      "google-28"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "copy_secret",
+     "title": "Copy the client ID and secret of your own app",
+     "detail": "Copy both values from the client in the Personal project. Store them where only you can read them. Customers can never use this project, so do not reuse these values in your product.",
+     "doneWhen": "The client ID and secret are saved in your secret store.",
+     "claimIds": [
+      "google-27",
+      "google-2"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect your own Google Account",
+     "detail": "Connect with the Google Account that owns the project. Then make one Gmail call that your scope allows.",
+     "doneWhen": "Your own account shows as connected and one Gmail call works.",
+     "claimIds": [
+      "google-1"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "List your pilot users and keep the number under 100",
+     "detail": "An unverified app can serve fewer than 100 users. The cap counts over the whole life of the project and cannot be reset. Google treats an app as personal use only if you know all of these people personally. If your pilot customers are strangers, plan for verification before they connect.",
+     "doneWhen": "You have a list of named pilot users, and you know which ones you know personally.",
+     "claimIds": [
+      "google-6",
+      "google-7",
+      "google-34",
+      "google-13",
+      "see-1"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Create a new project for the app customers will use",
+     "detail": "Make a separate Google Cloud project for customers. A project set to Personal cannot be changed to External. The unverified user cap belongs to this project for its whole life, so do not spend it on throwaway tests.",
+     "doneWhen": "The customer project is selected in the console.",
+     "claimIds": [
+      "google-2",
+      "google-7",
+      "google-27"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Set the user type to External",
+     "detail": "External is the user type for people outside your organization. Its publishing status decides who can connect: Testing admits only the test users you list, and In production admits any user with a Google Account.",
+     "doneWhen": "The Audience page shows External as the user type.",
+     "claimIds": [
+      "google-p3",
+      "google-4"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "legal_accept",
+     "title": "Accept the Google API Services User Data Policy for this project",
+     "detail": "Read the policy and accept it yourself. When we set up an app with an agent, a person had to do this part.",
+     "doneWhen": "The policy is accepted and the setup continues.",
+     "claimIds": [
+      "try-1"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Choose the narrowest Gmail scopes your product needs",
+     "detail": "Send-only products can use gmail.send, a sensitive scope. Any Gmail scope that can read, create or modify message bodies, metadata or headers is restricted. Both kinds need a Google review before production use. Restricted scopes can also bring a security assessment.",
+     "doneWhen": "Only the scopes your product needs are listed for the app.",
+     "claimIds": [
+      "google-8",
+      "google-9",
+      "google-13",
+      "google-35"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Create the OAuth client for your product",
+     "detail": "Create the client in the customer project and enter the redirect address on it. If you will seek verification, use a callback on your own domain that forwards to Composio, because you cannot verify composio.dev. Tick \"Use this client for an AI-powered agent\" if agents act for users. If you also offer standard features, make a separate client for them. A redirect change may take 5 minutes to a few hours to work.",
+     "doneWhen": "The client appears in the customer project with your redirect address on it.",
+     "claimIds": [
+      "google-27",
+      "google-12",
+      "see-3",
+      "google-25",
+      "google-28"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "copy_secret",
+     "title": "Copy the client ID and secret of the customer app",
+     "detail": "Copy both values from the client in the customer project, not from your Personal project. If you made two clients, copy each pair and label it by workflow.",
+     "doneWhen": "The client ID and secret of the customer app are saved in your secret store.",
+     "claimIds": [
+      "google-27",
+      "google-25"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "write_code",
+     "title": "Add protection against prompt injection",
+     "detail": "Google lists this among its required security measures for apps that handle Workspace user data. Use Model Armor from Google Cloud Platform or another prompt injection protection. Put it in place before customer mail reaches your agent.",
+     "doneWhen": "A test message with hidden instructions is caught before the agent acts on it.",
+     "claimIds": [
+      "google-26"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Publish the unverified app to In production",
+     "detail": "Change the publishing status from Testing to In production. Any Google Account can then connect, but the cap of 100 users still applies to unapproved scopes. In Testing, authorizations expire seven days after consent. Do not upload a logo yet: outside Testing, a logo means you must submit the app for verification.",
+     "doneWhen": "The Audience page shows In production.",
+     "claimIds": [
+      "google-p3",
+      "google-5",
+      "see-1",
+      "see-2"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect one pilot customer",
+     "detail": "Ask a user from your list to connect. Tell them first that Google shows a screen saying \"Google hasn't verified this app\" and that they must click Continue. Then make one Gmail call that your scope allows.",
+     "doneWhen": "The pilot user shows as connected and one Gmail call works.",
+     "claimIds": [
+      "google-6",
+      "try-1"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Write down how your product uses Gmail and check it is an approved use",
+     "detail": "Gmail scopes are for approved uses. One is an app that enhances the email experience for productivity, such as customer relationship management, delayed sending, mail merge or generative AI summaries. Also write down that you do not use the data to train AI models beyond that specific user's personalized model.",
+     "doneWhen": "You have a short statement that ties each scope to an approved use.",
+     "claimIds": [
+      "google-23",
+      "google-24"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "write_code",
+     "title": "Set up a callback on your own domain that forwards to Composio",
+     "detail": "Composio's standard callback puts composio.dev on your client, and you cannot verify that domain. Build a callback URL on your own domain that forwards to Composio, then register it on the client. Do this before you ask for review: a new redirect URL after verification means going through verification again. Put the same address into oauth_redirect_uri of your Composio auth config, because it belongs in both places.",
+     "doneWhen": "The client and your Composio auth config both show your own callback address, and a test connection through it works.",
+     "claimIds": [
+      "google-12",
+      "google-14",
+      "google-a17"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "domain_proof",
+     "title": "Verify every domain your app uses",
+     "detail": "Google requires verification of all domains tied to the consent screen and the client credentials. Cover the domains of your callback, homepage and privacy policy. Do it in Google Search Console, with a Google Account that is an Owner or Editor of the project.",
+     "doneWhen": "Each domain on your consent screen and client shows as verified.",
+     "claimIds": [
+      "google-11",
+      "google-32",
+      "google-12",
+      "google-a10"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Publish a homepage and a privacy policy",
+     "detail": "The consent screen shows links to both. Settle the addresses now, because changing either link later means doing brand verification again. Make sure the policy matches your AI use: you may not use the data to train models beyond that specific user's personalized model. The homepage must be public, describe what the app does and link to the privacy policy. The policy must be on the same domain as the homepage. The policy must say how the app accesses, uses, stores or shares Google user data.",
+     "doneWhen": "Both pages open on your own domain without a login.",
+     "claimIds": [
+      "google-32",
+      "google-24",
+      "google-a11",
+      "google-a12",
+      "google-a13"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Fill in the branding for the consent screen",
+     "detail": "Enter the app name, logo, homepage link and privacy policy link. Treat them as final. A later change to any of these, or to the redirect address, means doing brand verification again.",
+     "doneWhen": "The branding page is saved with your final name, logo and links.",
+     "claimIds": [
+      "google-32",
+      "see-2"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Set the publishing status to In production",
+     "detail": "Check that the publishing status is In production, and change it if it is still Testing. In production makes the app available to any user with a Google Account. If you published it for a pilot, it already has this status. It comes before the verification, because in Testing Google's own pages say that verification is not required. Until your scopes are approved, the cap of 100 users still applies, so keep real customers out.",
+     "doneWhen": "The Audience page shows In production.",
+     "claimIds": [
+      "google-p3",
+      "google-13",
+      "google-a16",
+      "see-1"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "submit_review",
+     "title": "Submit your branding for verification",
+     "detail": "Click the Verify Branding button. This comes first because your branding must be published before you can request verification for data access.",
+     "doneWhen": "The console shows that brand verification has started.",
+     "claimIds": [
+      "google-39",
+      "google-15"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "provider_review",
+     "title": "Wait for your branding to be verified, then publish it",
+     "detail": "The automated check typically takes a few minutes. If it cannot decide, a manual review usually takes 2-3 business days. Google does not guarantee its estimates. You cannot request scope review until the branding status is published. When all checks pass, the status changes to Ready to publish. Click Publish branding within 7 days. After that the status changes to Need to re-verify, and you must run the verification again.",
+     "doneWhen": "The console shows your branding as verified and published.",
+     "claimIds": [
+      "google-39",
+      "google-38",
+      "google-15",
+      "google-a9"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "record_demo",
+     "title": "Record a demo video of the whole flow",
+     "detail": "Google asks for a demo video with sensitive and restricted scopes. Show the app from start to finish, including the OAuth grant. Use the customer app, not your Personal project. Record the OAuth grant in English. Show the correct app name on the consent screen, and show your OAuth client ID in the browser address bar of that screen. Upload the video to YouTube Studio and set its visibility to Unlisted. Keep the link, because the form asks for it. Show the feature behind every scope you ask for. The consent screen in the video must show exactly the scopes that you request.",
+     "doneWhen": "The video plays from the connect button to a finished task, with the OAuth grant visible.",
+     "claimIds": [
+      "google-16",
+      "google-a1",
+      "google-a2",
+      "google-a3",
+      "google-a4",
+      "google-a14",
+      "google-a15"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": "send_only",
+     "kind": "submit_review",
+     "title": "Submit the send-only app for sensitive scope verification",
+     "detail": "Request verification for data access for gmail.send. Your branding must already be published. Hand in the demo video that shows the end-to-end flow with the OAuth grant. Have your statement of how you use Gmail ready. Write a detailed reason for each sensitive scope, and explain why a narrower scope is not enough. Google may reject the request if the reason is not good enough.",
+     "doneWhen": "The console shows that scope verification is in progress.",
+     "claimIds": [
+      "google-13",
+      "google-8",
+      "google-15",
+      "google-16",
+      "google-23",
+      "google-a5",
+      "google-a7"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": "send_only",
+     "kind": "provider_review",
+     "title": "Wait for Google to approve the sensitive scope",
+     "detail": "Google's FAQ estimates 10 business days, and its developer guide says up to 10 days. The times are not guaranteed and vary with how quickly you respond, so answer Google's messages at once. Another Google page says verification might take several months, depending on the data. One developer reported a gmail.send review open since early September 2026.",
+     "doneWhen": "Google confirms that the scope is approved.",
+     "claimIds": [
+      "google-17",
+      "google-37",
+      "google-38",
+      "google-19",
+      "google-20"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": "read_or_change",
+     "kind": "submit_review",
+     "title": "Submit the app for restricted scope verification",
+     "detail": "Request verification for data access for your restricted Gmail scopes. Your branding must already be published. Hand in the demo video that shows the end-to-end flow with the OAuth grant. Have your statement of how you use Gmail ready. Describe how your app uses the restricted scopes, and explain why more limited scopes are not enough. Google may reject the request if the reason is not good enough. If you use more than one OAuth client, the video must show how data is accessed on each one.",
+     "doneWhen": "The console shows that scope verification is in progress.",
+     "claimIds": [
+      "google-13",
+      "google-9",
+      "google-15",
+      "google-16",
+      "google-23",
+      "google-a6",
+      "google-a7",
+      "google-a8"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": "read_or_change",
+     "kind": "sales_contact",
+     "title": "Agree a security assessment with an outside assessor",
+     "detail": "You need this if the app can access restricted data from or through a server, even if you store none of it. An app that never sends the data through a server can skip it. You agree the price with the assessor. Google sets no price and charges no fee. As a guide, Google's Health API page gives $500 to $4,500 USD for this kind of assessment.",
+     "doneWhen": "You have a price and a start date from an assessor.",
+     "claimIds": [
+      "google-35",
+      "google-21",
+      "google-29",
+      "google-30"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": "read_or_change",
+     "kind": "payment",
+     "title": "Pay the assessor",
+     "detail": "Pay the fee you agreed. It goes to the assessor, not to Google. Skip this if no server can access the restricted data.",
+     "doneWhen": "The assessor confirms the payment.",
+     "claimIds": [
+      "google-21",
+      "google-29",
+      "google-35"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": "read_or_change",
+     "kind": "answer_reviewer",
+     "title": "Complete the security assessment",
+     "detail": "Work with the assessor until you get the Letter of Assessment. Google's Health API page says this can take 2-3 weeks for tier-2 apps and 4-6 weeks for tier-3 apps. Note the approval date on the letter. You must be reverified and assessed again at least every 12 months after it to keep restricted scopes.",
+     "doneWhen": "You hold the Letter of Assessment and its date is in your calendar.",
+     "claimIds": [
+      "google-35",
+      "google-31",
+      "google-22"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": "read_or_change",
+     "kind": "provider_review",
+     "title": "Wait for Google to approve the restricted scopes",
+     "detail": "Google's FAQ estimates 6 weeks. The time is not guaranteed and varies with how quickly you respond, so answer Google's messages at once. Another Google page says verification might take several months, depending on how sensitive the data is.",
+     "doneWhen": "Google confirms that the scopes are approved.",
+     "claimIds": [
+      "google-18",
+      "google-38",
+      "google-19"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect a customer account from outside your organization",
+     "detail": "Use a Google Account that was not part of your setup. Connect it through your product, then make one Gmail call that your scope allows.",
+     "doneWhen": "The customer account shows as connected and one Gmail call works.",
+     "claimIds": [
+      "google-p3"
+     ]
+    }
+   ],
+   "blockers": [
+    {
+     "symptom": "Google does not accept your reason for using Gmail data.",
+     "errorText": null,
+     "cause": "Gmail scopes are only for approved uses, such as apps that enhance the email experience for productivity.",
+     "fix": "Check your use against the approved list before you build. If it does not fit, change the product so it no longer needs Gmail scopes.",
+     "claimIds": [
+      "google-23"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "New pilot users can no longer connect to the unverified app.",
+     "errorText": null,
+     "cause": "The project has used its cap of 100 users. The cap counts over the lifetime of the project and cannot be reset or changed.",
+     "fix": "Get the scopes verified. Until then, keep a list of users and do not spend places on test accounts.",
+     "claimIds": [
+      "google-7",
+      "see-1",
+      "google-p3"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "Your pilot customers are people you do not know personally.",
+     "errorText": null,
+     "cause": "Google counts an app as personal use only if you know all of its users personally. Other production apps cannot use sensitive or restricted scopes without review.",
+     "fix": "Limit the unverified app to people you know. Get the scopes verified before other customers connect.",
+     "claimIds": [
+      "google-34",
+      "google-13"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "An app with restricted scopes is asked for a security assessment.",
+     "errorText": null,
+     "cause": "The app can access restricted data from or through a server. This applies even if you store none of the data.",
+     "fix": "Contact assessors early and agree a price. If your product only sends email, use gmail.send, which is a sensitive scope.",
+     "claimIds": [
+      "google-35",
+      "google-21",
+      "google-8"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "The review takes much longer than the estimate.",
+     "errorText": null,
+     "cause": "Google does not guarantee its times. They depend on the data you ask for and how quickly you respond.",
+     "fix": "Ask for the narrowest scopes, answer Google the same day and do not promise customers a launch date before approval.",
+     "claimIds": [
+      "google-38",
+      "google-19",
+      "google-20"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "You cannot get your app verified because composio.dev is on the client.",
+     "errorText": null,
+     "cause": "Google wants every domain on the client verified, and you cannot verify composio.dev.",
+     "fix": "Register a callback on your own domain that forwards to Composio, and remove the Composio address before you submit.",
+     "claimIds": [
+      "google-12",
+      "google-11"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "A verified app has to go through verification again.",
+     "errorText": null,
+     "cause": "You added a redirect URL or JavaScript origin, or changed the name, logo or links, after approval.",
+     "fix": "Settle these before you submit. For changes to branding or the redirect address, the unverified app screen and the 100-user cap do not come back.",
+     "claimIds": [
+      "google-14",
+      "google-32",
+      "google-33"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "You cannot request verification for your scopes.",
+     "errorText": null,
+     "cause": "Your branding is not verified and published yet.",
+     "fix": "Verify the branding first. It typically takes a few minutes, or 2-3 business days if it goes to manual review.",
+     "claimIds": [
+      "google-15",
+      "google-39"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "You want to let customers into an app you set to Personal.",
+     "errorText": null,
+     "cause": "The Personal user type cannot be changed to External or Internal.",
+     "fix": "Create a new project for customers, with its own client ID and secret.",
+     "claimIds": [
+      "google-2"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "Sign-in still fails with redirect_uri_mismatch after you fix the address.",
+     "errorText": null,
+     "cause": "Changes to these settings may take 5 minutes to a few hours to work.",
+     "fix": "Check that the address is right, then wait and try again. Do not keep editing it.",
+     "claimIds": [
+      "google-28"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "A user, or even the project owner, is blocked at sign-in.",
+     "errorText": "Error 403: access_denied",
+     "cause": "The app is still in Testing, and the account is not on the list of test users.",
+     "fix": "For customers, set the publishing status to In production. While you are still testing, add the account as a test user.",
+     "claimIds": [
+      "try-2",
+      "google-p3"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "Users see a warning screen before they can connect.",
+     "errorText": "Google hasn't verified this app",
+     "cause": "The app has not been through verification.",
+     "fix": "Tell pilot users to expect the screen and click Continue. Verification is the lasting fix.",
+     "claimIds": [
+      "try-1",
+      "google-6"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "A connection that worked stops working.",
+     "errorText": null,
+     "cause": "With Gmail scopes, a password change can end the refresh token. A token not used for six months can also stop working.",
+     "fix": "Detect the failure and ask the user to connect again.",
+     "claimIds": [
+      "google-t2",
+      "google-t1"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "All connections stop after a long quiet period.",
+     "errorText": null,
+     "cause": "Google automatically deletes OAuth clients that have been inactive for six months.",
+     "fix": "Keep the client in use. If it has been deleted, create a new client and ask users to connect again.",
+     "claimIds": [
+      "google-36"
+     ],
+     "cost": "hours"
+    }
+   ],
+   "cannotUndo": [
+    {
+     "text": "A project set to the Personal user type cannot be changed to External or Internal. Other users need a new project.",
+     "claimIds": [
+      "google-2"
+     ]
+    },
+    {
+     "text": "The user cap for an unverified app counts over the entire lifetime of the project. It cannot be reset or changed.",
+     "claimIds": [
+      "google-7"
+     ]
+    },
+    {
+     "text": "Adding a redirect URL or JavaScript origin, or changing the product name, after verification means going through verification again.",
+     "claimIds": [
+      "google-14"
+     ]
+    },
+    {
+     "text": "Changing the name, logo, redirect address, homepage link or privacy policy link means completing brand verification again.",
+     "claimIds": [
+      "google-32"
+     ]
+    },
+    {
+     "text": "Outside Testing and internal-only apps, uploading a logo means you must submit the app for verification.",
+     "claimIds": [
+      "see-2"
+     ]
+    }
+   ],
+   "aiRules": [
+    {
+     "text": "You may not use Workspace data to create, train or improve an AI model beyond that specific user's personalized model.",
+     "claimIds": [
+      "google-24"
+     ]
+    },
+    {
+     "text": "If your product has both standard features and AI agent workflows, use a separate OAuth client ID for each.",
+     "claimIds": [
+      "google-25",
+      "see-3"
+     ]
+    },
+    {
+     "text": "Protect against prompt injection. Use Model Armor from Google Cloud Platform or another prompt injection protection.",
+     "claimIds": [
+      "google-26"
+     ]
+    }
+   ]
+  }
+ },
+ "computed": {
+  "routes": [
+   {
+    "audience": "me",
+    "variant": null,
+    "level": "self_serve",
+    "because": [
+     "try-1",
+     "google-1"
+    ],
+    "signLine": "25 to 55 min, no review",
+    "notTested": null,
+    "cap": null,
+    "gates": [],
+    "work": {
+     "min": 23,
+     "max": 53,
+     "basis": "part_timed"
+    },
+    "wait": {
+     "needed": "no",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "pilot",
+    "variant": null,
+    "level": "limited",
+    "because": [
+     "google-6",
+     "google-p3"
+    ],
+    "signLine": "1 to 2 hours, works for up to 100 users; entry conditions apply",
+    "notTested": null,
+    "cap": {
+     "max": 100,
+     "unit": "user",
+     "claimId": "google-6"
+    },
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "google-34"
+      ]
+     }
+    ],
+    "work": {
+     "min": 53,
+     "max": 113,
+     "basis": "part_timed"
+    },
+    "wait": {
+     "needed": "optional",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "everyone",
+    "variant": "send_only",
+    "level": "review_first",
+    "because": [
+     "google-13",
+     "google-15",
+     "google-16",
+     "google-32",
+     "google-23",
+     "google-39",
+     "google-17"
+    ],
+    "signLine": "3 to 9 hours of work, then review: about 3 weeks, and it can take months; entry conditions apply",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "google-23"
+      ]
+     }
+    ],
+    "work": {
+     "min": 188,
+     "max": 563,
+     "basis": "part_timed"
+    },
+    "wait": {
+     "needed": "yes",
+     "published": true,
+     "unpublished": 0,
+     "totalMaxDays": 18.2,
+     "longer": "google-19",
+     "stages": [
+      {
+       "claimId": "google-39",
+       "min": 2,
+       "max": 3,
+       "unit": "business_day",
+       "usual": true
+      },
+      {
+       "claimId": "google-17",
+       "min": 10,
+       "max": 10,
+       "unit": "business_day",
+       "rough": true
+      }
+     ]
+    }
+   },
+   {
+    "audience": "everyone",
+    "variant": "read_or_change",
+    "level": "review_first",
+    "because": [
+     "google-13",
+     "google-35",
+     "google-15",
+     "google-16",
+     "google-32",
+     "google-23",
+     "google-39",
+     "google-18"
+    ],
+    "signLine": "1 to 6 working days of work, then review: about 7 weeks, and it can take months; entry conditions apply; a fee to pay",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "google-23"
+      ]
+     },
+     {
+      "kind": "payment",
+      "claimIds": [
+       "google-21"
+      ]
+     }
+    ],
+    "work": {
+     "min": 428,
+     "max": 2963,
+     "basis": "part_timed"
+    },
+    "wait": {
+     "needed": "yes",
+     "published": true,
+     "unpublished": 0,
+     "totalMaxDays": 46.2,
+     "longer": "google-19",
+     "stages": [
+      {
+       "claimId": "google-39",
+       "min": 2,
+       "max": 3,
+       "unit": "business_day",
+       "usual": true
+      },
+      {
+       "claimId": "google-18",
+       "min": 6,
+       "max": 6,
+       "unit": "week",
+       "rough": true
+      }
+     ]
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "Sensitive scope verification: 10 business days in the FAQ, up to 10 days in the developer guide",
+    "claimIds": [
+     "google-17",
+     "google-37"
+    ],
+    "by": "writer"
+   },
+   {
+    "topic": "Whether an unverified app may serve a small group of outside customers in production",
+    "claimIds": [
+     "google-6",
+     "google-13",
+     "google-34"
+    ],
+    "by": "writer"
+   }
+  ],
+  "alwaysShown": {
+   "aiRules": [
+    "google-24",
+    "google-25",
+    "google-26"
+   ],
+   "cannotUndo": [
+    "google-2",
+    "google-7"
+   ],
+   "timing": [
+    "google-19",
+    "google-20",
+    "google-31",
+    "google-37",
+    "google-38"
+   ]
+  },
+  "removed": []
+ },
+ "coverage": {
+  "searches": [],
+  "pages": [
+   {
+    "url": "https://support.google.com/cloud/answer/15549945",
+    "title": "Manage App Audience - Google Cloud Platform Console Help Skip to main content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/13464323",
+    "title": "When is verification not needed - Google Cloud Platform Console Help Skip to main content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/13463817",
+    "title": "Frequently Asked Questions - Google Cloud Platform Console Help Skip to main content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+    "title": "# Google Workspace user data and developer policy",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+    "title": "# Choose Google Drive API scopes",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+    "title": "All apps that access Google APIs must verify that they accurately represent",
+    "status": 200,
+    "via": "markdown",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://composio.dev/auth/googleapps",
+    "title": "description: In this guide, I’ll share the process for customising the auth config for Google using the new Auth Platform dashboard in GCP. So let’s begin. Sett",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "composio",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+    "title": "Last modified: August 5, 2026",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/7454865",
+    "title": "Unverified apps - Google Cloud Platform Console Help Skip to main content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+    "title": "Certain Google APIs (the ones that accept [Sensitive](https://support.google.com/cloud/answer/9110914#sensitive-scopes) or",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/13464321",
+    "title": "Verification requirements - Google Cloud Platform Console Help Skip to main content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://discuss.google.dev/t/oauth-verification-gmail-send-under-review-since-early-september-2026-no-trust-safety-email-received-and-a-question-about-adding-a-scope/409025",
+    "title": "# OAuth verification (gmail.send) under review since early September 2026, no Trust & Safety email received, and a question about adding a scope",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "reported",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/15549257",
+    "title": "Manage OAuth Clients - Google Cloud Platform Console Help Skip to main content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://docs.cloud.google.com/iam/docs/workforce-manage-oauth-app",
+    "title": "You can create, view, update, and delete OAuth clients and client credentials to",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/health/app-verification",
+    "title": "If your app requests access to sensitive user data using restricted scopes, it",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/13464018",
+    "title": "Changes to approved app - Google Cloud Platform Console Help Skip to main content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+    "title": "If your app asks for permission to use Google APIs to access Google users' data,",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2",
+    "title": "# Using OAuth 2.0 to Access Google APIs",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   }
+  ],
+  "developerHosts": [],
+  "createAppSourced": false,
+  "reviewSearchSucceeded": true,
+  "unreadReviewPage": false,
+  "judged": true,
+  "switches": [],
+  "skipped": [],
+  "seconds": 0
+ },
+ "openQuestions": [],
+ "rejected": [],
+ "notes": {
+  "unconfirmed": [
+   {
+    "text": "What the security assessment costs for Gmail. The only prices Google publishes are on its Health API page.",
+    "claimIds": [
+     "google-30"
+    ]
+   },
+   {
+    "text": "Who gets the free assessment tier that Google's FAQ mentions.",
+    "claimIds": []
+   },
+   {
+    "text": "Whether adding a permission during a review starts the review again.",
+    "claimIds": []
+   }
+  ],
+  "outdated": [
+   {
+    "old": "For your own account, keep the app in Testing and reconnect every week.",
+    "now": "Choose Personal mode. It needs no verification and has no 7-day expiry, but you cannot change it later.",
+    "claimIds": [
+     "google-1",
+     "google-2"
+    ]
+   },
+   {
+    "old": "Every app that reads Gmail must pay for a security assessment.",
+    "now": "It is required as soon as a server can reach that data, and Google itself charges no fee.",
+    "claimIds": [
+     "google-35",
+     "google-29"
+    ]
+   }
+  ]
+ }
+}

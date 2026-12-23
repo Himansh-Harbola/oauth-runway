@@ -1,0 +1,2644 @@
+{
+ "id": "hubspot",
+ "slug": "hubspot",
+ "version": 1,
+ "status": "library",
+ "producer": "claude-opus-5-6",
+ "createdAt": "2026-12-23T00:00:00.000Z",
+ "quotesMatchedAt": "2026-12-23",
+ "challengedBy": "claude-fable-5-2 and claude-opus-5-6, each on the other's facts",
+ "personReadAt": null,
+ "outcome": "own_app",
+ "outcomeBasis": "catalog",
+ "outcomeClaimIds": [],
+ "app": {
+  "name": "HubSpot",
+  "site": "hubspot.com",
+  "identity": "library",
+  "officialSites": [
+   {
+    "site": "hubspot.com",
+    "signals": [
+     "library"
+    ]
+   }
+  ],
+  "composio": {
+   "page": "hubspot",
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ],
+   "managed": true,
+   "guideUrl": "https://composio.dev/auth/hubspot",
+   "mcpTwin": null
+  },
+  "oauth": {
+   "authorizeUrl": "https://app.hubspot.com/oauth/authorize",
+   "tokenUrl": "https://api.hubspot.com/oauth/2026-09/token",
+   "pkce": [],
+   "registers": false
+  },
+  "console": null
+ },
+ "claims": [
+  {
+   "question": "create_app",
+   "audience": "all",
+   "appliesTo": "New apps",
+   "product": null,
+   "statement": "Legacy public apps and legacy private apps can no longer be created. New apps are built as developer projects.",
+   "quote": "Legacy public apps and private apps can no longer be created.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-1",
+   "url": "https://developers.hubspot.com/docs/apps/legacy-apps/overview",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/legacy-apps/overview",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:32.624Z",
+   "pageHash": "634c5faf0e59d34a",
+   "context": "/llms.txt use this file to discover all available pages before exploring further. --- id: 78037401-885c-4438-8bfc-c7c7b0b221aa --- legacy apps learn about hubspot legacy apps. [!warning] please note: legacy public apps and private apps can no longer be created. existing legacy apps are still currently supported, but don't have access to the latest app features. any app created before the 2025.2 release of the hubspot developer platform is considered a legac",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "create_app",
+   "audience": "all",
+   "appliesTo": "Apps on the new developer platform",
+   "product": null,
+   "statement": "New apps are set up with the HubSpot command line tool and config files.",
+   "quote": "are initialized using the HubSpot CLI, via a series of streamlined commands",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-2",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:31.017Z",
+   "pageHash": "5ade1d6981196763",
+   "context": "e0396-4571-476c-b3e9-b2fcc2d9090a --- create a new app using the cli learn how to create and customize a new app using the hubspot cli apps on the new developer platform (versions 2025.2 and 2026.03) are initialized using the hubspot cli, via a series of streamlined commands. the app's configuration (name, authentication type, etc.) and any features are specified using individual configuration files, which are bundled into a project. the steps below walk you through the ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "all",
+   "appliesTo": "Projects scaffolded with the developer MCP server create-project tool",
+   "product": null,
+   "statement": "HubSpot's developer MCP page says the authentication type and distribution type cannot be changed after the first upload.",
+   "quote": "You choose the name, authentication type, and distribution type, and the last two can't be changed after the first upload.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-3",
+   "url": "https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/tools",
+   "finalUrl": "https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/tools",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:55:57.784Z",
+   "pageHash": "ce815e6168e14de6",
+   "context": "r failures. example prompt: \"my latest build failed. show me the errors and logs, and help me fix them\" </dd <dt id=\"create-project\" create-project </dt <dd scaffolds a new hubspot developer project. you choose the name, authentication type, and distribution type, and the last two can't be changed after the first upload. example prompt: \"create a new project named 'mcp-card-app' with static auth, privately distributed, containing one app card and a settings page\" </dd <dt id=\"add-feature-to-project\" add-feature-to-pr",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "pilot",
+   "appliesTo": "Project-based apps with private distribution",
+   "product": null,
+   "statement": "HubSpot's changelog says the opposite about distribution: a private app can switch to marketplace later and keep its installs.",
+   "quote": "You can also start with a private distribution project-based app and switch it to marketplace distribution later without interrupting existing installs",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Apr 30, 2026",
+   "speaker": null,
+   "id": "hubspot-4",
+   "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+   "finalUrl": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+   "pageTitle": "New Marketplace Distribution App Install Limits",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:57.788Z",
+   "pageHash": "577c428c681309b1",
+   "context": " fit. note that the solutions partner override only applies to oauth-based private distribution apps - static auth private apps remain capped at a single standard portal regardless of partner status. you can also start with a private distribution project-based app and switch it to marketplace distribution later without interrupting existing installs, which is a good path if you're validating a private solution now but may want to list it publicly in the future. additional documentation is provided to help manage the distribution configuration fo",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "create_app",
+   "audience": "me",
+   "appliesTo": "Integrations inside your own HubSpot account",
+   "product": null,
+   "statement": "For an integration in your own account, HubSpot says to use a Service Key.",
+   "quote": "For any new in-account API integration, use Service Keys, HubSpot's modern authentication solution now available.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Aug 27, 2026",
+   "speaker": null,
+   "id": "hubspot-5",
+   "url": "https://developers.hubspot.com/changelog/legacy-private-app-creation-sunset",
+   "finalUrl": "https://developers.hubspot.com/changelog/legacy-private-app-creation-sunset",
+   "pageTitle": "Legacy Private App Creation Being Disabled",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:56.977Z",
+   "pageHash": "98c2cb60527b47de",
+   "context": "create new ones. now is your chance to get ahead and migrate existing legacy private apps to the developer platform projects framework. build on a more modern foundation and be ready for what's next. for any new in-account api integration, use service keys, hubspot's modern authentication solution now available. create a service key at settings integrations service keys. service keys provide: scoped access: grant only the permissions your integration needs built-in activity logging: audit trails out of the b",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "me",
+   "appliesTo": "Apps with static auth",
+   "product": null,
+   "statement": "A static token app can be installed in only 1 standard HubSpot account at a time.",
+   "quote": "can only be installed in 1 standard HubSpot account at a time",
+   "quantity": {
+    "min": null,
+    "max": 1,
+    "unit": "workspace",
+    "per": "app"
+   },
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-6",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "owlisted accounts, or prepare to list the app on the hubspot marketplace. installation limits app installation is subject to the following limits based on your app's configuration: static token apps: can only be installed in 1 standard hubspot account at a time, and up to 10 developer test accounts. privately distributed oauth apps: can be installed in up to 10 allowlisted accounts (not including developer test accounts). marketplace oauth app prior to list",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "pilot",
+   "appliesTo": "Privately distributed OAuth apps",
+   "product": null,
+   "statement": "A private OAuth app can be installed in up to 10 accounts that you add to its allowlist.",
+   "quote": "can be installed in up to 10 allowlisted accounts (not including developer test accounts)",
+   "quantity": {
+    "min": null,
+    "max": 10,
+    "unit": "install",
+    "per": "app"
+   },
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-7",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "ing limits based on your app's configuration: static token apps: can only be installed in 1 standard hubspot account at a time, and up to 10 developer test accounts. privately distributed oauth apps: can be installed in up to 10 allowlisted accounts (not including developer test accounts). marketplace oauth app prior to listing: can be installed in up to 25 accounts (not including developer test accounts). marketplace oauth app after being listed: can be installed in unlimited account",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Private OAuth apps created in a Solutions Partner portal",
+   "product": null,
+   "statement": "Solutions Partners can install a private OAuth app in up to 100 customer portals.",
+   "quote": "up to 100 customer portals when the app is created in a Solutions Partner portal",
+   "quantity": {
+    "min": null,
+    "max": 100,
+    "unit": "install",
+    "per": "app"
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Apr 30, 2026",
+   "speaker": null,
+   "id": "hubspot-8",
+   "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+   "finalUrl": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+   "pageTitle": "New Marketplace Distribution App Install Limits",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:57.788Z",
+   "pageHash": "577c428c681309b1",
+   "context": "to proceed. if you're approaching these install limits, you have a few options to continue scaling: for privately distributed oauth apps, you can install into up to 10 customer portals by default, or up to 100 customer portals when the app is created in a solutions partner portal (i.e., the developer portal has access to the partner tools). submit your app for a marketplace listing, which removes the 25-install cap on marketplace distribution once your listing is approved. co",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "pilot",
+   "appliesTo": "Marketplace OAuth apps before listing, once the Acceptable Use Policy is signed (before that, developer test accounts only)",
+   "product": null,
+   "statement": "A marketplace app that is not listed yet can be installed in up to 25 accounts, with no allowlist.",
+   "quote": "can be installed in up to 25 accounts (not including developer test accounts)",
+   "quantity": {
+    "min": null,
+    "max": 25,
+    "unit": "install",
+    "per": "app"
+   },
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-9",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": " up to 10 developer test accounts. privately distributed oauth apps: can be installed in up to 10 allowlisted accounts (not including developer test accounts). marketplace oauth app prior to listing: can be installed in up to 25 accounts (not including developer test accounts). marketplace oauth app after being listed: can be installed in unlimited accounts. permission requirements the following users can install an app in a standard hubspot account: super admins users wit",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "pilot",
+   "appliesTo": "Marketplace OAuth apps",
+   "product": null,
+   "statement": "You must sign the Acceptable Use Policy before the app can be installed anywhere except developer test accounts.",
+   "quote": "Until the AUP is signed, you won't be able to install your app in accounts other than developer test accounts.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-10",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "ake sure your oauth server is fully set up, then proceed to the following steps: on the distribution tab of your app settings, click begin publishing. review and sign the acceptable use policy (aup). until the aup is signed, you won't be able to install your app in accounts other than developer test accounts. if you're not ready to create a marketplace listing for your app, you can close the right panel to return to the app management page. you can return to the panel at any time by clicking continue publ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Apps not yet verified by the HubSpot Ecosystem Quality team",
+   "product": null,
+   "statement": "Until HubSpot verifies the app, people installing it see a warning banner that the app is unverified.",
+   "quote": "a warning banner will appear to alert the user that the app is unverified",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-11",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": " app. after confirming app permissions, click connect app. confirm installation of oauth app with marketplace distribution if your app has not yet been verified by the hubspot ecosystem quality team, a warning banner will appear to alert the user that the app is unverified: carefully review all scopes being requested by the app to confirm they match what you expect. click connect app. in the dialog box, double-check all details of the app to confirm that the unverified",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_trigger",
+   "audience": "everyone",
+   "appliesTo": "Marketplace OAuth apps after listing",
+   "product": null,
+   "statement": "Listing on the HubSpot Marketplace removes the install limit.",
+   "quote": "Marketplace OAuth app after being listed: can be installed in unlimited accounts.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-12",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "talled in up to 10 allowlisted accounts (not including developer test accounts). marketplace oauth app prior to listing: can be installed in up to 25 accounts (not including developer test accounts). marketplace oauth app after being listed: can be installed in unlimited accounts. permission requirements the following users can install an app in a standard hubspot account: super admins users with the hubspot marketplace access permission along with any scope groups requested b",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Apps applying for a marketplace listing",
+   "product": null,
+   "statement": "You need at least three active, unique installs before you can be listed.",
+   "quote": "your app must have at least three active, unique installs",
+   "quantity": {
+    "min": 3,
+    "max": null,
+    "unit": "install",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-13",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": " with the public hubspot app id (and oauth client id) associated with your app listing. oauth: your app must use oauth as its sole authorization method. learn more about working with oauth. installs: your app must have at least three active, unique installs. app activity is defined by oauth-authenticated requests to hubspot's apis and signed requests from hubspot webhook subscriptions and extensions (e.g. app card data fetch requests). active installs a",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Installs counted toward the listing requirement",
+   "product": null,
+   "statement": "Your own accounts do not count: installs must be production accounts outside your organization, active in the past 30 days.",
+   "quote": "unique HubSpot production accounts, unaffiliated with your organization, showing successful app activity within the past 30 days",
+   "quantity": {
+    "min": null,
+    "max": 30,
+    "unit": "day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-14",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": " defined by oauth-authenticated requests to hubspot's apis and signed requests from hubspot webhook subscriptions and extensions (e.g. app card data fetch requests). active installs are the number of unique hubspot production accounts, unaffiliated with your organization, showing successful app activity within the past 30 days. scopes: only request scopes your app needs. terms: you must review and agree to the terms in hubspot's technology partner program agreement. restricted industries: your app must not fit or deliver f",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Marketplace listing submissions",
+   "product": null,
+   "statement": "HubSpot completes the first review of a listing within 10 business days.",
+   "quote": "the HubSpot Ecosystem Quality team will complete an initial review within 10 business days",
+   "quantity": {
+    "min": null,
+    "max": 10,
+    "unit": "business_day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-15",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": " underline formatting for text that's next to a hyperlink, as it will also appear clickable. do not use tags in place of buttons or links. review, feedback, and approval once you submit your listing, the hubspot ecosystem quality team will complete an initial review within 10 business days. if any of the information provided is incorrect, misleading, or incomplete, we'll contact you with that feedback. the entire app review and feedback process should take no more than 60 days from the",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Marketplace listing submissions that receive feedback",
+   "product": null,
+   "statement": "The whole review and feedback process should take no more than 60 days from the time feedback is shared.",
+   "quote": "The entire app review and feedback process should take no more than 60 days from the time feedback is shared.",
+   "quantity": {
+    "min": null,
+    "max": 60,
+    "unit": "day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-16",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": "bspot ecosystem quality team will complete an initial review within 10 business days. if any of the information provided is incorrect, misleading, or incomplete, we'll contact you with that feedback. the entire app review and feedback process should take no more than 60 days from the time feedback is shared. as stated in the hubspot marketplace terms, hubspot reserves the right to unpublish or refuse publication of your app listing at any time. [!warning] please note: you can only submit one app at a tim",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Developers with several apps",
+   "product": null,
+   "statement": "Submit only one app at a time. Others sent while it is in review are rejected automatically.",
+   "quote": "you can only submit one app at a time for approval",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-17",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": "ys from the time feedback is shared. as stated in the hubspot marketplace terms, hubspot reserves the right to unpublish or refuse publication of your app listing at any time. [!warning] please note: you can only submit one app at a time for approval. any additional apps submitted while the initial app is being processed will automatically be rejected. rewards for listed technology partners for full details, see the tech partner program guide. de",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Listing submissions since March 31, 2026",
+   "product": null,
+   "statement": "Listing submissions no longer need testing credentials. HubSpot asks for demo videos or guided walkthroughs instead.",
+   "quote": "testing credentials no longer need to be provided for app listing submissions",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "May 7, 2026",
+   "speaker": null,
+   "id": "hubspot-18",
+   "url": "https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026",
+   "finalUrl": "https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026",
+   "pageTitle": "App Listing and App Certification Requirement Updates for May 2026",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:32.094Z",
+   "pageHash": "dac2bd3c8bfdd5f4",
+   "context": " beyond certification and will also be implemented for other programs, such as requesting access to sensitive data scopes. testing credentials no longer required for app listing as of march 31, 2026, testing credentials no longer need to be provided for app listing submissions. this reduces partner effort and improves security by eliminating the need to share and store sensitive login information. instead, demo videos or guided walkthroughs demonstrating core user flows, c",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "everyone",
+   "appliesTo": "Apps that primarily connect HubSpot to external generative AI tools",
+   "product": null,
+   "statement": "To be listed, an AI connector must use user-level access or be built with HubSpot's MCP server.",
+   "quote": "it must require user-level permissions by setting access to user-level or be built with HubSpot's MCP Server",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-19",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": "ed in the hubspot marketplace. learn more about developer platform versioning. ai connectors: if your app is an ai connector - an app that primarily connects hubspot to external generative ai tools - it must require user-level permissions by setting access to user-level or be built with hubspot's mcp server. hubspot brand requirements your app and its associated assets (documentation, landing pages, etc.) must meet hubspot's branding guidelines. for example, capitalize the \"s\" in \"hubspot\" any time you'",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "all",
+   "appliesTo": "Apps using account-level access",
+   "product": null,
+   "statement": "An app with account-level access cannot be changed to user-level access. You need a new app.",
+   "quote": "existing apps using account-level access cannot currently be migrated to user-level access",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-20",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/user-level-apps",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/user-level-apps",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:32.140Z",
+   "pageHash": "4ee04fc1c52764a5",
+   "context": "ting your app's configuration and upload your project, any user who installs your app will have their actions annotated with [user] via [app name] in hubspot's app audit logs. [!warning] please note: existing apps using account-level access cannot currently be migrated to user-level access. you'll need to create a new app with user-level access to leverage this functionality. supported platform features the sections below outline the platform feature support for user-level access. plat",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "redirect_rules",
+   "audience": "all",
+   "appliesTo": "OAuth apps",
+   "product": null,
+   "statement": "Redirect URLs must use HTTPS, except http://localhost for testing.",
+   "quote": "Redirect URLs must use HTTPS. The only exception is that http://localhost is allowed for testing.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-21",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:29.610Z",
+   "pageHash": "a416cc7d0da9abb5",
+   "context": "ss to. </li </ul redirecturls required array a list of urls that the oauth process is allowed to reroute back to. each oauth app must have at least one auth redirect url and can have a maximum of 20. redirect urls must use https. the only exception is that http://localhost is allowed for testing. requiredscopes required array a list of your app's required scopes. each app must include at least one scope, and the installing user must grant these scopes to successfully install the app. learn mo",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "agent_access",
+   "audience": "all",
+   "appliesTo": "Developers using HubSpot's developer MCP server",
+   "product": null,
+   "statement": "HubSpot's developer MCP server lets your coding agent scaffold the project and upload builds for you.",
+   "quote": "your assistant can scaffold projects, upload builds, check logs, and more without requiring you to run commands manually",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-22",
+   "url": "https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/tools",
+   "finalUrl": "https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/tools",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:55:57.784Z",
+   "pageHash": "ce815e6168e14de6",
+   "context": "hat each tool does and example prompts. the developer mcp server provides your ai assistant with tools for common hubspot development tasks. many tools execute hubspot cli commands on your behalf, so your assistant can scaffold projects, upload builds, check logs, and more without requiring you to run commands manually. to use the mcp tools below, you'll need to install the cli, then set up the developer mcp server. your ai assistant receives each tool's full parameter definitions directly from the server, so this ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "all",
+   "appliesTo": "Users installing an app",
+   "product": null,
+   "statement": "The person who installs must be a Super Admin or have HubSpot Marketplace Access permission.",
+   "quote": "Users installing apps in their HubSpot account must either be a Super Admin or have HubSpot Marketplace Access permissions.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-23",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:31.811Z",
+   "pageHash": "19bd9836a2c50653",
+   "context": "owing users to install your app in their hubspot accounts. [!warning] please note: any app designed for installation by multiple hubspot accounts or listing on the hubspot marketplace must use oauth. users installing apps in their hubspot account must either be a super admin or have hubspot marketplace access permissions. recommended resources the oauth quickstart guide will get you up and running with a working example app. you can also check out the blog post linked below for a full walkthrough of how oauth works an",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "all",
+   "appliesTo": "OAuth authorization URLs",
+   "product": null,
+   "statement": "Leaving out a scope that is marked as required in the app settings makes the authorization page show an error.",
+   "quote": "you'll need to include them in this parameter or the authorization page will display an error",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-24",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:31.811Z",
+   "pageHash": "19bd9836a2c50653",
+   "context": " addresses are not supported. scope a space-separated set of permissions that your app needs access to. any scopes that you've checked off in your app's auth settings will be treated as required, and you'll need to include them in this parameter or the authorization page will display an error. additionally, users will get an error if they try to install your app in an account that doesn't have access to an included scope. consult the scopes reference documentation for more details about w",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "cost",
+   "audience": "everyone",
+   "appliesTo": "HubSpot Technology Partner Program Agreement",
+   "product": null,
+   "statement": "The partner agreement you accept for a listing charges no fees or commissions.",
+   "quote": "No fees, commissions or other payments will be due or payable under this Agreement.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "May 4, 2026",
+   "speaker": null,
+   "id": "hubspot-25",
+   "url": "https://legal.hubspot.com/technology-program-agreement",
+   "finalUrl": "https://legal.hubspot.com/technology-program-agreement",
+   "pageTitle": "Technology Partner Program Agreement",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:55:06.772Z",
+   "pageHash": "b8d98dcaf9cc310b",
+   "context": "mentation and use of similar services and products. other technology partners and/or hubspot may develop new features or products that are similar to or compete with your company products. 6. no fees no fees, commissions or other payments will be due or payable under this agreement. each party is responsible for its own costs and expenses related to this agreement and their respective products and services. 7. your duties and restrictions 7.1 duties. during the term of this agre",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "all",
+   "appliesTo": "Integrations calling the v1 OAuth endpoints",
+   "product": null,
+   "statement": "The v1 OAuth token endpoints are fully deprecated on February 16, 2027. Use the date-based endpoints.",
+   "quote": "the v1 API will be fully deprecated on February 16th, 2027",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "May 12, 2026",
+   "speaker": null,
+   "id": "hubspot-26",
+   "url": "https://developers.hubspot.com/changelog/v1-oauth-api-deprecation",
+   "finalUrl": "https://developers.hubspot.com/changelog/v1-oauth-api-deprecation",
+   "pageTitle": "v1 OAuth API Deprecation",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:18.926Z",
+   "pageHash": "9037c26a4858f1d3",
+   "context": "w oauth api grows, we are beginning to deprecate the legacy v1 oauth api. as part of this transition, a new revoke endpoint is also being introduced for the latest date-based versioned oauth api, and the v1 api will be fully deprecated on february 16th, 2027. what's changing? the following v1 oauth api endpoints will be deprecated: post /v1/token get /v1/access-tokens/{token} get /v1/refresh-tokens/{token} delete /v1/refresh-tokens/{token} these endpoint",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "all",
+   "appliesTo": "Apps on developer platform version 2025.2 or older",
+   "product": null,
+   "statement": "Apps on Projects 2025.2 or older must move to version 2026.09 by March 2027.",
+   "quote": "Apps on the Projects 2025.2 framework, or older, need to migrate to the current version (2026.09) by March 2027.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Sep 21, 2026",
+   "speaker": null,
+   "id": "hubspot-27",
+   "url": "https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when",
+   "finalUrl": "https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when",
+   "pageTitle": "Legacy APIs and Apps: What's Going Unsupported and When",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:57.748Z",
+   "pageHash": "cb861dcf9468ce5b",
+   "context": "tember 2027: your app loses its certification status. running on legacy app architecture (pre-projects) after september 2027: your app is eligible for delisting. projects 2025.2 is going unsupported. apps on the projects 2025.2 framework, or older, need to migrate to the current version (2026.09) by march 2027. an app that has migrated to projects but still calls v1-v4 apis is still at risk of losing certification. an app using date-based apis but still on legacy app architecture is still at risk of delisti",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "everyone",
+   "appliesTo": "Users of the Composio-managed HubSpot app",
+   "product": null,
+   "statement": "Composio's shared HubSpot app is itself still waiting for HubSpot approval, so your users see the unverified warning.",
+   "quote": "the default Composio-managed HubSpot OAuth app is still awaiting HubSpot approval",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-28",
+   "url": "https://docs.composio.dev/toolkits/hubspot",
+   "finalUrl": "https://docs.composio.dev/toolkits/hubspot",
+   "pageTitle": "canonical_url: \"https://docs.composio.dev/toolkits/hubspot\"",
+   "sourceKind": "composio",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:05.676Z",
+   "pageHash": "1a15d235a8a9424a",
+   "context": "ailable? yes - tools: 356 - triggers: 2 - slug: hubspot - version: 20261211 00 frequently asked questions why do users see a \"connecting an unverified app\" warning? hubspot shows this warning because the default composio-managed hubspot oauth app is still awaiting hubspot approval. the connection can still work, but hubspot asks the user to explicitly accept the warning before continuing. composio is working on getting the default hubspot oauth app approved, but there is no co",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Apps with marketplace distribution that HubSpot's Ecosystem Quality team has not verified",
+   "product": null,
+   "statement": "Whoever installs a marketplace app that HubSpot has not verified yet sees a warning and must type \"I accept the risk\" before connecting.",
+   "quote": "Then type I accept the risk, and click Connect to authorize the app.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-29",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T03:29:11.527Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "being requested by the app to confirm they match what you expect. click connect app. in the dialog box, double-check all details of the app to confirm that the unverified app matches what you expect. then type i accept the risk, and click connect to authorize the app. install unverified app confirmation dialog box learn more about listing your app on the hubspot marketplace. manage keys beyond the authentication methods available for your app (e.g., oauth or stati",
+   "support": "narrowed",
+   "supportNote": "First written as: Each installer of an unverified app must type \"I accept the risk\" before HubSpot lets them connect it.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Apps with a verified domain that are not listed on the HubSpot Marketplace",
+   "product": null,
+   "statement": "Verifying your domain does not remove the warning for an unlisted app: HubSpot shows the domain plus a banner that the app is not reviewed or approved.",
+   "quote": "HubSpot will display the verified domain, along with a banner to indicate that the app hasn't been reviewed or explicitly approved by HubSpot.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-30",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "ppear that indicates the app hasn't been verified. unverified app domain within app installation window when an app does have a verified domain but isn't officially listed on the hubspot marketplace, hubspot will display the verified domain, along with a banner to indicate that the app hasn't been reviewed or explicitly approved by hubspot. verified domain within app installation prompt window when an app has been submitted for certification and officially passes hubspot's app review process, hubspot will not display any warning banner.",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "pilot",
+   "appliesTo": "Adding a verified domain to a developer account",
+   "product": null,
+   "statement": "Domain verification usually completes within an hour, but DNS changes can take up to 48 hours to propagate.",
+   "quote": "The verification process usually completes within an hour, but you may need to wait up to 48 hours for the new DNS information to propagate.",
+   "quantity": {
+    "min": null,
+    "max": 48,
+    "unit": "hour",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-31",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "er, you'll need to set up a txt record with the provided host (name) and value fields with the values provided. once configured in your domain provider, click next. app domain verification in hubspot the verification process usually completes within an hour, but you may need to wait up to 48 hours for the new dns information to propagate. once verified, you'll see the domain appear with a success state on the domain details page in the developer overview. successfully verified app domain within domain details page additional notes kee",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Apps applying for a marketplace listing",
+   "product": null,
+   "statement": "An app on a developer platform version that HubSpot has announced as unsupported cannot be listed.",
+   "quote": "once a version of the developer platform has been announced as unsupported, apps using that version cannot be listed in the HubSpot Marketplace",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-32",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": "nality: your app cannot use classic crm cards, as they are no longer supported as of june 16, 2025. learn more about this announcement on the hubspot developer changelog. developer platform versions: once a version of the developer platform has been announced as unsupported, apps using that version cannot be listed in the hubspot marketplace. learn more about developer platform versioning. ai connectors: if your app is an ai connector - an app that primarily connects hubspot to external generative ai tools - it must require user-level pe",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "everyone",
+   "appliesTo": "Marketplace apps still on the legacy (pre-Projects) app architecture",
+   "product": null,
+   "statement": "A listed app still running on the legacy app architecture after September 2027 is eligible for delisting.",
+   "quote": "Running on legacy app architecture (pre-Projects) after September 2027: your app is eligible for delisting.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Sep 21, 2026",
+   "speaker": null,
+   "id": "hubspot-33",
+   "url": "https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when",
+   "finalUrl": "https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when",
+   "pageTitle": "Legacy APIs and Apps: What's Going Unsupported and When",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:57.748Z",
+   "pageHash": "cb861dcf9468ce5b",
+   "context": "to remain listed and retain certification. they apply independently, so you need to address both. using unsupported api versions (v1-v4) after september 2027: your app loses its certification status. running on legacy app architecture (pre-projects) after september 2027: your app is eligible for delisting. projects 2025.2 is going unsupported. apps on the projects 2025.2 framework, or older, need to migrate to the current version (2026.09) by march 2027. an app that has migrated to projects but still c",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Apps applying for a marketplace listing",
+   "product": null,
+   "statement": "A listed app must use OAuth as its only authorization method.",
+   "quote": "your app must use OAuth as its sole authorization method",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-34",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:58.511Z",
+   "pageHash": "37f36364fad7398f",
+   "context": "pis should be consolidated into a single app. single hubspot app id: your app must authorize api requests with the public hubspot app id (and oauth client id) associated with your app listing. oauth: your app must use oauth as its sole authorization method. learn more about working with oauth. installs: your app must have at least three active, unique installs. app activity is defined by oauth-authenticated requests to hubspot's apis and signed request",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "New app listings, certification submissions and recertifications",
+   "product": null,
+   "statement": "New listing submissions must already use the new OAuth v3 endpoints, not the older OAuth endpoints that are being deprecated.",
+   "quote": "Effective immediately, all new app listings, certification submissions, and apps undergoing recertification, must use the new OAuth v3 endpoints.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "May 7, 2026",
+   "speaker": null,
+   "id": "hubspot-35",
+   "url": "https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026",
+   "finalUrl": "https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026",
+   "pageTitle": "App Listing and App Certification Requirement Updates for May 2026",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:32.094Z",
+   "pageHash": "dac2bd3c8bfdd5f4",
+   "context": "ociated features and webhooks. upon a successful uninstall, super admins in the account will receive an email notification with a link to reinstall the app if needed. apps must use oauth v3 endpoints effective immediately, all new app listings, certification submissions, and apps undergoing recertification, must use the new oauth v3 endpoints. oauth v1 endpoints are being deprecated and will be replaced by the latest oauth api endpoints, which are exposed in date-based versions: post /oauth/2026-03/token - authorization code & refresh toke",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Apps that turn on user-level access",
+   "product": null,
+   "statement": "User-level access needs the project platformVersion set to 2026.09, so an AI connector cannot be built on an older platform version.",
+   "quote": "and that the `platformVersion` field is set to `2026.09` in your project's top-level `hsproject.json` file",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-36",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/user-level-apps",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/user-level-apps",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:32.140Z",
+   "pageHash": "4ee04fc1c52764a5",
+   "context": "count-wide automation, or syncing data across many tools in your account. set up user-level access for your app before proceeding, make sure you're on the latest version of the hubspot cli ( 8.15.0), and that the platformversion field is set to 2026.09 in your project's top-level hsproject.json file. json hsproject.json highlight={4} theme={null} { \"name\": \"my user level access project\", \"srcdir\": \"src\", \"platformversion\": \"2026.09\" } to turn on user-level access for your app, add isuserlevel: t",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Users submitting an app listing",
+   "product": null,
+   "statement": "Only a Super Admin of the developer account can update and submit an app listing.",
+   "quote": "You must be a Super Admin to update and submit an app listing.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-37",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:00.036Z",
+   "pageHash": "0795778b45caf846",
+   "context": "isting to add it to the hubspot marketplace. the hubspot ecosystem quality team will review your submission and follow up via email when the app has been approved or rejected. [!warning] please note: you must be a super admin to update and submit an app listing. create and submit an app listing [!note] please note: before submitting an app listing, review the app listing requirements page to understand how to fill your listing. in your hubspot account, navig",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "everyone",
+   "appliesTo": "Marketplace OAuth apps",
+   "product": null,
+   "statement": "Until HubSpot reviews and lists the app, it is limited to 25 installs.",
+   "quote": "Until your app is reviewed by the HubSpot Ecosystem Quality team and listed on the Marketplace, you'll be limited to 25 installs.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-p1",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": "ou can use the sample install url to install your app in any account. oauth marketplace apps do not use an allowlist to manage installed accounts. unlisted oauth marketplace app distribution settings until your app is reviewed by the hubspot ecosystem quality team and listed on the marketplace, you'll be limited to 25 installs. once your app is published, you can install your app in an unlimited number of accounts. to install your app in an account, navigate to the install url in a browser window: select the account where y",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "pilot",
+   "appliesTo": "Marketplace OAuth apps, within the install limit and once the Acceptable Use Policy is signed",
+   "product": null,
+   "statement": "You can install a marketplace app in any account with its install URL. There is no allowlist.",
+   "quote": "You can use the sample install URL to install your app in any account. OAuth marketplace apps do not use an allowlist to manage installed accounts.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-p2",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:30.540Z",
+   "pageHash": "b9c7ff4cfe9006dc",
+   "context": " listing for your app, you can close the right panel to return to the app management page. you can return to the panel at any time by clicking continue publishing. aup panel for oauth marketplace app you can use the sample install url to install your app in any account. oauth marketplace apps do not use an allowlist to manage installed accounts. unlisted oauth marketplace app distribution settings until your app is reviewed by the hubspot ecosystem quality team and listed on the marketplace, you'll be limited to 25 installs. once your app is",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "token_lifetime",
+   "audience": "all",
+   "appliesTo": "HubSpot OAuth apps",
+   "product": null,
+   "statement": "An access token expires after 30 minutes.",
+   "quote": "This token is provided as a *Bearer* token in the request, and expires after 30 minutes.",
+   "quantity": {
+    "min": 30,
+    "max": 30,
+    "unit": "minute",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-t1",
+   "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
+   "finalUrl": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
+   "pageTitle": "agent:",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T20:25:37.229Z",
+   "pageHash": "840c239d5b1450f3",
+   "context": " which the authorization code cannot be reused. access token: your app's authentication credential used for every api request made on behalf of the user and the account where they installed your app. this token is provided as a bearer token in the request, and expires after 30 minutes. refresh token: your app's long-term authentication credential that you can use to generate a new access token after the previous one expires. [!note] if you're using the webhooks journal api, you can",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for a HubSpot Marketplace listing",
+   "product": null,
+   "statement": "The listing must link to public setup documentation that is specific to your HubSpot integration.",
+   "quote": "A link to publicly available setup documentation specific to your HubSpot integration.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a1",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.205Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "rocess, it is strongly recommended to work with your site administrator to add hubspot's crawler's user agent, hubspot crawler, to the allow list as an exemption prior to submitting your app listing. a link to publicly available setup documentation specific to your hubspot integration. review the full requirements for setup documentation. this guide also includes an example template that meets all requirements. for a live example, check out the salesmsg setup guide. include a relev",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for a HubSpot Marketplace listing",
+   "product": null,
+   "statement": "The links to your Terms of Service and Privacy Policy must be live and up to date.",
+   "quote": "URLs for your app’s Terms of Service and Privacy Policy must be live and up-to-date.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a2",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.206Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "age where they can easily connect your app with hubspot. urls for your app's support resources (support website, hubspot community forum, case study) must be live, up-to-date, and publicly available. urls for your app's terms of service and privacy policy must be live and up-to-date. all url fields have a limit of 250 characters. shared data, which lets users know how information will flow between your app and hubspot, must be accurate, up-to-date, and reflect the scopes your app",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for a HubSpot Marketplace listing",
+   "product": null,
+   "statement": "The listing must include at least one support contact method.",
+   "quote": "You must include at least one support contact method.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a3",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.207Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "nly plan b can be used with the integration, only the pricing details for plan b should be included in the listing. free pricing plans should only be used for free forever or freemium pricing models. you must include at least one support contact method. app card requirements if your app includes app cards built using ui extensions, your app must adhere to the following additional criteria: naming: per the technology partner program branding guidelin",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for a HubSpot Marketplace listing",
+   "product": null,
+   "statement": "The pricing plan in the listing must match the pricing published on your website.",
+   "quote": "The pricing plan in the listing must match the pricing information published on your website.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a4",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.208Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "th read and write object scopes, the data sync should be advertised as bi-directional for these specific objects. your hubspot marketplace listing must contain clear and accurate pricing information: the pricing plan in the listing must match the pricing information published on your website. the pricing plan in the listing must only include pricing plans that allow for the usage of your hubspot integration. if a pricing plan does not support the integration, it should not be included in ",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for a HubSpot Marketplace listing",
+   "product": null,
+   "statement": "Every object selected in your OAuth scopes should be documented in the Shared data table of the listing.",
+   "quote": "All objects selected in your OAuth scopes should be documented in the *Shared data* table.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a5",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.209Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "elds have a limit of 250 characters. shared data, which lets users know how information will flow between your app and hubspot, must be accurate, up-to-date, and reflect the scopes your app requests. all objects selected in your oauth scopes should be documented in the shared data table. if your app is requesting both read and write object scopes, the data sync should be advertised as bi-directional for these specific objects. your hubspot marketplace listing must contain clear and a",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "everyone",
+   "appliesTo": "Apps intended for distribution on the HubSpot Marketplace",
+   "product": null,
+   "statement": "For legacy public apps and the platform versions it names, HubSpot says a Marketplace app must request access to specific sensitive data scopes from its Ecosystem Quality team.",
+   "quote": "intended for distribution on the HubSpot Marketplace, you’ll need to request access to specific sensitive scopes from HubSpot’s Ecosystem Quality team.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a6",
+   "url": "https://developers.hubspot.com/docs/api-reference/latest/crm/properties/sensitive-data",
+   "finalUrl": "https://developers.hubspot.com/docs/api-reference/latest/crm/properties/sensitive-data",
+   "pageTitle": "Access and manage Sensitive Data",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.253Z",
+   "pageHash": "dffdbab42a9497f3",
+   "context": "meta.json configuration file. legacy public apps and apps built on the new developer platform for legacy public apps and apps on the latest two versions (2025.2 and 2026.03) of the developer platform intended for distribution on the hubspot marketplace, you'll need to request access to specific sensitive scopes from hubspot's ecosystem quality team. if approved, the team will allowlist the sensitive scopes to test your app and will help you publish your app with the required scopes following a period of testing and compliance checks. you'll then",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "everyone",
+   "appliesTo": "Listed apps that include app cards built using UI extensions",
+   "product": null,
+   "statement": "A listed app that includes app cards must not access, request or use sensitive data scopes.",
+   "quote": "Your app must not access, request, or use [sensitive data scopes](https://developers.hubspot.com/docs/api-reference/latest/crm/properties/sensitive-data.md).",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a7",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.255Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "the technology partner program branding guidelines, do not use the hubspot company logo or sprocket without permission. do not use company or brand logos other than your own as icons. sensitive data: your app must not access, request, or use sensitive data scopes. your app card must not display sensitive information, as defined in hubspot's terms of service. security and privacy your app must use all of the scopes that it requests during installation. scopes t",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "rejection_reasons",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for a HubSpot Marketplace listing",
+   "product": null,
+   "statement": "HubSpot sets a listing to Draft mode only if key fields miss its requirements. These include the setup guide, page links, shared data, pricing and support contact.",
+   "quote": "These fields are particularly important and failure to meet these requirements will cause your listing to be set to Draft mode only:",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a8",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.256Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "or logo. listing requirements once you've met the minimum requirements, you can submit your app listing. when submitting your app listing, you must completely and accurately fill out all information. these fields are particularly important and failure to meet these requirements will cause your listing to be set to draft mode only: the content of your listing should be specific to the integration as opposed to general product information. it should contain information about the value customers can expect specifically from downl",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "rejection_reasons",
+   "audience": "everyone",
+   "appliesTo": "Apps submitted for a HubSpot Marketplace listing, and their documentation and landing pages",
+   "product": null,
+   "statement": "Your app name and logo must not be combined with HubSpot's name, including \"Hub\" and \"HubSpot\".",
+   "quote": "For example, do not combine HubSpot's name (including “Hub” and “HubSpot”) with your app name or logo.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a9",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:12:49.257Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "apitalize the \"s\" in \"hubspot\" any time you're referring to hubspot. your app and its associated assets (documentation, landing pages, etc.) must not infringe on hubspot's trademark usage guidelines. for example, do not combine hubspot's name (including \"hub\" and \"hubspot\") with your app name or logo. listing requirements once you've met the minimum requirements, you can submit your app listing. when submitting your app listing, you must completely and accurately fill out all information. these fi",
+   "support": "yes",
+   "supportNote": "Added after review round 2 and challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "A listed app may request only the scopes it needs.",
+   "quote": "only request scopes your app needs.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a10",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:48:52.585Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": " card data fetch requests). active installs are the number of unique hubspot production accounts, unaffiliated with your organization, showing successful app activity within the past 30 days. scopes: only request scopes your app needs. terms: you must review and agree to the terms in hubspot's technology partner program agreement. restricted industries: your app must not fit or deliver functionality that would exclusively serve cus",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The listing needs an Install button URL that opens a page where customers can connect the app with HubSpot.",
+   "quote": "Include a relevant Install button URL that brings customers to a page where they can easily connect your app with HubSpot.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a11",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:48:52.586Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "ot integration. review the full requirements for setup documentation. this guide also includes an example template that meets all requirements. for a live example, check out the salesmsg setup guide. include a relevant install button url that brings customers to a page where they can easily connect your app with hubspot. urls for your app's support resources (support website, hubspot community forum, case study) must be live, up-to-date, and publicly available. urls for your app's terms of service and privacy policy ",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Every URL in the listing must lead to a live, public and working page.",
+   "quote": "All URLs in your HubSpot Marketplace listing must lead to live, publicly available, and functional pages.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a12",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:48:52.587Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": " product information. it should contain information about the value customers can expect specifically from downloading and using this integration. good examples include: aircall, cloudfiles, trumpet. all urls in your hubspot marketplace listing must lead to live, publicly available, and functional pages. this will be verified using hubspot's seo tools to crawl pages associated with the listing. to prevent unnecessary delays in the review process, it is strongly recommended to work with your site admi",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "rejection_reasons",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The listing should describe the HubSpot integration, not the product in general.",
+   "quote": "The content of your listing should be specific to the integration as opposed to general product information.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "hubspot-a13",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "finalUrl": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "pageTitle": "App listing requirements in the HubSpot Marketplace",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:48:52.588Z",
+   "pageHash": "a1d03ffad3d0d1c5",
+   "context": "ting, you must completely and accurately fill out all information. these fields are particularly important and failure to meet these requirements will cause your listing to be set to draft mode only: the content of your listing should be specific to the integration as opposed to general product information. it should contain information about the value customers can expect specifically from downloading and using this integration. good examples include: aircall, cloudfiles, trumpet. all urls in your hubs",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
+   "check": null
+  }
+ ],
+ "observations": [],
+ "draft": {
+  "routes": {
+   "outcome": "own_app",
+   "outcomeClaimIds": [
+    "hubspot-2",
+    "hubspot-7",
+    "hubspot-9",
+    "hubspot-34"
+   ],
+   "fork": {
+    "question": "Which distribution type do you give the app?",
+    "claimIds": [
+     "hubspot-7",
+     "hubspot-9",
+     "hubspot-p2"
+    ],
+    "options": [
+     {
+      "label": "Private: accounts you add to an allowlist",
+      "key": "private"
+     },
+     {
+      "label": "Marketplace: any account with your install URL",
+      "key": "marketplace"
+     }
+    ]
+   },
+   "routes": [
+    {
+     "audience": "me",
+     "variant": null,
+     "providerName": "Private distribution OAuth app",
+     "exists": "yes",
+     "creation": "open",
+     "review": "not_needed",
+     "limitKind": "none",
+     "gates": [],
+     "summary": "You can build an OAuth app with HubSpot's CLI and install it in your own account once you allowlist it. If no one else will ever connect, HubSpot says to use a Service Key instead.",
+     "summaryClaimIds": [
+      "hubspot-2",
+      "hubspot-7",
+      "hubspot-5"
+     ],
+     "accessClaimIds": [
+      "hubspot-7"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [],
+     "reviewClaimIds": [],
+     "costClaimIds": [],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "create_account",
+      "create_app_manifest",
+      "redirect_and_scopes",
+      "first_connection"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "variant": "private",
+     "providerName": "Private distribution OAuth app",
+     "exists": "yes",
+     "creation": "open",
+     "review": "not_needed",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "customer_admin",
+       "claimIds": [
+        "hubspot-23"
+       ]
+      }
+     ],
+     "summary": "Up to 10 accounts can install your app, but you must add each one to an allowlist first. People installing it see a banner that the app is unverified.",
+     "summaryClaimIds": [
+      "hubspot-7",
+      "hubspot-11"
+     ],
+     "accessClaimIds": [
+      "hubspot-7"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [
+      "hubspot-7",
+      "hubspot-11",
+      "hubspot-30"
+     ],
+     "reviewClaimIds": [],
+     "costClaimIds": [],
+     "waitStageClaimIds": [],
+     "workItems": []
+    },
+    {
+     "audience": "pilot",
+     "variant": "marketplace",
+     "providerName": "Marketplace OAuth app before listing",
+     "exists": "yes",
+     "creation": "open",
+     "review": "needed_above_cap",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "customer_admin",
+       "claimIds": [
+        "hubspot-23"
+       ]
+      }
+     ],
+     "summary": "Up to 25 accounts can install your unlisted app, with no allowlist, once you sign the Acceptable Use Policy. Each installer sees a warning and must type \"I accept the risk\".",
+     "summaryClaimIds": [
+      "hubspot-9",
+      "hubspot-p2",
+      "hubspot-10",
+      "hubspot-29"
+     ],
+     "accessClaimIds": [
+      "hubspot-9",
+      "hubspot-p2",
+      "hubspot-p1"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [
+      "hubspot-9",
+      "hubspot-10",
+      "hubspot-29",
+      "hubspot-11",
+      "hubspot-30"
+     ],
+     "reviewClaimIds": [
+      "hubspot-p1",
+      "hubspot-12"
+     ],
+     "costClaimIds": [],
+     "waitStageClaimIds": [],
+     "workItems": []
+    },
+    {
+     "audience": "everyone",
+     "variant": null,
+     "providerName": "HubSpot Marketplace listing",
+     "exists": "yes",
+     "creation": "open",
+     "review": "needed_above_cap",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "customer_admin",
+       "claimIds": [
+        "hubspot-23"
+       ]
+      }
+     ],
+     "summary": "Your app stops at 25 installs until HubSpot reviews and lists it. You need three active outside installs before listing. An AI connector must use user-level access or HubSpot's MCP server.",
+     "summaryClaimIds": [
+      "hubspot-p1",
+      "hubspot-12",
+      "hubspot-13",
+      "hubspot-14",
+      "hubspot-19"
+     ],
+     "accessClaimIds": [
+      "hubspot-p1",
+      "hubspot-9"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [
+      "hubspot-p1",
+      "hubspot-29",
+      "hubspot-11",
+      "hubspot-30"
+     ],
+     "reviewClaimIds": [
+      "hubspot-12",
+      "hubspot-p1",
+      "hubspot-13",
+      "hubspot-14",
+      "hubspot-19",
+      "hubspot-36",
+      "hubspot-34",
+      "hubspot-35",
+      "hubspot-32",
+      "hubspot-18",
+      "hubspot-37",
+      "hubspot-17"
+     ],
+     "costClaimIds": [
+      "hubspot-25"
+     ],
+     "waitStageClaimIds": [
+      "hubspot-15",
+      "hubspot-16"
+     ],
+     "workItems": [
+      "pilot_installs",
+      "listing_text_and_images",
+      "demo_video_or_test_account",
+      "reviewer_questions",
+      "privacy_policy_and_ai_disclosure"
+     ]
+    }
+   ],
+   "otherRoutes": [
+    {
+     "text": "Legacy public apps and legacy private apps can no longer be created. Ignore older guides that start there.",
+     "claimIds": [
+      "hubspot-1"
+     ]
+    },
+    {
+     "text": "An app with a static token instead of OAuth can be installed in only 1 standard HubSpot account at a time.",
+     "claimIds": [
+      "hubspot-6"
+     ]
+    },
+    {
+     "text": "If you are a HubSpot Solutions Partner, a private app created in your partner portal can be installed in up to 100 customer portals.",
+     "claimIds": [
+      "hubspot-8"
+     ]
+    },
+    {
+     "text": "Composio has a shared HubSpot app you can use instead of your own. It is still awaiting HubSpot approval.",
+     "claimIds": [
+      "hubspot-28"
+     ]
+    }
+   ],
+   "startEarly": [
+    {
+     "text": "Line up at least three customers outside your organization to install and use the app. Only production accounts with activity in the past 30 days count toward a listing.",
+     "claimIds": [
+      "hubspot-13",
+      "hubspot-14"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "If you want your domain shown to installers, start domain verification now. DNS changes can take up to 48 hours. The banner stays until HubSpot approves the app.",
+     "claimIds": [
+      "hubspot-31",
+      "hubspot-30"
+     ],
+     "audience": "pilot"
+    }
+   ],
+   "clockNotes": [
+    {
+     "text": "Submit one app at a time. HubSpot rejects any other app you send while the first is in review.",
+     "claimIds": [
+      "hubspot-17"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "The 60 days for review and feedback count from when HubSpot shares feedback, not from when you submit.",
+     "claimIds": [
+      "hubspot-16"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "An app built with account-level access cannot be moved to user-level access. An AI connector built that way must be rebuilt as a new app, or built with HubSpot's MCP server, before it can be listed.",
+     "claimIds": [
+      "hubspot-20",
+      "hubspot-19"
+     ],
+     "audience": "everyone"
+    }
+   ],
+   "conflicts": [
+    {
+     "topic": "Whether you can change the distribution type after the first upload",
+     "claimIds": [
+      "hubspot-3",
+      "hubspot-4"
+     ]
+    }
+   ]
+  },
+  "steps": {
+   "steps": [
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "account_signup",
+     "title": "Create a HubSpot developer account",
+     "detail": "Your app lives in a HubSpot developer account. If you plan to list the app later, make sure you are a Super Admin of this account. Only a Super Admin can update and submit an app listing.",
+     "doneWhen": "You can sign in to your developer account and your user is a Super Admin.",
+     "claimIds": [
+      "hubspot-37",
+      "hubspot-2"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "choose_irreversible",
+     "title": "Choose OAuth as the authentication type",
+     "detail": "HubSpot asks for an authentication type when you create the project. Choose OAuth. You cannot change it after the first upload. An app on the Marketplace must use OAuth as its only authorization method. If no account but your own will ever connect, HubSpot says to use a Service Key instead of an app.",
+     "doneWhen": "You have settled on OAuth before creating the project.",
+     "claimIds": [
+      "hubspot-3",
+      "hubspot-34",
+      "hubspot-5"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "choose_irreversible",
+     "title": "Choose private or marketplace distribution",
+     "detail": "Choose private if only your own account or up to 10 accounts you name will connect. Choose marketplace if you want to serve any customer: it allows up to 25 accounts before listing and unlimited accounts after. Decide before the first upload. One HubSpot page says the distribution type cannot be changed after that. A HubSpot changelog says a private app can switch to marketplace later and keep its installs.",
+     "doneWhen": "You have written down one distribution type that fits everyone you plan to connect.",
+     "claimIds": [
+      "hubspot-7",
+      "hubspot-9",
+      "hubspot-12",
+      "hubspot-3",
+      "hubspot-4"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "choose_irreversible",
+     "title": "Choose user-level access for an AI product",
+     "detail": "An app that mainly connects HubSpot to outside generative AI tools must use user-level access, or be built with HubSpot's MCP server, to be listed. An app with account-level access cannot be moved to user-level access later, so you would need a new app. User-level access needs platformVersion set to 2026.09 in the project's hsproject.json file.",
+     "doneWhen": "You have settled on user-level access and platformVersion 2026.09.",
+     "claimIds": [
+      "hubspot-19",
+      "hubspot-20",
+      "hubspot-36"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Decide which scopes to ask for",
+     "detail": "Write down the scopes your product needs. If you plan a Marketplace listing, check your scopes for sensitive data scopes. Leave them out unless your product really needs them. HubSpot says Marketplace apps must request access to specific sensitive scopes from its Ecosystem Quality team. Its page names only some platform versions, so check whether yours is covered. If the app includes app cards, a listed app must not request or use these scopes at all.",
+     "doneWhen": "You have a list of scopes, and no sensitive data scope that you could do without.",
+     "claimIds": [
+      "hubspot-a6",
+      "hubspot-a7"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "write_code",
+     "title": "Create the project and upload the app",
+     "detail": "Create a developer project with the HubSpot CLI and its config files. Your coding agent can do this through HubSpot's developer MCP server. Set the authentication, distribution and access types you chose. Add the redirect address to the app's settings. It must use HTTPS; only http://localhost is allowed without it, for testing. List the scopes your product needs. Every scope marked as required must also be in the authorization URL, or the authorization page shows an error. Then upload the project.",
+     "doneWhen": "The upload succeeds and the app appears in your developer account.",
+     "claimIds": [
+      "hubspot-1",
+      "hubspot-2",
+      "hubspot-22",
+      "hubspot-21",
+      "hubspot-24",
+      "hubspot-36"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "copy_secret",
+     "title": "Copy the client ID and client secret",
+     "detail": "Once the project is uploaded, open the OAuth app in your developer account and copy its client ID and client secret. Keep the secret out of your code and chat messages.",
+     "doneWhen": "Both values are saved in your secret store.",
+     "claimIds": [
+      "hubspot-2"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Add your own HubSpot account to the allowlist",
+     "detail": "A private OAuth app can only be installed in accounts on its allowlist. Add the HubSpot account you want to connect. The allowlist holds up to 10 accounts. Developer test accounts do not count toward that number.",
+     "doneWhen": "Your account shows in the app's allowlist.",
+     "claimIds": [
+      "hubspot-7"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect your own HubSpot account",
+     "detail": "Open the connection link and install the app in your own account. You must be a Super Admin there or have HubSpot Marketplace Access permission. A banner says the app is unverified.",
+     "doneWhen": "Your account shows as connected and one read from HubSpot returns your data.",
+     "claimIds": [
+      "hubspot-23",
+      "hubspot-11",
+      "hubspot-7"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "domain_proof",
+     "title": "Verify your domain if you want installers to see it",
+     "detail": "This step is optional. HubSpot shows a verified domain to people who install your app. It does not remove the warning: an unlisted app still shows a banner that HubSpot has not reviewed or approved it. Verification usually completes within an hour, but DNS changes can take up to 48 hours, so start early.",
+     "doneWhen": "Your developer account shows the domain as verified.",
+     "claimIds": [
+      "hubspot-31",
+      "hubspot-30"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": "private",
+     "kind": "console_form",
+     "title": "Add each customer's account to the allowlist",
+     "detail": "Ask each customer which HubSpot account they will connect, then add it to the app's allowlist. A private OAuth app can be installed in up to 10 allowlisted accounts. Developer test accounts do not count toward that number.",
+     "doneWhen": "Every pilot customer's account shows in the allowlist.",
+     "claimIds": [
+      "hubspot-7"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": "private",
+     "kind": "customer_admin",
+     "title": "Ask each customer for the right person to install",
+     "detail": "The person who installs must be a Super Admin of the customer's HubSpot account or have HubSpot Marketplace Access permission. Tell them in advance that a banner will say the app is unverified.",
+     "doneWhen": "Each customer has named a person with one of these permissions.",
+     "claimIds": [
+      "hubspot-23",
+      "hubspot-11"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": "private",
+     "kind": "test_connection",
+     "title": "Connect the first customer's account",
+     "detail": "Send the connection link to the person the customer named. They install the app in the allowlisted account and approve the access it asks for.",
+     "doneWhen": "The customer's account shows as connected and one read from HubSpot returns their data.",
+     "claimIds": [
+      "hubspot-7",
+      "hubspot-23"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": "marketplace",
+     "kind": "legal_accept",
+     "title": "Sign the Acceptable Use Policy",
+     "detail": "Sign HubSpot's Acceptable Use Policy for your marketplace app. Until you do, the app can only be installed in developer test accounts.",
+     "doneWhen": "The policy shows as signed and the app can be installed outside developer test accounts.",
+     "claimIds": [
+      "hubspot-10"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": "marketplace",
+     "kind": "customer_admin",
+     "title": "Prepare each customer's installer for the warning",
+     "detail": "The person who installs must be a Super Admin of the customer's HubSpot account or have HubSpot Marketplace Access permission. Because HubSpot has not verified the app yet, they see a warning. They must type \"I accept the risk\" and click Connect. Tell them this before you send the link.",
+     "doneWhen": "Each customer has named a person with one of these permissions and knows about the warning.",
+     "claimIds": [
+      "hubspot-23",
+      "hubspot-29",
+      "hubspot-11"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": "marketplace",
+     "kind": "test_connection",
+     "title": "Connect the first customer's account",
+     "detail": "Send the install URL to the person the customer named. It works for any HubSpot account; there is no allowlist. The app can be installed in up to 25 accounts before it is listed. Developer test accounts do not count toward that number.",
+     "doneWhen": "The customer's account shows as connected and one read from HubSpot returns their data.",
+     "claimIds": [
+      "hubspot-p2",
+      "hubspot-9",
+      "hubspot-29"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "customer_admin",
+     "title": "Get three active installs from outside customers",
+     "detail": "Your app must have at least three active, unique installs before it can be listed. Each must be a HubSpot production account that is not affiliated with your organization and shows successful app activity within the past 30 days. Your own accounts do not count. You have room for 25 installs until the app is listed.",
+     "doneWhen": "At least three outside production accounts show successful app activity within the past 30 days.",
+     "claimIds": [
+      "hubspot-13",
+      "hubspot-14",
+      "hubspot-p1"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "write_code",
+     "title": "Check the app against the listing rules",
+     "detail": "The app must use HubSpot's new OAuth v3 endpoints. OAuth must be its only authorization method. It must run on a developer platform version that HubSpot has not announced as unsupported. An app that mainly connects HubSpot to outside generative AI tools must use user-level access or be built with HubSpot's MCP server. Check your app name and logo too. Do not combine HubSpot's name, including \"Hub\" and \"HubSpot\", with your app name or logo. Request only the scopes your app needs, and take out the rest before you submit.",
+     "doneWhen": "Your code calls only v3 OAuth endpoints and the project settings match each rule.",
+     "claimIds": [
+      "hubspot-35",
+      "hubspot-34",
+      "hubspot-32",
+      "hubspot-19",
+      "hubspot-a9",
+      "hubspot-a10"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "record_demo",
+     "title": "Record a demo video or guided walkthrough",
+     "detail": "HubSpot asks for demo videos or guided walkthroughs with the listing. You no longer need to give it testing credentials. Show a user connecting HubSpot and your product using the data.",
+     "doneWhen": "The video or walkthrough opens for someone outside your company.",
+     "claimIds": [
+      "hubspot-18"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "legal_accept",
+     "title": "Accept the Technology Partner Program Agreement",
+     "detail": "A listing comes with HubSpot's Technology Partner Program Agreement. It charges no fees, commissions or other payments. Have someone who can sign for your company read and accept it.",
+     "doneWhen": "The agreement shows as accepted.",
+     "claimIds": [
+      "hubspot-25"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Prepare the pages and facts the listing asks for",
+     "detail": "Get these ready before you open the listing form. A public setup guide that is specific to your HubSpot integration. Live and current pages for your Terms of Service and Privacy Policy. At least one support contact method. A pricing plan that matches the pricing on your website. A list of every object in your OAuth scopes, for the Shared data table. Every URL in the listing must open a live, public, working page.",
+     "doneWhen": "Each page is public and live, and you have the pricing plan, support contact and object list written down.",
+     "claimIds": [
+      "hubspot-a1",
+      "hubspot-a2",
+      "hubspot-a3",
+      "hubspot-a4",
+      "hubspot-a5",
+      "hubspot-a12"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Fill in the app listing",
+     "detail": "Write the listing for your app in your developer account and add the demo video or walkthrough. You must be a Super Admin to update a listing. Fill in every field completely and accurately. Enter every object from your OAuth scopes in the Shared data table. Check the setup guide link, the Terms of Service and Privacy Policy links, the pricing and the support contact with care. If these key fields do not meet HubSpot's requirements, the listing is set to Draft mode only. Add an Install button URL that opens a page where customers can connect the app. Write about the integration, not about your product in general.",
+     "doneWhen": "The listing is saved with nothing left to fill in.",
+     "claimIds": [
+      "hubspot-37",
+      "hubspot-18",
+      "hubspot-a8",
+      "hubspot-a5",
+      "hubspot-a11",
+      "hubspot-a13"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "submit_review",
+     "title": "Submit the listing for review",
+     "detail": "A Super Admin of the developer account must submit the listing. Submit only one app at a time. HubSpot automatically rejects any other app you send while the first is in review.",
+     "doneWhen": "The listing shows as submitted.",
+     "claimIds": [
+      "hubspot-37",
+      "hubspot-17"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "answer_reviewer",
+     "title": "Answer HubSpot's review feedback",
+     "detail": "HubSpot's Ecosystem Quality team completes a first review within 10 business days. If it shares feedback, fix each point and reply quickly. The whole review and feedback process should take no more than 60 days from the time feedback is shared.",
+     "doneWhen": "You have replied to every point in the feedback, or HubSpot had none.",
+     "claimIds": [
+      "hubspot-15",
+      "hubspot-16"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "provider_review",
+     "title": "Wait for HubSpot to approve and list the app",
+     "detail": "The app stays limited to 25 installs until HubSpot has reviewed it and it is listed on the Marketplace. Once listed, it can be installed in unlimited accounts.",
+     "doneWhen": "HubSpot confirms approval and the app is listed on the Marketplace.",
+     "claimIds": [
+      "hubspot-p1",
+      "hubspot-12"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect a new customer after listing",
+     "detail": "Have a customer who was not in your pilot install the listed app. The installer must be a Super Admin of their HubSpot account or have HubSpot Marketplace Access permission.",
+     "doneWhen": "The new customer's account shows as connected and one read from HubSpot returns their data.",
+     "claimIds": [
+      "hubspot-12",
+      "hubspot-23"
+     ]
+    }
+   ],
+   "blockers": [
+    {
+     "symptom": "Your AI connector uses account-level access and does not qualify for a listing.",
+     "errorText": null,
+     "cause": "AI connectors must use user-level access or HubSpot's MCP server. HubSpot does not move an app from account-level to user-level access.",
+     "fix": "Create a new app with user-level access, or build it with HubSpot's MCP server. Choose this before you connect customers.",
+     "claimIds": [
+      "hubspot-19",
+      "hubspot-20"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "You uploaded the project with an authentication type other than OAuth.",
+     "errorText": null,
+     "cause": "The authentication type cannot be changed after the first upload, and a listed app must use OAuth only.",
+     "fix": "Create a new project and choose OAuth before the first upload.",
+     "claimIds": [
+      "hubspot-3",
+      "hubspot-34"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "Your marketplace app cannot be installed in more accounts.",
+     "errorText": null,
+     "cause": "An app that is not listed is limited to 25 installs.",
+     "fix": "Get the app reviewed and listed. Start before you reach 25, because the first review can take up to 10 business days.",
+     "claimIds": [
+      "hubspot-p1",
+      "hubspot-12",
+      "hubspot-15"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "You do not have enough installs to be listed.",
+     "errorText": null,
+     "cause": "Your own accounts, test accounts and accounts with no activity in the past 30 days do not count.",
+     "fix": "Get at least three outside production accounts to install the app and keep using it until you submit.",
+     "claimIds": [
+      "hubspot-13",
+      "hubspot-14"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "HubSpot automatically rejects your second app submission.",
+     "errorText": null,
+     "cause": "You can only submit one app at a time for approval.",
+     "fix": "Wait until the first app's review is over, then submit the next one.",
+     "claimIds": [
+      "hubspot-17"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "Your private app cannot be installed in another customer's account.",
+     "errorText": null,
+     "cause": "The account is not on the allowlist, or the allowlist already holds 10 accounts.",
+     "fix": "Add the account. At 10, try switching to marketplace distribution, which allows up to 25 before listing. If HubSpot does not let you switch, create a new marketplace app.",
+     "claimIds": [
+      "hubspot-7",
+      "hubspot-9",
+      "hubspot-4",
+      "hubspot-3"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "Your code still calls HubSpot's v1 OAuth endpoints.",
+     "errorText": null,
+     "cause": "The v1 endpoints will be fully deprecated on February 16th, 2027, and new listings must use the v3 endpoints.",
+     "fix": "Move token requests to the v3 OAuth endpoints before you submit a listing.",
+     "claimIds": [
+      "hubspot-26",
+      "hubspot-35"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "Your marketplace app installs only in developer test accounts.",
+     "errorText": null,
+     "cause": "The Acceptable Use Policy is not signed.",
+     "fix": "Sign the Acceptable Use Policy, then try the install again.",
+     "claimIds": [
+      "hubspot-10"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "A customer's user cannot install the app.",
+     "errorText": null,
+     "cause": "The user is not a Super Admin and does not have HubSpot Marketplace Access permission.",
+     "fix": "Ask a Super Admin to install the app, or have the customer give the user HubSpot Marketplace Access permission.",
+     "claimIds": [
+      "hubspot-23"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "The HubSpot authorization page shows an error.",
+     "errorText": null,
+     "cause": "The authorization URL leaves out a scope that is marked as required in the app settings.",
+     "fix": "Add every required scope to the scope parameter of the URL.",
+     "claimIds": [
+      "hubspot-24"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "A customer stops at a warning that the app is unverified.",
+     "errorText": null,
+     "cause": "HubSpot shows this until its Ecosystem Quality team has verified the app. Verifying your domain does not remove it.",
+     "fix": "For a marketplace app, ask the installer to type \"I accept the risk\" and click Connect.",
+     "claimIds": [
+      "hubspot-11",
+      "hubspot-29",
+      "hubspot-30"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "Calls to HubSpot stop working some time after a user connects.",
+     "errorText": null,
+     "cause": "An access token expires after 30 minutes.",
+     "fix": "Get a new access token before the 30 minutes are over.",
+     "claimIds": [
+      "hubspot-t1"
+     ],
+     "cost": "minutes"
+    }
+   ],
+   "cannotUndo": [
+    {
+     "text": "You cannot change the authentication type after the first upload.",
+     "claimIds": [
+      "hubspot-3"
+     ]
+    },
+    {
+     "text": "Treat the distribution type as final. One HubSpot page says it cannot change after the first upload. A changelog says a private app can switch to marketplace later and keep its installs.",
+     "claimIds": [
+      "hubspot-3",
+      "hubspot-4"
+     ]
+    },
+    {
+     "text": "You cannot move an app from account-level access to user-level access. You would need a new app.",
+     "claimIds": [
+      "hubspot-20"
+     ]
+    }
+   ],
+   "aiRules": [
+    {
+     "text": "To be listed, an app that mainly connects HubSpot to outside generative AI tools must use user-level access or be built with HubSpot's MCP server.",
+     "claimIds": [
+      "hubspot-19"
+     ]
+    },
+    {
+     "text": "User-level access needs platformVersion set to 2026.09 in the project's hsproject.json file.",
+     "claimIds": [
+      "hubspot-36"
+     ]
+    }
+   ]
+  }
+ },
+ "computed": {
+  "routes": [
+   {
+    "audience": "me",
+    "variant": null,
+    "level": "self_serve",
+    "because": [
+     "hubspot-7"
+    ],
+    "signLine": "30 to 75 min, no review",
+    "notTested": null,
+    "cap": null,
+    "gates": [],
+    "work": {
+     "min": 30,
+     "max": 75,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "no",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "pilot",
+    "variant": "private",
+    "level": "limited",
+    "because": [
+     "hubspot-7"
+    ],
+    "signLine": "30 to 75 min, works for up to 10 installs",
+    "notTested": null,
+    "cap": {
+     "max": 10,
+     "unit": "install",
+     "claimId": "hubspot-7"
+    },
+    "gates": [],
+    "work": {
+     "min": 30,
+     "max": 75,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "optional",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "pilot",
+    "variant": "marketplace",
+    "level": "limited",
+    "because": [
+     "hubspot-9",
+     "hubspot-p2",
+     "hubspot-p1",
+     "hubspot-29",
+     "hubspot-11",
+     "hubspot-30"
+    ],
+    "signLine": "30 to 75 min, works for up to 25 installs",
+    "notTested": null,
+    "cap": {
+     "max": 25,
+     "unit": "install",
+     "claimId": "hubspot-9"
+    },
+    "gates": [],
+    "work": {
+     "min": 30,
+     "max": 75,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "optional",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "everyone",
+    "variant": null,
+    "level": "review_first",
+    "because": [
+     "hubspot-12",
+     "hubspot-14",
+     "hubspot-34",
+     "hubspot-35",
+     "hubspot-32",
+     "hubspot-37",
+     "hubspot-17",
+     "hubspot-15",
+     "hubspot-16",
+     "hubspot-p1",
+     "hubspot-9",
+     "hubspot-29",
+     "hubspot-11",
+     "hubspot-30"
+    ],
+    "signLine": "4 to 11 hours of work, then review: up to about 11 weeks",
+    "notTested": null,
+    "cap": {
+     "max": 25,
+     "unit": "install",
+     "claimId": "hubspot-9"
+    },
+    "gates": [],
+    "work": {
+     "min": 210,
+     "max": 675,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "yes",
+     "published": true,
+     "unpublished": 0,
+     "totalMaxDays": 74,
+     "stages": [
+      {
+       "claimId": "hubspot-15",
+       "min": null,
+       "max": 10,
+       "unit": "business_day"
+      },
+      {
+       "claimId": "hubspot-16",
+       "min": null,
+       "max": 60,
+       "unit": "day"
+      }
+     ]
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "Whether you can change the distribution type after the first upload",
+    "claimIds": [
+     "hubspot-3",
+     "hubspot-4"
+    ],
+    "by": "writer"
+   }
+  ],
+  "alwaysShown": {
+   "aiRules": [
+    "hubspot-19",
+    "hubspot-36"
+   ],
+   "cannotUndo": [
+    "hubspot-3",
+    "hubspot-4",
+    "hubspot-20"
+   ],
+   "timing": []
+  },
+  "removed": []
+ },
+ "coverage": {
+  "searches": [],
+  "pages": [
+   {
+    "url": "https://developers.hubspot.com/docs/apps/legacy-apps/overview",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/tools",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+    "title": "New Marketplace Distribution App Install Limits",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/changelog/legacy-private-app-creation-sunset",
+    "title": "Legacy Private App Creation Being Disabled",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026",
+    "title": "App Listing and App Certification Requirement Updates for May 2026",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/user-level-apps",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://legal.hubspot.com/technology-program-agreement",
+    "title": "Technology Partner Program Agreement",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/changelog/v1-oauth-api-deprecation",
+    "title": "v1 OAuth API Deprecation",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when",
+    "title": "Legacy APIs and Apps: What's Going Unsupported and When",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://docs.composio.dev/toolkits/hubspot",
+    "title": "canonical_url: \"https://docs.composio.dev/toolkits/hubspot\"",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "composio",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
+    "title": "agent:",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   }
+  ],
+  "developerHosts": [],
+  "createAppSourced": true,
+  "reviewSearchSucceeded": true,
+  "unreadReviewPage": false,
+  "judged": true,
+  "switches": [],
+  "skipped": [],
+  "seconds": 0
+ },
+ "openQuestions": [],
+ "rejected": [],
+ "notes": {
+  "unconfirmed": [
+   {
+    "text": "What a customer sees when your app already has 25 installs and they try to connect.",
+    "claimIds": []
+   },
+   {
+    "text": "How long reviews take in practice. HubSpot's forum thread about it did not load for us.",
+    "claimIds": []
+   },
+   {
+    "text": "How long a refresh token lasts, and what makes a customer connect again.",
+    "claimIds": []
+   }
+  ],
+  "outdated": [
+   {
+    "old": "Create a public app or a private app in your HubSpot account.",
+    "now": "Neither kind can be created any more. New apps are built as developer projects.",
+    "claimIds": [
+     "hubspot-1"
+    ]
+   }
+  ]
+ }
+}

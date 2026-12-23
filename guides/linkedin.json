@@ -1,0 +1,2552 @@
+{
+ "id": "linkedin",
+ "slug": "linkedin",
+ "version": 1,
+ "status": "library",
+ "producer": "claude-opus-5-6",
+ "createdAt": "2026-12-23T00:00:00.000Z",
+ "quotesMatchedAt": "2026-12-23",
+ "challengedBy": "claude-fable-5-2 and claude-opus-5-6, each on the other's facts",
+ "personReadAt": null,
+ "outcome": "own_app",
+ "outcomeBasis": "catalog",
+ "outcomeClaimIds": [],
+ "app": {
+  "name": "LinkedIn",
+  "site": "linkedin.com",
+  "identity": "library",
+  "officialSites": [
+   {
+    "site": "linkedin.com",
+    "signals": [
+     "library"
+    ]
+   }
+  ],
+  "composio": {
+   "page": "linkedin",
+   "auth": [
+    "OAUTH2"
+   ],
+   "managed": true,
+   "guideUrl": "https://composio.dev/auth/linkedin",
+   "mcpTwin": null
+  },
+  "oauth": {
+   "authorizeUrl": "https://www.linkedin.com/oauth/v2/authorization",
+   "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+   "pkce": [],
+   "registers": false
+  },
+  "console": {
+   "url": "https://www.linkedin.com/developers/apps",
+   "seenOn": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  }
+ },
+ "claims": [
+  {
+   "question": "pre_review_access",
+   "audience": "all",
+   "appliesTo": "Sign in with LinkedIn using OpenID Connect and Share on LinkedIn",
+   "product": null,
+   "statement": "Open permissions are available to every developer without special approval by LinkedIn.",
+   "quote": "Open Permissions are the only permissions that are available to all developers without special approval.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": "before_review",
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-1",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "pageTitle": "title: Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.340Z",
+   "pageHash": "95b8af1589f0b5e1",
+   "context": " member data. this page summarizes the available permissions and partner programs available for accessing linkedin apis. most permissions and partner programs require explicit approval from linkedin. open permissions are the only permissions that are available to all developers without special approval. all permissions listed below are used in either member authentication flow (3-legged) or application authentication flow (2-legged). more about these permission types can be found in authenticating w",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_trigger",
+   "audience": "all",
+   "appliesTo": "Any permission outside the open ones",
+   "product": null,
+   "statement": "Most other permissions and partner programs need LinkedIn's explicit approval.",
+   "quote": "Most permissions and partner programs require explicit approval from LinkedIn.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-2",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "pageTitle": "title: Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.340Z",
+   "pageHash": "95b8af1589f0b5e1",
+   "context": "zed and authenticated before they can fetch data from linkedin or get access to member data. this page summarizes the available permissions and partner programs available for accessing linkedin apis. most permissions and partner programs require explicit approval from linkedin. open permissions are the only permissions that are available to all developers without special approval. all permissions listed below are used in either member authentication flow (3-legged) or appli",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "all",
+   "appliesTo": "Apps with the Share on LinkedIn product",
+   "product": null,
+   "statement": "The self-serve w_member_social scope lets an app post, comment and like as the member who signed in.",
+   "quote": "Post, comment and like posts on behalf of an authenticated member.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-3",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "pageTitle": "title: Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.340Z",
+   "pageHash": "95b8af1589f0b5e1",
+   "context": "member's name, headline, and photo. sign in with linkedin using openid connect email member auth: retrieve authenticated member's primary email address. share on linkedin w member social member auth: post, comment and like posts on behalf of an authenticated member. learning developers seeking to build a learning related integration should refer to the request api access page within the linkedin learning api space. marketing developers seeking to build a marketi",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "all",
+   "appliesTo": "r_member_social (Member Post Management program)",
+   "product": null,
+   "statement": "The r_member_social permission is closed: LinkedIn is not taking access requests for it.",
+   "quote": "We're not accepting access requests at this time due to resource constraints.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "2026-05-15",
+   "speaker": null,
+   "id": "linkedin-4",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management - Overview - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:27.736Z",
+   "pageHash": "d097876b609e9371",
+   "context": "the community management api product be added to an existing app? yes, follow the steps in faq 1. 6. how do i get access to the member post management program? r member social is a closed permission. we're not accepting access requests at this time due to resource constraints. integration requirements if you are an api partner integrating with the community management api, please review the integration requirements to understand the capabilities you need to build and demon",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "all",
+   "appliesTo": "Anyone creating an app",
+   "product": null,
+   "statement": "The create form asks for a LinkedIn company Page, by name or URL.",
+   "quote": "In the LinkedIn Page box, enter your company page name or URL.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last updated: 3 months ago",
+   "speaker": null,
+   "id": "linkedin-5",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+   "finalUrl": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+   "pageTitle": "Create a new app for a LinkedIn Page | LinkedIn Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:14.222Z",
+   "pageHash": "a173c7af37cfc071",
+   "context": "eveloper.linkedin.com. click my apps in the upper-right corner of the page. click create app in the upper-right corner of the page. on the create an app page, enter your app name in the app name box. in the linkedin page box, enter your company page name or url. here's a tip if you don't have a linkedin page, you can create one by clicking create a new linkedin page. in the privacy policy url box, enter your privacy policy url. click the upload a logo button",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "all",
+   "appliesTo": "Anyone creating an app",
+   "product": null,
+   "statement": "The create form also asks for a privacy policy URL.",
+   "quote": "In the Privacy policy URL box, enter your privacy policy URL.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last updated: 3 months ago",
+   "speaker": null,
+   "id": "linkedin-6",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+   "finalUrl": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+   "pageTitle": "Create a new app for a LinkedIn Page | LinkedIn Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:14.222Z",
+   "pageHash": "a173c7af37cfc071",
+   "context": "app name in the app name box. in the linkedin page box, enter your company page name or url. here's a tip if you don't have a linkedin page, you can create one by clicking create a new linkedin page. in the privacy policy url box, enter your privacy policy url. click the upload a logo button to upload an image that is displayed to users when they authorize with your app. select the i have read and agree to these terms checkbox. click the create app button. ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "all",
+   "appliesTo": "Every app associated with a LinkedIn Page",
+   "product": null,
+   "statement": "The link between an app and its LinkedIn Page is permanent. The app cannot be moved to another Page.",
+   "quote": "Apps are permanently associated with a specific LinkedIn Page and cannot be transferred to another page.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last updated: 3 months ago",
+   "speaker": null,
+   "id": "linkedin-7",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a548360",
+   "finalUrl": "https://www.linkedin.com/help/linkedin/answer/a548360",
+   "pageTitle": "Associate an app with a LinkedIn Page | LinkedIn Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:21.163Z",
+   "pageHash": "664859024821f6c3",
+   "context": "h a linkedin page. your page super admin has 30 days to approve the request to associate an app with a linkedin page. once approved, the association is visible in your app settings. important to know apps are permanently associated with a specific linkedin page and cannot be transferred to another page. if your organization undergoes a merger, an acquisition, or a rebranding that requires a new page, or if the original page is deactivated or becomes inaccessible, you'll need to create new apps assoc",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "all",
+   "appliesTo": "Apps that must be associated with a LinkedIn Page",
+   "product": null,
+   "statement": "The Page super admin has 30 days to approve the request to associate the app with the Page.",
+   "quote": "Your page super admin has 30 days to approve the request to associate an app with a LinkedIn Page.",
+   "quantity": {
+    "min": null,
+    "max": 30,
+    "unit": "day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last updated: 3 months ago",
+   "speaker": null,
+   "id": "linkedin-8",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a548360",
+   "finalUrl": "https://www.linkedin.com/help/linkedin/answer/a548360",
+   "pageTitle": "Associate an app with a LinkedIn Page | LinkedIn Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:21.163Z",
+   "pageHash": "664859024821f6c3",
+   "context": "publisher of the app. if you don't have a page, you've the option to create a page. your page super admin is responsible for approving or denying the request to associate an app with a linkedin page. your page super admin has 30 days to approve the request to associate an app with a linkedin page. once approved, the association is visible in your app settings. important to know apps are permanently associated with a specific linkedin page and cannot be transferred to another page. if your orga",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Community Management API",
+   "product": null,
+   "statement": "The Community Management API is only for registered legal organizations with a commercial use case.",
+   "quote": "our Community Management APIs are only available to registered legal organizations for commercial use cases only",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-9",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "api terms and developer documentation. - review our api and data restrictions to ensure your use case is supported and your application won't be rejected due to a restricted use case. - at this time, our community management apis are only available to registered legal organizations for commercial use cases only. - be prepared to share your business email address and your organization's legal name, registered address, website, and privacy policy. your business email address will have to be verified. if you d",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Community Management API applicants",
+   "product": null,
+   "statement": "You need a business email address. A personal email address fails the vetting.",
+   "quote": "Personal email addresses won't pass the vetting process.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-10",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "acy policy. your business email address will have to be verified. if you don't receive the verification email, be sure to check your email's spam folder, junk folder, social tab, and promotional tab. personal email addresses won't pass the vetting process. - ensure a super admin of the linkedin page associated with your organization has verified your application. - ensure that your application doesn't include any portion of the linkedin or microsoft na",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Community Management API applicants",
+   "product": null,
+   "statement": "Community Management must be the only product on the app, so apply with a fresh app that has no Share, Sign in or Ads product.",
+   "quote": "The Community Management API requires that it be the only product associated with a developer application due to legal and security constraints.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-11",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "pageTitle": "title: LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:05.890Z",
+   "pageHash": "499c18bcd252cd17",
+   "context": "e) - number of customers impacted (if applicable) - screenshots or logs demonstrating the issue (if applicable) faqs and troubleshooting why is the community management api request button grayed out? the community management api requires that it be the only product associated with a developer application due to legal and security constraints. if your current application already has other provisioned products (for example, ads api, share) or pending product requests, the option to request the community management api is disabled (grayed ou",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "everyone",
+   "appliesTo": "Community Management Development tier",
+   "product": null,
+   "statement": "After a rejection, the same app cannot apply again for Development tier. You must create a new app.",
+   "quote": "You won't be able to re-apply for Development tier access with your existing app.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-12",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "approved, you'll get community management development tier access. if your application is rejected, review the qualifications, create a new app, and submit a new development tier access request form. you won't be able to re-apply for development tier access with your existing app. standard tier access once you meet the above requirements for access to the development tier, you'll find a standard tier access request form in the developer portal under my apps &gt; products. to g",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Requests marked Insufficient Details",
+   "product": null,
+   "statement": "If a request is closed only for missing information, a Reapply option lets you resubmit with the same app.",
+   "quote": "the Reapply flow is enabled, allowing you to submit a new request without creating a new application",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-13",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "pageTitle": "title: LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:05.890Z",
+   "pageHash": "499c18bcd252cd17",
+   "context": "y was partially filled but not submitted. - additional information was requested but no response was provided within 21 days. in all such scenarios, the request is marked as insufficient details, and the reapply flow is enabled, allowing you to submit a new request without creating a new application. what does a 403 error mean and how do i resolve it? a 403 forbidden error generally means the request was understood by linkedin's servers, but the application or member does not have the required p",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "API products that vet your company and use case",
+   "product": null,
+   "statement": "You have 21 days to complete the vetting survey once it appears in the Developer Portal.",
+   "quote": "You must complete this survey within 21 days from the date it is triggered.",
+   "quantity": {
+    "min": null,
+    "max": 21,
+    "unit": "day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-14",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "pageTitle": "title: LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:05.890Z",
+   "pageHash": "499c18bcd252cd17",
+   "context": "survey work for api access requests? when you apply for api products that require vetting of your company and use case, a survey is automatically generated and made available in the developer portal. you must complete this survey within 21 days from the date it is triggered. once your survey is submitted, the review team works to review all access requests in a timely manner. if additional information is required, the review team reaches out on your registered business e",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Community Management Development tier",
+   "product": null,
+   "statement": "In Development tier the whole app is limited to 500 API calls per 24 hours.",
+   "quote": "500 API calls for an app for 24 hrs",
+   "quantity": {
+    "min": null,
+    "max": 500,
+    "unit": "request",
+    "per": "24 hours per app"
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-10-19",
+   "speaker": null,
+   "id": "linkedin-15",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+   "pageTitle": "title: Increasing Access - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:23.437Z",
+   "pageHash": "f97fe419a7371719",
+   "context": "this is the default tier provisioned. developers are expected to build core business use cases, using the provided permissions and apis, within twelve (12) months of the provisioning. all apis: <br - 500 api calls for an app for 24 hrs<br - 100 api calls per member of an app for 24 hrs<br <br all apis with batch get: <br - no api calls allowed<br <br webhook for social actions:<br - push notifications disabled apply for access to c",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Community Management Development tier",
+   "product": null,
+   "statement": "If you do not apply for Standard tier within twelve months, LinkedIn removes your API access.",
+   "quote": "If you don't apply for Standard tier within twelve months, we'll remove your API access due to inactivity.",
+   "quantity": {
+    "min": null,
+    "max": 12,
+    "unit": "month",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-12-16",
+   "speaker": null,
+   "id": "linkedin-16",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq?view=li-lms-2026-11",
+   "pageTitle": "title: Marketing API FAQ - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:33.079Z",
+   "pageHash": "a917cb284fe6b496",
+   "context": "e community management api, you do need to upgrade to standard tier within twelve months of receiving api access to move your application to live production phase and to remove api call restrictions. if you don't apply for standard tier within twelve months, we'll remove your api access due to inactivity. why do my results differ from those presented in linkedin campaign manager? if you're using a professional demographic pivot, linkedin will approximate data in order to protect member privacy at the ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Community Management Standard tier",
+   "product": null,
+   "statement": "The Standard tier request needs a screen recording of your app that shows every use case you listed.",
+   "quote": "Prepare a screen recording/ screencast of your application that demonstrates each use case that you specified in the access request form",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-17",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "een reviewed by linkedin may require re-review. - prepare to provide a company and product overview, description of your use case, and test credentials for our reviewers to review your application. - prepare a screen recording/ screencast of your application that demonstrates each use case that you specified in the access request form (additional details are included below): - ensure the screen recording is high resolution and downloadable. - please limit your screencast to just the screens associated with your application (i.e. c",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Advertising API upgrade from Development to Standard tier",
+   "product": null,
+   "statement": "The Advertising API tier upgrade review can take up to 30 business days.",
+   "quote": "The review process can take up to 30 business days due to the high volume of requests.",
+   "quantity": {
+    "min": null,
+    "max": 30,
+    "unit": "business_day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-18",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "pageTitle": "title: LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:05.890Z",
+   "pageHash": "499c18bcd252cd17",
+   "context": "n, campaign editing, and campaign optimization workflows. important if your use case includes creating ads for more than 5 ad accounts, ensure this functionality is clearly demonstrated in the video. the review process can take up to 30 business days due to the high volume of requests. linkedin follows up with status updates as the review progresses. stay updated and track changes to ensure your integration remains compliant, performant, and aligned with the latest linkedin platfor",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Advertising API Development tier",
+   "product": null,
+   "statement": "Advertising API Development tier can edit up to 5 ad accounts that you administer.",
+   "quote": "Make updates related to up to 5 ad accounts that you administer.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-10-19",
+   "speaker": null,
+   "id": "linkedin-19",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+   "pageTitle": "title: Increasing Access - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:23.437Z",
+   "pageHash": "f97fe419a7371719",
+   "context": " related to ad accounts you administer<br - create: access to create 1 test ad account through the api. all real ad accounts must be created through the campaign manager tool in this tier.<br - edit: make updates related to up to 5 ad accounts that you administer. apply for access to advertising api advertising standard support campaign management for multiple ad accounts - read: no limits on reading data for ad accounts you administer<br - create: create unli",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Self-serve API program",
+   "product": null,
+   "statement": "The self-serve terms are for apps that do not expect more than 100,000 users over their lifetime.",
+   "quote": "your Application is NOT expected to have more than 100,000 lifetime Users.",
+   "quantity": {
+    "min": null,
+    "max": 100000,
+    "unit": "user",
+    "per": "app lifetime"
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last revised on December 13th, 2022",
+   "speaker": null,
+   "id": "linkedin-20",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "finalUrl": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "pageTitle": "API Terms of Use",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:08.616Z",
+   "pageHash": "ff8889cba71404c7",
+   "context": "and in an application for publishing, discussing and sharing content with like-minded professionals. 2. you do not intend to use, sell, transfer or process content for the purposes of advertising. 3. your application is not expected to have more than 100,000 lifetime users. 4. your application does not attempt to exceed any applicable api call limits, set by linkedin in its sole discretion (or 100,000 daily calls absent any use-quota restrictions). 5. your application d",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Self-serve API program",
+   "product": null,
+   "statement": "The self-serve terms exclude apps whose business fundamentally depends on access to the LinkedIn APIs.",
+   "quote": "your Application DOES NOT rely on access to the APIs as a fundamental aspect of your business.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last revised on December 13th, 2022",
+   "speaker": null,
+   "id": "linkedin-21",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "finalUrl": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "pageTitle": "API Terms of Use",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:08.616Z",
+   "pageHash": "ff8889cba71404c7",
+   "context": "00 lifetime users. 4. your application does not attempt to exceed any applicable api call limits, set by linkedin in its sole discretion (or 100,000 daily calls absent any use-quota restrictions). 5. your application does not rely on access to the apis as a fundamental aspect of your business. if your application does not satisfy the above eligibility criteria, you may be eligible for a vetted api program or a partner program. for more information about those api programs' application proc",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Everyone bound by the API Terms of Use",
+   "product": null,
+   "statement": "The API terms list automated posting among the things you agree not to do, except where the terms expressly allow it.",
+   "quote": "Use the Content or the APIs to automate posting on the LinkedIn Services.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last revised on December 13th, 2022",
+   "speaker": null,
+   "id": "linkedin-22",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "finalUrl": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "pageTitle": "API Terms of Use",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:08.616Z",
+   "pageHash": "ff8889cba71404c7",
+   "context": "the non-official content is stored or displayed in the application or some other resource, product or service; combine any content with any other linkedin content (including non-official content); or use the content or the apis to automate posting on the linkedin services. 3.2 excluded uses of the apis you must not include inappropriate content in your application; or commingle content with third party data. in addition to the other terms and conditions in these terms,",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "everyone",
+   "appliesTo": "Member data (profiles, posts, comments, reactions) obtained to manage Pages or Profiles through the Community Management APIs",
+   "product": null,
+   "statement": "Member data obtained for Page or profile management may not be used for advertising, sales or recruiting, including creating leads or enriching a CRM.",
+   "quote": "Member data can't be used for advertising, sales, or recruiting use cases (including to identify sales or marketing prospects",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "2025-08-29",
+   "speaker": null,
+   "id": "linkedin-23",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases?view=li-lms-2026-11",
+   "pageTitle": "title: Restricted Uses of LinkedIn Marketing APIs and Data - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:25.845Z",
+   "pageHash": "7f3c215e1f01e310",
+   "context": "nity management apis can be used in a social feed use case (e.g. to display a feed of linkedin company updates on the company's website or intranet). - no advertising, sales, or recruiting use cases: member data can't be used for advertising, sales, or recruiting use cases (including to identify sales or marketing prospects or prospective talent for hire, to create leads, to enhance customer data in a crm or marketing automation platform, to build an audience list, for ad targeting, for account-based marketing, or for s",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "redirect_rules",
+   "audience": "all",
+   "appliesTo": "All apps using the 3-legged OAuth flow",
+   "product": null,
+   "statement": "The redirect URI you send must match a redirect URL saved in your app settings.",
+   "quote": "This value must match one of the Redirect URLs defined in your application configuration.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-05-15",
+   "speaker": null,
+   "id": "linkedin-24",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "pageTitle": "title: LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.590Z",
+   "pageHash": "b2b21ac98641a9b1",
+   "context": " this field should always be: code yes client id string the api key value generated when you registered your application. yes redirect uri url the uri your users are sent back to after authorization. this value must match one of the redirect urls defined in your application configuration. for example, https://dev.example.com/auth/linkedin/callback. yes state string a unique string value of your choice that is hard to guess. used to prevent csrf. for example, state=dceefwf45a53sdfkef42",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "all",
+   "appliesTo": "All LinkedIn access tokens",
+   "product": null,
+   "statement": "Access tokens last 60 days.",
+   "quote": "Currently, all access tokens are issued with a 60-day lifespan.",
+   "quantity": {
+    "min": 60,
+    "max": 60,
+    "unit": "day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-05-15",
+   "speaker": null,
+   "id": "linkedin-25",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "pageTitle": "title: LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.590Z",
+   "pageHash": "b2b21ac98641a9b1",
+   "context": "h of at least 1000 characters to accommodate any future expansion plans. this applies to both access tokens and refresh tokens. expires in int the number of seconds remaining until the token expires. currently, all access tokens are issued with a 60-day lifespan. refresh token string your refresh token for the application. this token must be kept secure. refresh token expires in int the number of seconds remaining until the refresh token expires. refresh toke",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "all",
+   "appliesTo": "Apps without the partner refresh-token feature",
+   "product": null,
+   "statement": "Only a limited set of partners get refresh tokens. Other apps must send users through LinkedIn again.",
+   "quote": "Programmatic refresh tokens are available for a limited set of partners.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-05-15",
+   "speaker": null,
+   "id": "linkedin-26",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "pageTitle": "title: LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.590Z",
+   "pageHash": "b2b21ac98641a9b1",
+   "context": "mber's current access token has not expired if the member is no longer logged in to https://www.linkedin.com or their access token has expired, they are sent through the normal authorization process. programmatic refresh tokens are available for a limited set of partners. if this feature has been enabled for your application, see programmatic refresh tokens for instructions. api error details following are the api errors and thier resolution for 3-legged oauth. if you",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "all",
+   "appliesTo": "Authorization requests",
+   "product": null,
+   "statement": "\"Invalid scope\" means the scope is not assigned to your app: add the product that grants it first.",
+   "quote": "Ensure that the permissions sent in scope parameter is assigned to the developer application in the LinkedIn developer portal.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-05-15",
+   "speaker": null,
+   "id": "linkedin-27",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "pageTitle": "title: LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.590Z",
+   "pageHash": "b2b21ac98641a9b1",
+   "context": " does not match the client id of the developer application. ensure that the client id passed is in match with the developer application. 401 invalid scope permissions passed in the request is invalid ensure that the permissions sent in scope parameter is assigned to the developer application in the linkedin developer portal. /oauth/v2/accesstoken http status code error message error description resolution --- --- --- --- 401 invalid request \"unable to retrieve access token: authorization code not found\" authorization cod",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "cost",
+   "audience": "all",
+   "appliesTo": "LinkedIn APIs",
+   "product": null,
+   "statement": "LinkedIn does not charge for API use today, but says it may later.",
+   "quote": "LinkedIn currently does not charge a fee for use of the APIs, but may choose to in the future.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "Last revised on December 13th, 2022",
+   "speaker": null,
+   "id": "linkedin-28",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "finalUrl": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "pageTitle": "API Terms of Use",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:08.616Z",
+   "pageHash": "ff8889cba71404c7",
+   "context": "ay stop working at any time or may no longer work in the same manner. your continued use of the apis following a subsequent release will be deemed your acceptance of modifications. 8.2 costs and fees linkedin currently does not charge a fee for use of the apis, but may choose to in the future. the apis are currently provided for free, but linkedin reserves the right to charge for the apis in the future. if we do charge a fee for use of the apis or any developer tools and features, you do n",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "everyone",
+   "appliesTo": "Community Management Standard tier",
+   "product": null,
+   "statement": "A Standard tier rejection also ends that app: you must create a new app and start again with a new Development tier request.",
+   "quote": "If your application is rejected, review the qualifications, create a new app, and submit a new Development tier access form. You won't be able to re-apply for Standard tier access with your existing app.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-29",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "p and in the form indicate you have an existing app with standard tier access. you will be prompted to provide the client id for the approved standard tier app. this will expedite the review process. if your application is rejected, review the qualifications, create a new app, and submit a new development tier access form. you won't be able to re-apply for standard tier access with your existing app. screencast requirements - ensure the screen recording is high resolution and downloadable. - please limit your screencast to just the screens associated with your application (i.e. close all other wi",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Developers whose current app already has other products (for example Ads API, Share) or pending product requests",
+   "product": null,
+   "statement": "If your main app already has other products, the new app you create for Community Management is used only for verification and can be discarded after approval.",
+   "quote": "The newly created developer application is used for verification purposes only and can be discarded after approval.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-06-03",
+   "speaker": null,
+   "id": "linkedin-30",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "pageTitle": "title: LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:05.890Z",
+   "pageHash": "499c18bcd252cd17",
+   "context": " after approval, request community management api standard tier access. in the access form, enter the application id of the newly created developer application to skip most of the repeated questions. the newly created developer application is used for verification purposes only and can be discarded after approval. for more details, refer to the community management api migration guide. how does the vetting survey work for api access requests? when you apply for api products that require vetting of your company",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Community Management API applicants",
+   "product": null,
+   "statement": "The app must not use any part of the LinkedIn or Microsoft names or logos, for example 'Linked' or 'In'.",
+   "quote": "Ensure that your application doesn't include any portion of the LinkedIn or Microsoft names or logos (e.g. Linked or In).",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-31",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "ocial tab, and promotional tab. personal email addresses won't pass the vetting process. - ensure a super admin of the linkedin page associated with your organization has verified your application. - ensure that your application doesn't include any portion of the linkedin or microsoft names or logos (e.g. linked or in). - ensure that you have filled out all required fields in the access request form accurately and completely. requirements for standard tier upgrade only - make sure your application has been approved ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Community Management Standard tier upgrade",
+   "product": null,
+   "statement": "The Standard tier request also needs test credentials so LinkedIn reviewers can use your app, plus a company and product overview.",
+   "quote": "Prepare to provide a company and product overview, description of your use case, and test credentials for our reviewers to review your application.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-32",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "ly integrated the community management apis into your application. subsequent changes to your application's functionality after your application has been reviewed by linkedin may require re-review. - prepare to provide a company and product overview, description of your use case, and test credentials for our reviewers to review your application. - prepare a screen recording/ screencast of your application that demonstrates each use case that you specified in the access request form (additional details are included below): - ensure the screen",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "pilot",
+   "appliesTo": "Community Management Development tier",
+   "product": null,
+   "statement": "In Development tier each member of the app is limited to 100 API calls per 24 hours.",
+   "quote": "100 API calls per member of an App for 24 hrs",
+   "quantity": {
+    "min": null,
+    "max": 100,
+    "unit": "request",
+    "per": "24 hours per member"
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-10-19",
+   "speaker": null,
+   "id": "linkedin-33",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+   "pageTitle": "title: Increasing Access - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:23.437Z",
+   "pageHash": "f97fe419a7371719",
+   "context": "elopers are expected to build core business use cases, using the provided permissions and apis, within twelve (12) months of the provisioning. all apis: <br - 500 api calls for an app for 24 hrs<br - 100 api calls per member of an app for 24 hrs<br <br all apis with batch get: <br - no api calls allowed<br <br webhook for social actions:<br - push notifications disabled apply for access to community management api development tier community ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Community Management API applicants",
+   "product": null,
+   "statement": "Before you apply, a super admin of your organization's LinkedIn Page must have verified the app.",
+   "quote": "Ensure a super admin of the LinkedIn Page associated with your organization has verified your application.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-02-11",
+   "speaker": null,
+   "id": "linkedin-34",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.001Z",
+   "pageHash": "a9c7fb4ef3065e45",
+   "context": "ified. if you don't receive the verification email, be sure to check your email's spam folder, junk folder, social tab, and promotional tab. personal email addresses won't pass the vetting process. - ensure a super admin of the linkedin page associated with your organization has verified your application. - ensure that your application doesn't include any portion of the linkedin or microsoft names or logos (e.g. linked or in). - ensure that you have filled out all required fields in the access request",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "everyone",
+   "appliesTo": "Member data from the Marketing APIs, under the Data Storage Requirements",
+   "product": null,
+   "statement": "Member social activity data may be stored for only 48 hours and most member profile data for only 24 hours.",
+   "quote": "member social activity data can only be stored for 48 hours, and most member profile data can only be stored for 24 hours",
+   "quantity": {
+    "min": null,
+    "max": 48,
+    "unit": "hour",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2025-08-29",
+   "speaker": null,
+   "id": "linkedin-35",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases?view=li-lms-2026-11",
+   "pageTitle": "title: Restricted Uses of LinkedIn Marketing APIs and Data - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:25.845Z",
+   "pageHash": "7f3c215e1f01e310",
+   "context": "hird party data to create, supplement, verify, or append to user profiles, leads, reference tables, or portions thereof.. - no data storage in excess of 48 hours: under our data storage requirements, member social activity data can only be stored for 48 hours, and most member profile data can only be stored for 24 hours. - data minimization: you shouldn't request more member data than is required by your application. - limited audience: if member data is obtained for the purpose of managing a specific linkedin page ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "me",
+   "appliesTo": "API Products available to individual developers",
+   "product": null,
+   "statement": "Products open to individual developers still need a Page on the app: LinkedIn says you must select a default page to proceed with app creation.",
+   "quote": "API Products available to individual developers must have a default page associated with them and you must select that default page to proceed with the app creation process.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last updated: 3 months ago",
+   "speaker": null,
+   "id": "linkedin-36",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a548360",
+   "finalUrl": "https://www.linkedin.com/help/linkedin/answer/a548360",
+   "pageTitle": "Associate an app with a LinkedIn Page | LinkedIn Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:21.163Z",
+   "pageHash": "664859024821f6c3",
+   "context": "ergoes a merger, an acquisition, or a rebranding that requires a new page, or if the original page is deactivated or becomes inaccessible, you'll need to create new apps associated with the new page. api products available to individual developers must have a default page associated with them and you must select that default page to proceed with the app creation process. members in the european economic area and switzerland can build an application to enable continuous and real-time data sharing of their linkedin data from linkedin to such application through integra",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "all",
+   "appliesTo": "Managing company Pages (Community Management API); approved apps start on the Development tier",
+   "product": null,
+   "statement": "The Community Management API is available only to developers LinkedIn has approved for it.",
+   "quote": "Available to all developers approved for Community Management API access.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "after_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-p1",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+   "pageTitle": "title: Increasing Access - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:23.437Z",
+   "pageHash": "f97fe419a7371719",
+   "context": "organization admin conversions api available to all developers approved for conversions api access. apply to conversions api. - rw conversions <br - r ads <br - r liteprofile community management api available to all developers approved for community management api access. apply for community management api. - r 1st connections size <br - r basicprofile <br - r organization followers <br - r organization social <br - r organization social feed <br - rw organization adm",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "all",
+   "appliesTo": "Ads and other marketing integrations (Advertising API)",
+   "product": null,
+   "statement": "Developers who want Advertising API permissions must be approved first.",
+   "quote": "Developers seeking to build a marketing related integration using Advertising API permissions must be approved.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "after_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-p2",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "pageTitle": "title: Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.340Z",
+   "pageHash": "95b8af1589f0b5e1",
+   "context": "on behalf of an authenticated member. learning developers seeking to build a learning related integration should refer to the request api access page within the linkedin learning api space. marketing developers seeking to build a marketing related integration using advertising api permissions must be approved. you can apply for access through the developer portal. to do this, select your app from my apps, navigate to the products tab, and add the advertising api product. more information of linkedin market",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "token_lifetime",
+   "audience": "all",
+   "appliesTo": "Programmatic refresh tokens, which LinkedIn supports only for approved Marketing Developer Platform partners",
+   "product": null,
+   "statement": "By default access tokens last 60 days and programmatic refresh tokens last a year. When the refresh token expires, the member must authorize the app again.",
+   "quote": "By default, access tokens are valid for 60 days and programmatic refresh tokens are valid for a year. The member must reauthorize your application when refresh tokens expire.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-t1",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+   "pageTitle": "title: Refresh Tokens with OAuth 2.0 - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:55.359Z",
+   "pageHash": "60c27683b2004e13",
+   "context": "d to get a new access token when your current access token expires. for more information, see the oauth 2.0 rfc. linkedin offers programmatic refresh tokens that are valid for a fixed length of time. by default, access tokens are valid for 60 days and programmatic refresh tokens are valid for a year. the member must reauthorize your application when refresh tokens expire. refresh token lifespan when you use a refresh token to generate a new access token, the lifespan or time to live (ttl) of the refresh token remains the same as specified in the initial oauth flow (36",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "token_lifetime",
+   "audience": "all",
+   "appliesTo": "Apps without programmatic refresh tokens",
+   "product": null,
+   "statement": "A member who is signed out of LinkedIn, or whose access token has expired, must go through the normal authorization again.",
+   "quote": "If the member is no longer logged in to https://www.linkedin.com or their access token has expired, they are sent through the normal authorization process.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-t2",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "pageTitle": "title: LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.590Z",
+   "pageHash": "b2b21ac98641a9b1",
+   "context": "he member is redirected to your redirect url, provided the following conditions are met: - the member is still logged into https://www.linkedin.com - the member's current access token has not expired if the member is no longer logged in to https://www.linkedin.com or their access token has expired, they are sent through the normal authorization process. programmatic refresh tokens are available for a limited set of partners. if this feature has been enabled for your application, see programmatic refresh tokens for instructions. api error details fol",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Community Management API applicants",
+   "product": null,
+   "statement": "LinkedIn asks for your business email address and your organization's legal name, registered address, website and privacy policy. The email address must be verified.",
+   "quote": "Be prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy. Your business email address will have to be verified.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a1",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "Community Management App Review - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.139Z",
+   "pageHash": "ba34150dd0274833",
+   "context": "nd your application won't be rejected due to a restricted use case. - at this time, our community management apis are only available to registered legal organizations for commercial use cases only. - be prepared to share your business email address and your organization's legal name, registered address, website, and privacy policy. your business email address will have to be verified. if you don't receive the verification email, be sure to check your email's spam folder, junk folder, social tab, and promotional tab. personal email addresses won't pass the vetting process. - ensure",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "rejection_reasons",
+   "audience": "everyone",
+   "appliesTo": "Developer applications under LinkedIn product review",
+   "product": null,
+   "statement": "LinkedIn rejects a request if the LinkedIn Page on your app belongs to a different organization.",
+   "quote": "Invalid Company Page | The LinkedIn page you associated with your app belongs to a different organization.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a2",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1449586/",
+   "finalUrl": "https://www.linkedin.com/help/linkedin/answer/a1449586/",
+   "pageTitle": "Developer application review status definitions | LinkedIn Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.140Z",
+   "pageHash": "4e94d80cca68cf20",
+   "context": "d. fail organization verification we were unable to verify that your organization is a legally registered, active entity. invalid company website we were unable to verify your organization's website. invalid company page the linkedin page you associated with your app belongs to a different organization. organization doesn't meet our access requirements. we were unable to verify that your organization meets our access requirements. invalid privacy policy we were unable to verify your organization's p",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Community Management API, Standard tier upgrade",
+   "product": null,
+   "statement": "Before you ask for Standard tier, your app must be approved for Development tier and must have the Community Management APIs fully integrated.",
+   "quote": "Make sure your application has been approved for the development tier and you have fully integrated the Community Management APIs into your application.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a3",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "Community Management App Review - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.141Z",
+   "pageHash": "ba34150dd0274833",
+   "context": "microsoft names or logos (e.g. linked or in). - ensure that you have filled out all required fields in the access request form accurately and completely. requirements for standard tier upgrade only - make sure your application has been approved for the development tier and you have fully integrated the community management apis into your application. subsequent changes to your application's functionality after your application has been reviewed by linkedin may require re-review. - prepare to provide a company and product overview, description of ",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Community Management API, Standard tier screen recording for Page use cases",
+   "product": null,
+   "statement": "The recording must show a user giving your app access to their LinkedIn Page data through the complete OAuth flow.",
+   "quote": "Demonstrate an application user approving access to their LinkedIn page data via the complete OAuth flow.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a4",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "Community Management App Review - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.142Z",
+   "pageHash": "ba34150dd0274833",
+   "context": "eencast of your application that demonstrates the following test cases for each use case that you specified in the access request form for access to the standard tier. for page management use cases - demonstrate an application user approving access to their linkedin page data via the complete oauth flow. - demonstrate a user posting to their linkedin page via your app. - demonstrate how a comment on that post by a member is displayed to users in your app. - demonstrate what personal data fields from ",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Community Management API, Standard tier screen recording for Page Management use cases",
+   "product": null,
+   "statement": "For Page management, the recording must show which personal data fields from a commenter's LinkedIn profile your app displays to users.",
+   "quote": "Demonstrate what personal data fields from the commenter’s LinkedIn profile are displayed to users in your app.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a5",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "Community Management App Review - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.143Z",
+   "pageHash": "ba34150dd0274833",
+   "context": "edin page data via the complete oauth flow. - demonstrate a user posting to their linkedin page via your app. - demonstrate how a comment on that post by a member is displayed to users in your app. - demonstrate what personal data fields from the commenter's linkedin profile are displayed to users in your app. - demonstrate any other core functionality that uses member personal data from linkedin (e.g. profile data, content of posts or comments, etc.). for brand engagement use cases if you don't have a pag",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Community Management API, Standard tier screen recording",
+   "product": null,
+   "statement": "The recording should show only the screens of your app. Close all other windows and applications first.",
+   "quote": "Please limit your screencast to just the screens associated with your application (i.e. close all other windows and applications before recording).",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a6",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "Community Management App Review - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.144Z",
+   "pageHash": "ba34150dd0274833",
+   "context": "application that demonstrates each use case that you specified in the access request form (additional details are included below): - ensure the screen recording is high resolution and downloadable. - please limit your screencast to just the screens associated with your application (i.e. close all other windows and applications before recording). - narration is recommended. note any failure to complete the above tasks may result in your access request being rejected. application review for community management api access development tier acce",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Community Management API, Standard tier screen recording",
+   "product": null,
+   "statement": "If your app does not have a function from LinkedIn's list of test cases, say so in the recording.",
+   "quote": "If your application doesn’t include certain functionality specified in the above test cases, please just note that in your recording.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a7",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+   "pageTitle": "Community Management App Review - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.144Z",
+   "pageHash": "ba34150dd0274833",
+   "context": "functionality that uses member personal data from linkedin (e.g. profile data, content of posts or comments, etc.). note a member is an individual that has registered and joined the linkedin network. if your application doesn't include certain functionality specified in the above test cases, please just note that in your recording. please note that even if linkedin approves your integration, you're solely responsible for ensuring that your integration (including all use, disclosure, and storage of linkedin data) is, at all time",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "everyone",
+   "appliesTo": "Member data (profiles, posts, comments, reactions) obtained through the Community Management APIs",
+   "product": null,
+   "statement": "With the Community Management API, member data must stay inside your app. You cannot export it or transfer it, not even to your customers.",
+   "quote": "Member data can't be exported, distributed, or otherwise transferred from your application (including to your customers).",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a8",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases?view=li-lms-2026-11",
+   "pageTitle": "Restricted Uses of LinkedIn Marketing APIs and Data - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.145Z",
+   "pageHash": "4704bdd88d112b91",
+   "context": "data in a crm or marketing automation platform, to build an audience list, or for ad targeting purposes).. - no transfer/exporting member data: member data can only be displayed via your application. member data can't be exported, distributed, or otherwise transferred from your application (including to your customers). - no combining member data with other data: member data can't be combined with your data, any other linkedin data, or any third party data to create, supplement, verify, or append to user profiles, l",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "everyone",
+   "appliesTo": "Member data (profiles, posts, comments, reactions) obtained through the Community Management APIs",
+   "product": null,
+   "statement": "With the Community Management API, you cannot combine member data with your own data, other LinkedIn data or third party data to create or add to user profiles or leads.",
+   "quote": "Member data can't be combined with your data, any other LinkedIn data, or any third party data to create, supplement, verify, or append to user profiles, leads, reference tables, or portions thereof",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "linkedin-a9",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
+   "finalUrl": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases?view=li-lms-2026-11",
+   "pageTitle": "Restricted Uses of LinkedIn Marketing APIs and Data - LinkedIn",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T04:29:01.145Z",
+   "pageHash": "4704bdd88d112b91",
+   "context": "e displayed via your application. member data can't be exported, distributed, or otherwise transferred from your application (including to your customers). - no combining member data with other data: member data can't be combined with your data, any other linkedin data, or any third party data to create, supplement, verify, or append to user profiles, leads, reference tables, or portions thereof.. - no data storage in excess of 48 hours: under our data storage requirements, member social activity data can only be stored for 48 hours, and most member profile data can only be stored for 24 hou",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  }
+ ],
+ "observations": [],
+ "draft": {
+  "routes": {
+   "outcome": "own_app",
+   "outcomeClaimIds": [
+    "linkedin-1",
+    "linkedin-24",
+    "linkedin-5"
+   ],
+   "fork": {
+    "question": "Does your agent act as a signed-in member, or does it manage company Pages?",
+    "claimIds": [
+     "linkedin-1",
+     "linkedin-3",
+     "linkedin-p1"
+    ],
+    "options": [
+     {
+      "label": "Sign in and post as the member",
+      "key": "member"
+     },
+     {
+      "label": "Manage company Pages",
+      "key": "pages"
+     }
+    ]
+   },
+   "routes": [
+    {
+     "audience": "me",
+     "variant": "member",
+     "providerName": "Open Permissions",
+     "exists": "yes",
+     "creation": "open",
+     "review": "not_needed",
+     "limitKind": "none",
+     "gates": [],
+     "summary": "You can sign in and post as yourself without LinkedIn's approval. The app needs a LinkedIn Page and a privacy policy URL before you can create it.",
+     "summaryClaimIds": [
+      "linkedin-1",
+      "linkedin-3",
+      "linkedin-5",
+      "linkedin-6",
+      "linkedin-36"
+     ],
+     "accessClaimIds": [
+      "linkedin-1"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [],
+     "reviewClaimIds": [],
+     "costClaimIds": [
+      "linkedin-28"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "create_account",
+      "create_app_console",
+      "privacy_policy_and_ai_disclosure",
+      "redirect_and_scopes",
+      "first_connection"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "variant": "member",
+     "providerName": "Open Permissions",
+     "exists": "yes",
+     "creation": "open",
+     "review": "not_needed",
+     "limitKind": "none",
+     "gates": [
+      {
+       "kind": "eligibility",
+       "claimIds": [
+        "linkedin-21"
+       ]
+      }
+     ],
+     "summary": "Open permissions need no special approval, so outside members can sign in and let your app post for them. The API terms list automated posting among the things you agree not to do.",
+     "summaryClaimIds": [
+      "linkedin-1",
+      "linkedin-3",
+      "linkedin-22"
+     ],
+     "accessClaimIds": [
+      "linkedin-1"
+     ],
+     "eligibilityClaimIds": [],
+     "limitClaimIds": [],
+     "reviewClaimIds": [],
+     "costClaimIds": [
+      "linkedin-28"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": []
+    },
+    {
+     "audience": "everyone",
+     "variant": "member",
+     "providerName": "Open Permissions",
+     "exists": "yes",
+     "creation": "open",
+     "review": "not_needed",
+     "limitKind": "none",
+     "gates": [
+      {
+       "kind": "eligibility",
+       "claimIds": [
+        "linkedin-20",
+        "linkedin-21"
+       ]
+      }
+     ],
+     "summary": "Open permissions need no special approval. The self-serve terms exclude apps that expect more than 100,000 lifetime users, and apps whose business fundamentally relies on the LinkedIn APIs.",
+     "summaryClaimIds": [
+      "linkedin-1",
+      "linkedin-20",
+      "linkedin-21"
+     ],
+     "accessClaimIds": [
+      "linkedin-1"
+     ],
+     "eligibilityClaimIds": [
+      "linkedin-20",
+      "linkedin-21"
+     ],
+     "limitClaimIds": [],
+     "reviewClaimIds": [],
+     "costClaimIds": [
+      "linkedin-28"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": []
+    },
+    {
+     "audience": "me",
+     "variant": "pages",
+     "providerName": "Community Management API, Development tier",
+     "exists": "yes",
+     "creation": "company_or_partner_only",
+     "review": "needed_before_outside_users",
+     "limitKind": "rate",
+     "gates": [],
+     "summary": "LinkedIn must approve you before you can use this API, even for your own Page. It is only for registered legal organizations with a commercial use case.",
+     "summaryClaimIds": [
+      "linkedin-p1",
+      "linkedin-9"
+     ],
+     "accessClaimIds": [],
+     "eligibilityClaimIds": [
+      "linkedin-9"
+     ],
+     "limitClaimIds": [
+      "linkedin-15",
+      "linkedin-33"
+     ],
+     "reviewClaimIds": [
+      "linkedin-p1",
+      "linkedin-2",
+      "linkedin-10",
+      "linkedin-11",
+      "linkedin-34",
+      "linkedin-31",
+      "linkedin-14"
+     ],
+     "costClaimIds": [
+      "linkedin-28"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "create_account",
+      "create_app_console",
+      "privacy_policy_and_ai_disclosure",
+      "reviewer_questions",
+      "redirect_and_scopes",
+      "first_connection"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "variant": "pages",
+     "providerName": "Community Management API, Development tier",
+     "exists": "yes",
+     "creation": "company_or_partner_only",
+     "review": "needed_before_outside_users",
+     "limitKind": "rate",
+     "gates": [],
+     "summary": "LinkedIn must approve you first, and approved apps start on Development tier. That tier allows 500 API calls per app and 100 per member in 24 hours.",
+     "summaryClaimIds": [
+      "linkedin-p1",
+      "linkedin-15",
+      "linkedin-33"
+     ],
+     "accessClaimIds": [],
+     "eligibilityClaimIds": [
+      "linkedin-9"
+     ],
+     "limitClaimIds": [
+      "linkedin-15",
+      "linkedin-33",
+      "linkedin-16"
+     ],
+     "reviewClaimIds": [
+      "linkedin-p1",
+      "linkedin-2",
+      "linkedin-10",
+      "linkedin-11",
+      "linkedin-34",
+      "linkedin-14"
+     ],
+     "costClaimIds": [
+      "linkedin-28"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": []
+    },
+    {
+     "audience": "everyone",
+     "variant": "pages",
+     "providerName": "Community Management API, Standard tier",
+     "exists": "yes",
+     "creation": "company_or_partner_only",
+     "review": "needed_before_outside_users",
+     "limitKind": "none",
+     "gates": [],
+     "summary": "After Development tier, you request Standard tier. LinkedIn asks for a screen recording of each use case, test credentials, and a company and product overview.",
+     "summaryClaimIds": [
+      "linkedin-16",
+      "linkedin-17",
+      "linkedin-32"
+     ],
+     "accessClaimIds": [],
+     "eligibilityClaimIds": [
+      "linkedin-9"
+     ],
+     "limitClaimIds": [],
+     "reviewClaimIds": [
+      "linkedin-p1",
+      "linkedin-2",
+      "linkedin-17",
+      "linkedin-32",
+      "linkedin-29"
+     ],
+     "costClaimIds": [
+      "linkedin-28"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "demo_video_or_test_account",
+      "reviewer_questions",
+      "promote_to_production"
+     ]
+    }
+   ],
+   "otherRoutes": [
+    {
+     "text": "The Advertising API is a separate product. You must be approved first, and Development tier can edit up to 5 ad accounts that you administer.",
+     "claimIds": [
+      "linkedin-p2",
+      "linkedin-19"
+     ]
+    },
+    {
+     "text": "The Advertising API upgrade from Development to Standard tier can take up to 30 business days to review.",
+     "claimIds": [
+      "linkedin-18"
+     ]
+    },
+    {
+     "text": "The r_member_social permission is closed. LinkedIn is not accepting access requests for it.",
+     "claimIds": [
+      "linkedin-4"
+     ]
+    }
+   ],
+   "startEarly": [
+    {
+     "text": "Ask the super admin of your LinkedIn Page to approve the link between the Page and your app. They have 30 days to do it.",
+     "claimIds": [
+      "linkedin-8"
+     ],
+     "audience": "me"
+    },
+    {
+     "text": "To manage Pages, have a registered legal organization and a business email address. A personal email address fails the vetting.",
+     "claimIds": [
+      "linkedin-9",
+      "linkedin-10"
+     ],
+     "audience": "everyone"
+    }
+   ],
+   "clockNotes": [
+    {
+     "text": "For products that vet your company, complete the survey within 21 days of the date it is triggered.",
+     "claimIds": [
+      "linkedin-14"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "After a Development tier rejection for the Community Management API, the same app cannot apply again. You must create a new app.",
+     "claimIds": [
+      "linkedin-12"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "A Standard tier rejection sends you back to the start: a new app and a new Development tier request.",
+     "claimIds": [
+      "linkedin-29"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "If a request is closed only for insufficient details, the Reapply option lets you submit again with the same app.",
+     "claimIds": [
+      "linkedin-13"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "Apply for Standard tier within twelve months, or LinkedIn removes your Community Management API access.",
+     "claimIds": [
+      "linkedin-16"
+     ],
+     "audience": "pilot"
+    }
+   ],
+   "conflicts": []
+  },
+  "steps": {
+   "steps": [
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "identity_check",
+     "title": "Check that your organization can apply for the Community Management API",
+     "detail": "LinkedIn gives this API only to registered legal organizations with a commercial use case. It is available only to developers LinkedIn has approved. Have your organization's registration details and a business email address ready. A personal email address does not pass the vetting.",
+     "doneWhen": "You have the registration details of your organization, a business email address and a written commercial use case.",
+     "claimIds": [
+      "linkedin-9",
+      "linkedin-10",
+      "linkedin-p1"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Publish a privacy policy and note its URL",
+     "detail": "The form that creates a LinkedIn app asks for a privacy policy URL. Put the page online before you start the form.",
+     "doneWhen": "The privacy policy opens in a browser at its own URL.",
+     "claimIds": [
+      "linkedin-6"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "choose_irreversible",
+     "title": "Choose the LinkedIn Page your app will belong to for good",
+     "detail": "The create form asks for a LinkedIn Page, by name or URL. The link between an app and its Page is permanent, and the app cannot move to another Page. If customers will use this app, choose your company's Page.",
+     "doneWhen": "You have the name or URL of the Page that will own the app.",
+     "claimIds": [
+      "linkedin-5",
+      "linkedin-7"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "member",
+     "kind": "console_form",
+     "title": "Create the app",
+     "detail": "Enter your Page in the LinkedIn Page box and your policy address in the Privacy policy URL box. Products open to individual developers still need a Page: LinkedIn has a default page that you must select to go on. The redirect address goes in the Redirect URLs of the app's configuration. The address your sign-in link sends must match one saved there.",
+     "doneWhen": "The app exists, shows your Page, and has your redirect address in its Redirect URLs.",
+     "claimIds": [
+      "linkedin-5",
+      "linkedin-6",
+      "linkedin-36",
+      "linkedin-24"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "console_form",
+     "title": "Create a new app that will hold only the Community Management API",
+     "detail": "This API must be the only product on the app, so do not add Share, Sign in or Ads products. Leave every part of the LinkedIn and Microsoft names and logos out of the app, such as Linked or In. Enter your organization's Page and your privacy policy URL. If your main app already has other products, this new app is used only for verification and can be discarded after approval. The redirect address goes in the app's Redirect URLs, and the address you send must match one saved there.",
+     "doneWhen": "A new app exists with no other product, linked to your organization's Page.",
+     "claimIds": [
+      "linkedin-11",
+      "linkedin-31",
+      "linkedin-5",
+      "linkedin-6",
+      "linkedin-30",
+      "linkedin-24"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "member",
+     "kind": "identity_check",
+     "title": "Get the Page super admin to approve the app",
+     "detail": "If your app must be associated with a company Page, a super admin of that Page has to approve the request. They have 30 days to do it. Ask them on the day you create the app.",
+     "doneWhen": "The app shows that its link to the Page is approved.",
+     "claimIds": [
+      "linkedin-8"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "identity_check",
+     "title": "Get a super admin of your organization's Page to verify the app",
+     "detail": "A super admin of the Page must have verified the app before you apply for the API. They have 30 days to approve the request. Ask them on the day you create the app, because you cannot apply before this is done.",
+     "doneWhen": "The app shows that the Page has verified it.",
+     "claimIds": [
+      "linkedin-34",
+      "linkedin-8"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "member",
+     "kind": "console_form",
+     "title": "Add the sign-in and sharing products to the app",
+     "detail": "Add Sign in with LinkedIn using OpenID Connect and Share on LinkedIn. Their permissions are open to all developers without special approval. Share on LinkedIn gives the w_member_social scope, which lets the app post, comment and like as the member who signed in. A scope works only after the product that grants it is on the app.",
+     "doneWhen": "The app lists both products, and w_member_social is among its scopes.",
+     "claimIds": [
+      "linkedin-1",
+      "linkedin-3",
+      "linkedin-27"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "submit_review",
+     "title": "Request Development tier access to the Community Management API",
+     "detail": "Send the access request from the new app. Use your business email address and describe your commercial use case. List only use cases you can show working, because the later Standard tier request needs a screen recording of each one. If this request is rejected, the same app cannot apply for Development tier again, so check every answer first. Have your organization's legal name, registered address, website and privacy policy ready. LinkedIn also verifies your business email address, so watch that inbox. The Page on your app must belong to the same organization, or LinkedIn rejects the request.",
+     "doneWhen": "The access request is sent.",
+     "claimIds": [
+      "linkedin-p1",
+      "linkedin-2",
+      "linkedin-10",
+      "linkedin-9",
+      "linkedin-12",
+      "linkedin-17",
+      "linkedin-a1",
+      "linkedin-a2"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "answer_reviewer",
+     "title": "Complete the vetting survey",
+     "detail": "LinkedIn vets your company and use case with a survey that appears in the Developer Portal. You must complete it within 21 days from the date it is triggered. Check the portal often after you send the request.",
+     "doneWhen": "The survey is submitted in the Developer Portal.",
+     "claimIds": [
+      "linkedin-14"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "provider_review",
+     "title": "Wait for LinkedIn to approve Development tier",
+     "detail": "Approved apps start on Development tier. If the request is closed only for insufficient details, use the Reapply option to send a new request with the same app. If it is rejected, you must create a new app to apply again.",
+     "doneWhen": "The app has Development tier access to the Community Management API.",
+     "claimIds": [
+      "linkedin-p1",
+      "linkedin-13",
+      "linkedin-12"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": "member",
+     "kind": "test_connection",
+     "title": "Connect your own LinkedIn account",
+     "detail": "Sign in to LinkedIn through your app and approve it. Ask only for scopes that are assigned to the app. Then make one post as yourself with w_member_social to check that the connection works.",
+     "doneWhen": "Your account is connected and your test post shows on LinkedIn.",
+     "claimIds": [
+      "linkedin-3",
+      "linkedin-24",
+      "linkedin-27"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "test_connection",
+     "title": "Connect your own account and work with your own Page",
+     "detail": "Sign in through the approved app and try each use case you listed on your own Page. Development tier allows 500 API calls for the app and 100 for each member in 24 hours, so keep tests small.",
+     "doneWhen": "Your account is connected and each listed use case works on your own Page.",
+     "claimIds": [
+      "linkedin-15",
+      "linkedin-33",
+      "linkedin-p1"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": "member",
+     "kind": "legal_accept",
+     "title": "Check your product against LinkedIn's self-serve API terms",
+     "detail": "The self-serve terms are for apps that do not expect more than 100,000 lifetime users. They also exclude apps that rely on the APIs as a fundamental aspect of the business. The terms list automated posting among the things you agree not to do, except where they expressly allow it. Decide how your agent posts before customers connect.",
+     "doneWhen": "You have written down how your product meets each of these terms.",
+     "claimIds": [
+      "linkedin-20",
+      "linkedin-21",
+      "linkedin-22"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "write_code",
+     "title": "Build LinkedIn's data limits into your product",
+     "detail": "Store member social activity data for at most 48 hours and most member profile data for at most 24 hours. Do not use member data for advertising, sales or recruiting. That includes finding sales prospects. Show member data only inside your app. Do not export it or send it to another system, not even to your customers. Do not combine it with other data to create or add to user profiles or leads. Check every tool your agent can pass this data to.",
+     "doneWhen": "Stored member data is deleted on time, and no sales, advertising or recruiting feature reads it.",
+     "claimIds": [
+      "linkedin-35",
+      "linkedin-23",
+      "linkedin-a8",
+      "linkedin-a9"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "write_code",
+     "title": "Ask users to reconnect when their access token expires",
+     "detail": "Access tokens last 60 days. Only a limited set of partners get programmatic refresh tokens. In any other app, a member whose token has expired must go through the LinkedIn authorization again. Send each user a reconnect link before the token runs out.",
+     "doneWhen": "A user with an expired token sees a reconnect link, and it works.",
+     "claimIds": [
+      "linkedin-25",
+      "linkedin-26",
+      "linkedin-t2"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": "member",
+     "kind": "test_connection",
+     "title": "Connect one outside customer's LinkedIn account",
+     "detail": "Ask one pilot customer to sign in to LinkedIn through your app and approve it. The open permissions need no special approval from LinkedIn. Have the customer make one post through your product.",
+     "doneWhen": "The customer's account is connected and their post shows on LinkedIn.",
+     "claimIds": [
+      "linkedin-1",
+      "linkedin-3"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": "pages",
+     "kind": "test_connection",
+     "title": "Connect one outside customer who manages a company Page",
+     "detail": "Ask one pilot customer to sign in through your approved app and work with their Page. All customers together share 500 API calls in 24 hours on Development tier, and each member gets 100. Keep the pilot small enough to stay under both.",
+     "doneWhen": "The customer's account is connected and one action on their Page works.",
+     "claimIds": [
+      "linkedin-15",
+      "linkedin-33",
+      "linkedin-p1"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": "member",
+     "kind": "test_connection",
+     "title": "Connect a new customer's account through your live product",
+     "detail": "Have a customer who was not part of your tests sign in through your product. Open permissions are available without special approval, so there is no LinkedIn review to wait for.",
+     "doneWhen": "The new customer's account is connected and one post made through your product shows on LinkedIn.",
+     "claimIds": [
+      "linkedin-1",
+      "linkedin-3"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "record_demo",
+     "title": "Record your app doing every use case you listed",
+     "detail": "The Standard tier request needs a screen recording of your app. It must show each use case that you specified in the access request form. Check the recording against that form before you send it. Finish the integration before you record. LinkedIn lists test cases for each use case. For Page management, show a user approving access through the complete OAuth flow, and show which profile fields of a commenter your app displays. Show only your app's screens and close all other windows. If your app lacks a function from the test cases, say so in the recording.",
+     "doneWhen": "The recording shows every use case from your access request form.",
+     "claimIds": [
+      "linkedin-17",
+      "linkedin-a3",
+      "linkedin-a4",
+      "linkedin-a5",
+      "linkedin-a6",
+      "linkedin-a7"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "draft_text",
+     "title": "Write the company overview and prepare test credentials",
+     "detail": "Prepare the other items for the Standard tier request: a company overview, a product overview, a description of your use case, and test credentials that let LinkedIn's reviewers use your app.",
+     "doneWhen": "The overviews and use case text are ready, and the test credentials sign in to your app.",
+     "claimIds": [
+      "linkedin-32"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "submit_review",
+     "title": "Request Standard tier access",
+     "detail": "Send the recording, the company and product overview, the use case description and the test credentials. Apply within twelve months on Development tier, or LinkedIn removes your API access. A rejection ends this app's chance at Standard tier, so check every item before you send.",
+     "doneWhen": "The Standard tier request is sent.",
+     "claimIds": [
+      "linkedin-16",
+      "linkedin-17",
+      "linkedin-32",
+      "linkedin-29"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "provider_review",
+     "title": "Wait for LinkedIn to approve Standard tier",
+     "detail": "Keep the test credentials working while reviewers use your app. If LinkedIn rejects the request, review the qualifications, create a new app and send a new Development tier request. The same app cannot apply for Standard tier again.",
+     "doneWhen": "LinkedIn has approved the app for Standard tier.",
+     "claimIds": [
+      "linkedin-29",
+      "linkedin-32"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": true,
+     "variant": "pages",
+     "kind": "test_connection",
+     "title": "Connect a new customer's Page on Standard tier",
+     "detail": "Have a customer who was not part of the pilot sign in through your live product and work with their Page. The redirect address you send must match one saved in the app.",
+     "doneWhen": "The new customer's account is connected and one action on their Page works.",
+     "claimIds": [
+      "linkedin-p1",
+      "linkedin-24"
+     ]
+    }
+   ],
+   "blockers": [
+    {
+     "symptom": "Your product does not fit the self-serve terms.",
+     "errorText": null,
+     "cause": "The terms exclude apps that expect more than 100,000 lifetime users, and apps that rely on the APIs as a fundamental aspect of the business.",
+     "fix": "Check both rules before you build. Most other permissions and partner programs need LinkedIn's explicit approval.",
+     "claimIds": [
+      "linkedin-20",
+      "linkedin-21",
+      "linkedin-2"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "You cannot get the Community Management API as an individual.",
+     "errorText": null,
+     "cause": "The API is only for registered legal organizations with a commercial use case.",
+     "fix": "Apply on behalf of a registered legal organization, with a business email address.",
+     "claimIds": [
+      "linkedin-9",
+      "linkedin-10"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "LinkedIn rejects your Standard tier request.",
+     "errorText": null,
+     "cause": "The app does not meet the qualifications. The same app cannot apply for Standard tier again.",
+     "fix": "Review the qualifications, create a new app and send a new Development tier request.",
+     "claimIds": [
+      "linkedin-29"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "LinkedIn rejects your Development tier request.",
+     "errorText": null,
+     "cause": "The request did not pass the vetting. A personal email address is one thing that fails it.",
+     "fix": "Create a new app and apply again with a business email address. If the request was closed only for insufficient details, use Reapply with the same app.",
+     "claimIds": [
+      "linkedin-12",
+      "linkedin-10",
+      "linkedin-13"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "The app cannot apply for the API because the Page has not verified it.",
+     "errorText": null,
+     "cause": "A super admin of the Page must act first, and has 30 days to approve the request.",
+     "fix": "Find out who the super admin is and ask them on the day you create the app.",
+     "claimIds": [
+      "linkedin-34",
+      "linkedin-8"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "Your Community Management API access disappears.",
+     "errorText": null,
+     "cause": "You did not apply for Standard tier within twelve months.",
+     "fix": "Send the Standard tier request within twelve months.",
+     "claimIds": [
+      "linkedin-16"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "You cannot use the Community Management API on your existing app.",
+     "errorText": null,
+     "cause": "It must be the only product on an app, and your app already has another one.",
+     "fix": "Create a new app with no other product and apply with that one.",
+     "claimIds": [
+      "linkedin-11",
+      "linkedin-30"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "API calls stop working during a Page pilot.",
+     "errorText": null,
+     "cause": "Development tier allows 500 API calls for the app and 100 for each member in 24 hours.",
+     "fix": "Make fewer calls, keep the pilot small, and prepare your Standard tier request.",
+     "claimIds": [
+      "linkedin-15",
+      "linkedin-33"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "LinkedIn says the scope is invalid at sign-in.",
+     "errorText": null,
+     "cause": "The scope you ask for is not assigned to your app.",
+     "fix": "Add the product that grants the scope to the app, then try again.",
+     "claimIds": [
+      "linkedin-27"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "Sign-in fails because of the redirect address.",
+     "errorText": null,
+     "cause": "The address you send does not match any of the Redirect URLs in the app's configuration.",
+     "fix": "Save the address in the app's Redirect URLs and send the same one.",
+     "claimIds": [
+      "linkedin-24"
+     ],
+     "cost": "minutes"
+    }
+   ],
+   "cannotUndo": [
+    {
+     "text": "An app belongs to its LinkedIn Page for good. It cannot be moved to another Page.",
+     "claimIds": [
+      "linkedin-7"
+     ]
+    },
+    {
+     "text": "After a Development tier rejection, the same app cannot apply for Development tier again. You need a new app.",
+     "claimIds": [
+      "linkedin-12"
+     ]
+    },
+    {
+     "text": "After a Standard tier rejection, the same app cannot apply for Standard tier again. You start over with a new app and a new Development tier request.",
+     "claimIds": [
+      "linkedin-29"
+     ]
+    }
+   ],
+   "aiRules": [
+    {
+     "text": "Do not use the LinkedIn APIs or content to automate posting, except where the terms expressly allow it.",
+     "claimIds": [
+      "linkedin-22"
+     ]
+    },
+    {
+     "text": "Do not use member data from the Community Management APIs for advertising, sales or recruiting. That includes finding sales prospects.",
+     "claimIds": [
+      "linkedin-23"
+     ]
+    },
+    {
+     "text": "Store member social activity data for at most 48 hours, and most member profile data for at most 24 hours.",
+     "claimIds": [
+      "linkedin-35"
+     ]
+    }
+   ]
+  }
+ },
+ "computed": {
+  "routes": [
+   {
+    "audience": "me",
+    "variant": "member",
+    "level": "self_serve",
+    "because": [
+     "linkedin-1"
+    ],
+    "signLine": "1 to 3 hours, no review",
+    "notTested": null,
+    "cap": null,
+    "gates": [],
+    "work": {
+     "min": 65,
+     "max": 205,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "no",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "pilot",
+    "variant": "member",
+    "level": "self_serve",
+    "because": [
+     "linkedin-1"
+    ],
+    "signLine": "1 to 3 hours, no review; entry conditions apply",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "linkedin-21"
+      ]
+     }
+    ],
+    "work": {
+     "min": 65,
+     "max": 205,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "no",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "everyone",
+    "variant": "member",
+    "level": "self_serve",
+    "because": [
+     "linkedin-1"
+    ],
+    "signLine": "1 to 3 hours, no review; entry conditions apply",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "linkedin-20",
+       "linkedin-21"
+      ]
+     }
+    ],
+    "work": {
+     "min": 65,
+     "max": 205,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "no",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "me",
+    "variant": "pages",
+    "level": "review_first",
+    "because": [
+     "linkedin-p1",
+     "linkedin-2"
+    ],
+    "signLine": "2 to 7 hours of work, then a review, wait not published; entry conditions apply",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "linkedin-9"
+      ]
+     }
+    ],
+    "work": {
+     "min": 125,
+     "max": 445,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "yes",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "pilot",
+    "variant": "pages",
+    "level": "review_first",
+    "because": [
+     "linkedin-p1",
+     "linkedin-2"
+    ],
+    "signLine": "2 to 7 hours of work, then a review, wait not published; entry conditions apply",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "linkedin-9"
+      ]
+     }
+    ],
+    "work": {
+     "min": 125,
+     "max": 445,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "yes",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "everyone",
+    "variant": "pages",
+    "level": "gated",
+    "because": [
+     "linkedin-9"
+    ],
+    "signLine": "registered businesses only; if you qualify, 3 to 9 hours of work, then a review, no firm time published",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "linkedin-9"
+      ]
+     }
+    ],
+    "work": {
+     "min": 185,
+     "max": 565,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "yes",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   }
+  ],
+  "conflicts": [],
+  "alwaysShown": {
+   "aiRules": [
+    "linkedin-22",
+    "linkedin-23",
+    "linkedin-35",
+    "linkedin-a8",
+    "linkedin-a9"
+   ],
+   "cannotUndo": [
+    "linkedin-7",
+    "linkedin-12",
+    "linkedin-29"
+   ],
+   "timing": [
+    "linkedin-18"
+   ]
+  },
+  "removed": [
+   {
+    "where": "blocker 9",
+    "text": "A customer's connection stops working after about two months.. Access tokens last 60 days, and only a limited set of partners get refresh tokens. Send the customer through the LinkedIn authorization again. Ask before the token expires.",
+    "reason": "number 2 is in none of its sources"
+   }
+  ]
+ },
+ "coverage": {
+  "searches": [],
+  "pages": [
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "title": "title: Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview?view=li-lms-2026-11",
+    "title": "title: Community Management - Overview - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+    "title": "Create a new app for a LinkedIn Page | LinkedIn Help",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://www.linkedin.com/help/linkedin/answer/a548360",
+    "title": "Associate an app with a LinkedIn Page | LinkedIn Help",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-11",
+    "title": "title: Community Management App Review - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+    "title": "title: LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+    "title": "title: Increasing Access - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq?view=li-lms-2026-11",
+    "title": "title: Marketing API FAQ - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+    "title": "API Terms of Use",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases?view=li-lms-2026-11",
+    "title": "title: Restricted Uses of LinkedIn Marketing APIs and Data - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+    "title": "title: LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+    "title": "title: Refresh Tokens with OAuth 2.0 - LinkedIn | Microsoft Learn",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   }
+  ],
+  "developerHosts": [],
+  "createAppSourced": false,
+  "reviewSearchSucceeded": true,
+  "unreadReviewPage": false,
+  "judged": true,
+  "switches": [],
+  "skipped": [],
+  "seconds": 0
+ },
+ "openQuestions": [],
+ "rejected": [],
+ "notes": {
+  "unconfirmed": [
+   {
+    "text": "How long the Community Management review takes. LinkedIn publishes no time. The 30 business days you may read about are for its Advertising API.",
+    "claimIds": [
+     "linkedin-18"
+    ]
+   },
+   {
+    "text": "What a \"default page\" is. LinkedIn says an individual developer selects one when creating an app, and does not explain it.",
+    "claimIds": []
+   },
+   {
+    "text": "Whether an app can be created without the website. We found no API or command-line way.",
+    "claimIds": []
+   }
+  ],
+  "outdated": [
+   {
+    "old": "Development access allows 100 calls a day for the app and 10 for each member.",
+    "now": "The limits are 500 for the app and 100 for each member.",
+    "claimIds": [
+     "linkedin-15",
+     "linkedin-33"
+    ]
+   }
+  ]
+ }
+}

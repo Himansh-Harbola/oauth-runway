@@ -1,0 +1,82 @@
+{"producer": "claude-opus-5-6", "value": {
+"outcome": "own_app",
+"outcomeClaimIds": ["github-1", "github-26", "github-p1"],
+"fork": null,
+"routes": [
+{
+"audience": "me",
+"variant": null,
+"providerName": "Private GitHub App",
+"exists": "yes",
+"creation": "open",
+"review": "not_needed",
+"limitKind": "none",
+"gates": [],
+"summary": "Register a private GitHub App under the account you want to connect. It can be installed only on the account that owns it. If an organization owns it, only its members can authorize it.",
+"summaryClaimIds": ["github-10", "github-p2"],
+"accessClaimIds": ["github-10", "github-p2"],
+"eligibilityClaimIds": [],
+"limitClaimIds": [],
+"reviewClaimIds": [],
+"costClaimIds": [],
+"waitStageClaimIds": [],
+"workItems": ["create_account", "create_app_console", "redirect_and_scopes", "first_connection"]
+},
+{
+"audience": "pilot",
+"variant": null,
+"providerName": "Public GitHub App",
+"exists": "yes",
+"creation": "open",
+"review": "not_needed",
+"limitKind": "none",
+"gates": [
+{"kind": "customer_admin", "claimIds": ["github-9", "github-29", "github-8"]}
+],
+"summary": "Set the GitHub App to public and any GitHub user can install and authorize it. A customer organization may block the app until it approves it.",
+"summaryClaimIds": ["github-p1", "github-29"],
+"accessClaimIds": ["github-p1"],
+"eligibilityClaimIds": [],
+"limitClaimIds": [],
+"reviewClaimIds": [],
+"costClaimIds": [],
+"waitStageClaimIds": [],
+"workItems": []
+},
+{
+"audience": "everyone",
+"variant": null,
+"providerName": "Public GitHub App",
+"exists": "yes",
+"creation": "open",
+"review": "not_needed",
+"limitKind": "none",
+"gates": [
+{"kind": "customer_admin", "claimIds": ["github-9", "github-29", "github-8"]}
+],
+"summary": "Any GitHub user can install and authorize a public GitHub App. Customer organizations may block it until they approve it, and an owner must approve an app that asks for organization permissions.",
+"summaryClaimIds": ["github-p1", "github-29", "github-9"],
+"accessClaimIds": ["github-p1"],
+"eligibilityClaimIds": [],
+"limitClaimIds": [],
+"reviewClaimIds": [],
+"costClaimIds": [],
+"waitStageClaimIds": [],
+"workItems": []
+}
+],
+"otherRoutes": [
+{"text": "OAuth app: the older app type. It needs no installation and can typically be used immediately, but GitHub prefers GitHub Apps. New organizations block unapproved OAuth apps by default, so an owner has to approve yours.", "claimIds": ["github-1", "github-3", "github-4", "github-5", "github-6", "github-7", "try-1"]},
+{"text": "Choosing an OAuth app to reach enterprise-level settings is no longer necessary for installation. GitHub Apps can now be installed on an enterprise.", "claimIds": ["github-2"]},
+{"text": "GitHub Marketplace listing: optional. The app must meet GitHub's listing requirements before the listing is published, and an onboarding expert contacts you after you request it.", "claimIds": ["github-22", "github-32"]},
+{"text": "Paid plan on GitHub Marketplace: the app must be owned by an organization that is a verified publisher. GitHub Apps should have at least 100 installations and OAuth apps at least 200 users.", "claimIds": ["github-31", "github-30", "github-23"]}
+],
+"startEarly": [
+{"text": "Ask the owners of customer organizations to approve your app before the first user tries to connect. An organization may block apps until it approves them.", "claimIds": ["github-29", "github-9"], "audience": "pilot"}
+],
+"clockNotes": [
+{"text": "Adding repository or organization permissions later means every account that installed the app must approve them. Settle the permissions before customers install it.", "claimIds": ["github-19"], "audience": "everyone"},
+{"text": "An organization can turn off app requests. Its members then cannot ask for your app, so contact an owner directly.", "claimIds": ["github-8"], "audience": "everyone"}
+],
+"conflicts": []
+}}

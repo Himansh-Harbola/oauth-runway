@@ -1,0 +1,104 @@
+{"producer": "claude-opus-5-6", "value": {
+  "steps": [
+    {
+      "audience": "me", "carriesOver": true, "variant": null, "kind": "draft_text",
+      "title": "List the permissions your app needs",
+      "detail": "GitHub Apps use fine-grained permissions, and the user controls which repositories the app can reach. Write down each repository and organization permission your agent needs. If you add one later, every account that has the app installed must approve it. An app that asks for organization permissions also needs the organization owner's approval, so leave those out unless you need them.",
+      "doneWhen": "You have a written list of permissions, with a reason for each one.",
+      "claimIds": ["github-1", "github-19", "github-9"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": null, "kind": "prefilled_link",
+      "title": "Register a GitHub App and keep it private for now",
+      "detail": "Your agent can build a link that opens the registration form filled in. Check it and submit it yourself. Register it under the account you want to connect, because a private app installs only on its owner. Enter the redirect address as the callback URL. With wildcard matching off, the two must match exactly. Do not use a # fragment: GitHub rejects those from February 1, 2027. If you reuse an app that had a single callback URL before August 3, 2026, wildcard matching is on, so turn it off if you do not need it.",
+      "doneWhen": "The app has its own settings page, is set to private, and shows your callback URL.",
+      "claimIds": ["github-24", "github-10", "github-13", "github-14", "github-33"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": null, "kind": "copy_secret",
+      "title": "Copy the app's client ID and client secret",
+      "detail": "Take both from the app you registered and keep the secret in your secret store. If your code created the app from a manifest instead, GitHub returns the credentials to your code. In that case all three steps of the manifest flow must finish within one hour.",
+      "doneWhen": "The client ID and client secret are saved in your secret store.",
+      "claimIds": ["github-25"]
+    },
+    {
+      "audience": "me", "carriesOver": true, "variant": null, "kind": "write_code",
+      "title": "Handle expiring tokens",
+      "detail": "A user access token that expires does so after eight hours, and its refresh token after six months. Apps registered from January 5, 2027 get only expiring user tokens. Make sure your code or auth layer refreshes them. If the refresh token expires before you use it, send the user through the sign-in flow again.",
+      "doneWhen": "A connection still works after its first access token has expired.",
+      "claimIds": ["github-t1", "github-15", "github-t2"]
+    },
+    {
+      "audience": "me", "carriesOver": false, "variant": null, "kind": "console_form",
+      "title": "Install the private app on your own account",
+      "detail": "Open the app's installation link and install it on the account that owns the app. Choose the repositories it may reach. Do this before you connect, because Composio does not provide the installation link during its flow.",
+      "doneWhen": "The app is listed as installed on your account.",
+      "claimIds": ["github-10", "github-27", "github-1"]
+    },
+    {
+      "audience": "me", "carriesOver": false, "variant": null, "kind": "test_connection",
+      "title": "Connect your own GitHub account",
+      "detail": "Authorize the app with your own account and read one repository you gave it. If an organization owns the private app, only members of that organization can authorize it.",
+      "doneWhen": "Your account is connected and your agent can read one of your repositories.",
+      "claimIds": ["github-p2", "github-10"]
+    },
+    {
+      "audience": "pilot", "carriesOver": true, "variant": null, "kind": "choose_irreversible",
+      "title": "Make the GitHub App public",
+      "detail": "Set the app to public in its settings. Any GitHub user can then install it and authorize it. You cannot make it private again while other accounts have it installed, so check the app's owner and permissions first.",
+      "doneWhen": "The app's settings show it as public.",
+      "claimIds": ["github-p1", "github-10", "github-11"]
+    },
+    {
+      "audience": "pilot", "carriesOver": true, "variant": null, "kind": "write_code",
+      "title": "Show customers the installation link before they connect",
+      "detail": "With your own GitHub App, Composio does not provide the installation link during the connection flow. Put the link in your product and ask users to install the app first. The connect button comes second.",
+      "doneWhen": "Your product shows the installation link before the connect button.",
+      "claimIds": ["github-27"]
+    },
+    {
+      "audience": "pilot", "carriesOver": true, "variant": null, "kind": "customer_admin",
+      "title": "Ask the customer's organization owner to approve the app",
+      "detail": "Organizations may block GitHub Apps until they approve them. If your app asks for organization permissions, the organization owner must approve it. Some organizations also stop members from requesting apps, so contact the owner directly. Skip this step for a customer who connects only a personal account.",
+      "doneWhen": "The app is installed on the customer's organization.",
+      "claimIds": ["github-29", "github-9", "github-8"]
+    },
+    {
+      "audience": "pilot", "carriesOver": false, "variant": null, "kind": "test_connection",
+      "title": "Connect one outside customer's GitHub account",
+      "detail": "Have a pilot customer install the public app, authorize it, and let your agent read one repository. If their organization uses or enforces SSO, they need an active SSO session while they authorize.",
+      "doneWhen": "The customer's account is connected and your agent can read one of their repositories.",
+      "claimIds": ["github-p1", "github-21"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": null, "kind": "write_code",
+      "title": "Tell blocked users what to do",
+      "detail": "Show a clear message when a connection fails. If the organization blocks the app, tell the user to ask an organization admin to approve it. If the organization turned off app requests, members cannot ask through GitHub, so give them text to send to an owner. If the organization uses SSO, tell the user to start an SSO session and authorize again.",
+      "doneWhen": "Your product shows a message for a blocked organization and one for a missing SSO session.",
+      "claimIds": ["github-29", "github-8", "github-21"]
+    },
+    {
+      "audience": "everyone", "carriesOver": true, "variant": null, "kind": "test_connection",
+      "title": "Connect a new customer's account through your live product",
+      "detail": "Have a customer who has never used the app install it from your product and authorize it. Any GitHub user can install and authorize a public GitHub App.",
+      "doneWhen": "The new customer's account is connected and your agent can read one of their repositories.",
+      "claimIds": ["github-p1"]
+    }
+  ],
+  "blockers": [
+    {"symptom": "Members of a customer organization cannot even ask for your app.", "errorText": null, "cause": "The organization turned off app access requests for members and outside collaborators.", "fix": "Contact an organization owner directly and ask them to approve the app.", "claimIds": ["github-8"], "cost": "weeks"},
+    {"symptom": "A user from a customer organization cannot connect.", "errorText": null, "cause": "The organization blocks GitHub Apps until it approves them, or the app asks for organization permissions that the owner must approve.", "fix": "Tell the user to ask an organization admin to approve the app.", "claimIds": ["github-29", "github-9"], "cost": "weeks"},
+    {"symptom": "New features do not work for customers who installed the app earlier.", "errorText": null, "cause": "You added repository or organization permissions, and each account with the app installed must approve them.", "fix": "Ask each account to approve the new permissions. Settle permissions before launch.", "claimIds": ["github-19"], "cost": "hours"},
+    {"symptom": "An outside user cannot install the app.", "errorText": null, "cause": "The app is private, so it can be installed only on the account that owns it.", "fix": "Set the app to public.", "claimIds": ["github-10", "github-p1"], "cost": "minutes"},
+    {"symptom": "A user connects through Composio but has not installed the app.", "errorText": null, "cause": "Composio does not provide the GitHub App installation link during this flow.", "fix": "Give the user the installation link before they connect.", "claimIds": ["github-27"], "cost": "minutes"},
+    {"symptom": "The connection works, but one organization's data is missing.", "errorText": null, "cause": "The organization uses or enforces SSO, and the user had no active SSO session while authorizing.", "fix": "Have the user start an SSO session and authorize the app again.", "claimIds": ["github-21"], "cost": "minutes"},
+    {"symptom": "GitHub refuses the redirect address before sign-in.", "errorText": "Be careful! The redirect_uri is not associated with this application.", "cause": "The address you sent is not a registered callback URL. With wildcard matching off, it must match exactly.", "fix": "Register the exact address as a callback URL in the app's settings.", "claimIds": ["try-2", "github-13"], "cost": "minutes"},
+    {"symptom": "GitHub rejects sign-in requests from February 1, 2027.", "errorText": null, "cause": "The redirect address contains a URL fragment, the part after a # sign.", "fix": "Use a redirect address without a fragment.", "claimIds": ["github-14"], "cost": "minutes"},
+    {"symptom": "A connection that sat unused stops working.", "errorText": null, "cause": "The refresh token expires after six months.", "fix": "Send the user through the web sign-in flow or the device flow again.", "claimIds": ["github-t1", "github-t2"], "cost": "minutes"}
+  ],
+  "cannotUndo": [
+    {"text": "A public GitHub App cannot be made private again while other accounts have it installed.", "claimIds": ["github-11"]},
+    {"text": "If you add repository or organization permissions later, every account with the app installed must approve them.", "claimIds": ["github-19"]}
+  ],
+  "aiRules": []
+}}

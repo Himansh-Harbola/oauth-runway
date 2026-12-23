@@ -1,0 +1,550 @@
+{
+ "producer": "claude-opus-5-6",
+ "value": {
+  "steps": [
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "account_signup",
+    "title": "Sign in to the Shopify organization that owns your store",
+    "detail": "Open the Dev Dashboard with the organization your store belongs to. The app and the store must be in the same Shopify organization. The client credentials grant does not work for any other store.",
+    "doneWhen": "The Dev Dashboard shows the organization that owns your store.",
+    "claimIds": [
+     "shopify-p1",
+     "shopify-6"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Create an app for your own store in the Dev Dashboard",
+    "detail": "Create the app in the Dev Dashboard. You can no longer create custom apps in the Shopify admin. A coding agent can also create it with the Shopify CLI. Composio has no managed Shopify app, so you need your own. Choose only the scopes you use. This app has no redirect flow, so it needs no redirect address. It has no distribution choice either, so it cannot serve customers later.",
+    "doneWhen": "The app appears in the Dev Dashboard with your scopes saved.",
+    "claimIds": [
+     "shopify-6",
+     "shopify-26",
+     "shopify-28",
+     "shopify-7",
+     "shopify-5"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Enable protected customer data for your own app",
+    "detail": "Do this if your product reads customer data. New custom apps, including apps for your own stores, no longer get this access automatically. You enable it across two levels in the Dev Dashboard. The scope alone is not enough: customer queries return null until you finish. Order scopes cover only orders from the last 60 days. For older orders, add read_all_orders.",
+    "doneWhen": "The Dev Dashboard shows protected customer data access as enabled.",
+    "claimIds": [
+     "shopify-31",
+     "shopify-15",
+     "shopify-16"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "copy_secret",
+    "title": "Copy the client ID and secret of your own app",
+    "detail": "Copy both values from the app in the Dev Dashboard and store them in a secret manager. Your app exchanges them for a token. They work only for stores in your own organization, so do not use them for customers.",
+    "doneWhen": "Both values are saved in your secret manager.",
+    "claimIds": [
+     "shopify-7",
+     "shopify-p1"
+    ]
+   },
+   {
+    "audience": "me",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "test_connection",
+    "title": "Connect your own store",
+    "detail": "Install the app on your store. Exchange the client ID and secret for a token, then make one real call. The token is valid for 24 hours. To renew it, send the same request again. If a merchant organization owns the app, Shopify pauses its API access after 180 days of no activity.",
+    "doneWhen": "Your product reads one real record from your own store.",
+    "claimIds": [
+     "shopify-7",
+     "shopify-t4",
+     "shopify-32"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": true,
+    "variant": null,
+    "kind": "account_signup",
+    "title": "Sign up for a Shopify Partner organization",
+    "detail": "Apps for other people's stores need a distribution method. That choice appears only for apps in a Partner organization. An app created in your store's own organization does not have it. Keep the organization in Good standing. From early January 2027 you need that to choose a distribution method, create custom install links or submit to the App Store.",
+    "doneWhen": "You can open the Dev Dashboard in your Partner organization.",
+    "claimIds": [
+     "shopify-5",
+     "shopify-30"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Create a custom app for one customer in the Partner organization",
+    "detail": "Create a new app in the Dev Dashboard, inside the Partner organization. A coding agent can also create it with the Shopify CLI. Composio has no managed Shopify app, so you need your own. Enter your redirect address in the Dev Dashboard or the app's TOML file. The redirect URI you send must match it exactly. Choose only the scopes you use, because merchants must approve any scopes you add later.",
+    "doneWhen": "The app appears in the Partner organization with its redirect address and scopes saved.",
+    "claimIds": [
+     "shopify-6",
+     "shopify-26",
+     "shopify-28",
+     "shopify-17",
+     "shopify-25"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "choose_irreversible",
+    "title": "Choose Custom distribution for this app",
+    "detail": "Select Custom distribution. You cannot change it later. The app can be installed only on a single store, on stores in the same Plus organization, or on development stores. Another unrelated customer needs another custom app. App Store registration is not required if you only build custom apps for a single merchant. From early January 2027 your Partner organization must have Good standing to make this choice.",
+    "doneWhen": "The app shows Custom as its distribution method.",
+    "claimIds": [
+     "shopify-1",
+     "shopify-2",
+     "shopify-36",
+     "shopify-30"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Set an IP allowlist for the custom app",
+    "detail": "A custom app created after November 20, 2026 must have an IP allowlist before you can install it on a store outside your organization. From January 1, 2027 this covers every custom app, whenever it was created. List every address that will call Shopify for your product. Calls from any other address fail with a 403 once enforcement is on.",
+    "doneWhen": "The app's settings show your saved addresses.",
+    "claimIds": [
+     "shopify-29",
+     "shopify-8",
+     "shopify-10"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Request protected customer data for the custom app",
+    "detail": "Do this if your product reads customer data. Request both levels in the Dev Dashboard. Shopify grants them right away for custom apps, without a review. Until then, customer queries return null even if you have the scope. Order scopes cover only orders from the last 60 days. For older orders, add read_all_orders.",
+    "doneWhen": "The Dev Dashboard shows access to the levels you asked for.",
+    "claimIds": [
+     "shopify-14",
+     "shopify-37",
+     "shopify-15",
+     "shopify-16"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "copy_secret",
+    "title": "Copy the client ID and secret of the custom app",
+    "detail": "Copy both values from this custom app in the Dev Dashboard and store them in a secret manager. Do not reuse the values from the app for your own store. Those work only inside your own organization.",
+    "doneWhen": "The custom app's two values are saved in your secret manager.",
+    "claimIds": [
+     "shopify-28",
+     "shopify-p1"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "write_code",
+    "title": "Renew expiring tokens for the custom app",
+    "detail": "Apps created on or after December 1, 2026 must use offline tokens that expire. The access token lasts 1 hour, and your app renews it with a refresh token. Refresh each store at least once before the refresh token's 90-day expiry. If you miss it, the merchant must open your app again.",
+    "doneWhen": "A test run renews a token without anyone signing in again.",
+    "claimIds": [
+     "shopify-11",
+     "shopify-t3",
+     "shopify-12"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "customer_admin",
+    "title": "Send the install link to the store owner",
+    "detail": "Generate an install link for the custom app and send it to the store owner. The owner installs the app and approves its scopes. Set the IP allowlist first, or the install on a store outside your organization will not work.",
+    "doneWhen": "The store owner says the app is installed.",
+    "claimIds": [
+     "shopify-p2",
+     "shopify-29"
+    ]
+   },
+   {
+    "audience": "pilot",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "test_connection",
+    "title": "Make one real call to the customer's store",
+    "detail": "Use the connection from the store owner's install to read one real record. Send the call from an address on your IP allowlist. If you need customer data, include one customer query, since it returns null when access is missing.",
+    "doneWhen": "Your product shows one real record from the customer's store.",
+    "claimIds": [
+     "shopify-p2",
+     "shopify-10",
+     "shopify-15"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Create a separate app for public distribution",
+    "detail": "Create a new app in the Dev Dashboard, inside your Partner organization. A custom app cannot be switched to public. A coding agent can create it with the Shopify CLI. Composio has no managed Shopify app, so you need your own. Enter your redirect address in the Dev Dashboard or the app's TOML file. The redirect URI you send must match it exactly. Choose your scopes with care, because merchants must approve any you add later.",
+    "doneWhen": "The new app appears in the Partner organization with its redirect address and scopes saved.",
+    "claimIds": [
+     "shopify-1",
+     "shopify-5",
+     "shopify-26",
+     "shopify-28",
+     "shopify-17",
+     "shopify-25"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "choose_irreversible",
+    "title": "Choose Public distribution for this app",
+    "detail": "Select Public distribution. You cannot change it later. An app for multiple merchants has to be published through the Shopify App Store. Public apps can be listed or unlisted, and both go through app review. From early January 2027 your Partner organization must have Good standing to make this choice.",
+    "doneWhen": "The app shows Public as its distribution method.",
+    "claimIds": [
+     "shopify-1",
+     "shopify-3",
+     "shopify-p4",
+     "shopify-30"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "payment",
+    "title": "Pay the $19 USD App Store registration fee",
+    "detail": "Register your Partner account with the Shopify App Store. The fee is $19 USD, paid one time per Partner account.",
+    "doneWhen": "Your Partner account shows as registered with the App Store.",
+    "claimIds": [
+     "shopify-4"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Set and enforce an IP allowlist for the public app",
+    "detail": "Public apps must configure and enforce an IP allowlist in the Dev Dashboard. List every address that will call Shopify for your product. Calls from any other address fail with a 403. On January 15, 2027 Shopify uninstalls public apps without an allowlist from all stores and removes them from the App Store permanently.",
+    "doneWhen": "The Dev Dashboard shows the allowlist as enforced, and a call from your server succeeds.",
+    "claimIds": [
+     "shopify-9",
+     "shopify-10",
+     "shopify-35"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "copy_secret",
+    "title": "Copy the client ID and secret of the public app",
+    "detail": "Copy both values from the public app in the Dev Dashboard and store them in a secret manager. Do not reuse the values from a custom app or from the app for your own store.",
+    "doneWhen": "The public app's two values are saved in your secret manager.",
+    "claimIds": [
+     "shopify-28"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "write_code",
+    "title": "Build the public app to App Store rules",
+    "detail": "Use only the GraphQL Admin API. This applies to all new public apps. Do not ask the merchant to type a myshopify.com URL or shop domain during install or setup. Check any hosted connect form for such a field. Use expiring offline tokens. The access token lasts 1 hour. Refresh each store at least once before the refresh token's 90-day expiry.",
+    "doneWhen": "A merchant can install and set up the app without typing a shop domain, and tokens renew on their own.",
+    "claimIds": [
+     "shopify-34",
+     "shopify-18",
+     "shopify-11",
+     "shopify-t3",
+     "shopify-12"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "write_code",
+    "title": "Take merchant payments through Shopify",
+    "detail": "Do this if you charge merchants for the app. Apps that bill outside Shopify cannot be distributed through the App Store, unless Shopify has told you otherwise. Remove any outside checkout from the install and upgrade screens.",
+    "doneWhen": "A test upgrade goes through Shopify billing.",
+    "claimIds": [
+     "shopify-23"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "console_form",
+    "title": "Request protected customer data before you submit",
+    "detail": "Do this if your product reads customer data. A public app needs a review to get level 1 or level 2 protected customer data. You cannot apply while the app is under App Store review, so send this request first. Without access, customer queries return null. Order scopes cover only orders from the last 60 days. For older orders, add read_all_orders.",
+    "doneWhen": "The request for each level you need has been sent.",
+    "claimIds": [
+     "shopify-13",
+     "shopify-38",
+     "shopify-15",
+     "shopify-16"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "write_code",
+    "title": "Check the app against the App Store requirements",
+    "detail": "Have an AI agent read the App Store requirements and inspect your project. It returns a report of items that likely pass, likely fail or need review. Fix every likely failure before you submit.",
+    "doneWhen": "The report lists no likely failures.",
+    "claimIds": [
+     "shopify-27"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "submit_review",
+    "title": "Submit the public app for App Store review",
+    "detail": "An organization can have only one new app in review at a time. If you already have published apps, each needs 10 or more installs from active stores on paid plans. From early January 2027 your Partner organization also needs Good standing to submit. Send it once and do not resubmit while you wait.",
+    "doneWhen": "The Dev Dashboard shows the app as submitted.",
+    "claimIds": [
+     "shopify-20",
+     "shopify-33",
+     "shopify-30",
+     "shopify-40"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "provider_review",
+    "title": "Wait for the App Store review and answer the reviewer",
+    "detail": "The app must first meet the core requirements. Then Shopify assigns a reviewer, who starts the review. Shopify staff have said on their forum that reviews were taking longer than usual. One developer reported 1 month before the first look. Fix what the reviewer raises. When the app is approved, Shopify sends an email, moves it to Published and shows it on the App Store.",
+    "doneWhen": "An email from Shopify confirms that the app is Published.",
+    "claimIds": [
+     "shopify-19",
+     "shopify-21",
+     "shopify-39",
+     "shopify-p3"
+    ]
+   },
+   {
+    "audience": "everyone",
+    "carriesOver": false,
+    "variant": null,
+    "kind": "test_connection",
+    "title": "Connect a new merchant through the published app",
+    "detail": "Have a merchant install the app from the Shopify App Store and approve its scopes. Then make one real call to their store from an address on your IP allowlist.",
+    "doneWhen": "Your product shows one real record from the merchant's store.",
+    "claimIds": [
+     "shopify-p3",
+     "shopify-10"
+    ]
+   }
+  ],
+  "blockers": [
+   {
+    "symptom": "Your custom app cannot be installed on a second, unrelated store.",
+    "errorText": null,
+    "cause": "Custom distribution reaches only a single store, stores in the same Plus organization, or development stores. It cannot be changed to public.",
+    "fix": "Create a new app and choose Public distribution. For a pilot, create one custom app for each unrelated customer.",
+    "claimIds": [
+     "shopify-2",
+     "shopify-1"
+    ],
+    "cost": "dead_end"
+   },
+   {
+    "symptom": "Your app goes to the back of the review queue.",
+    "errorText": null,
+    "cause": "The app was resubmitted while it was waiting. Shopify staff say this moves it to the back of the queue.",
+    "fix": "Submit once and wait. Check the app against the App Store requirements before you send it.",
+    "claimIds": [
+     "shopify-40",
+     "shopify-27"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "The app breaks a review rule because setup asks for the shop domain.",
+    "errorText": null,
+    "cause": "An App Store app must not ask for a myshopify.com URL or shop domain during install or setup.",
+    "fix": "Remove that field from your setup and from any hosted connect form before you submit.",
+    "claimIds": [
+     "shopify-18"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "The App Store does not accept your app because of how it charges.",
+    "errorText": null,
+    "cause": "The app bills merchants outside Shopify.",
+    "fix": "Move all charges to Shopify billing before you submit, unless Shopify has told you otherwise.",
+    "claimIds": [
+     "shopify-23"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "You find out during App Store review that you need customer data and cannot apply for it.",
+    "errorText": null,
+    "cause": "Applying for protected customer data is not possible while the app is under review.",
+    "fix": "Send the protected customer data request before you submit the app.",
+    "claimIds": [
+     "shopify-38",
+     "shopify-13"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "You cannot submit a new public app.",
+    "errorText": null,
+    "cause": "Another new app is already in review, or one of your published apps has too few installs.",
+    "fix": "Wait for the other review to end. Bring each published app to 10 or more installs from active stores on paid plans.",
+    "claimIds": [
+     "shopify-20",
+     "shopify-33"
+    ],
+    "cost": "weeks"
+   },
+   {
+    "symptom": "The app has no distribution choice.",
+    "errorText": null,
+    "cause": "The app was created in your store's organization, not in a Partner organization.",
+    "fix": "Create the app again in a Partner organization and copy its new client ID and secret.",
+    "claimIds": [
+     "shopify-5"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "API calls fail with a 403.",
+    "errorText": null,
+    "cause": "The call came from an address outside your IP allowlist, or Shopify could not confirm the address.",
+    "fix": "Add every address that calls Shopify for your product to the allowlist.",
+    "claimIds": [
+     "shopify-10"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "The client ID and secret do not get a token for a customer's store.",
+    "errorText": null,
+    "cause": "The client credentials grant works only when the app and the store are in the same Shopify organization.",
+    "fix": "Use an app with Custom or Public distribution for customer stores, and have the store owner install it.",
+    "claimIds": [
+     "shopify-p1",
+     "shopify-p2"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "A store stops working and the merchant has to open your app again.",
+    "errorText": null,
+    "cause": "The refresh token passed its 90-day expiry without being used.",
+    "fix": "Run a scheduled job that refreshes every store well before 90 days.",
+    "claimIds": [
+     "shopify-12"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "Older orders are missing.",
+    "errorText": null,
+    "cause": "The read_orders and write_orders scopes cover only orders from the last 60 days.",
+    "fix": "Add read_all_orders if you need older orders. Stores that already installed the app must approve the new scope.",
+    "claimIds": [
+     "shopify-16",
+     "shopify-25"
+    ],
+    "cost": "hours"
+   },
+   {
+    "symptom": "Customer queries return null although the app has the right scope.",
+    "errorText": "This app is not approved to access the Customer object.",
+    "cause": "The app does not have protected customer data access.",
+    "fix": "Request access in the Dev Dashboard. Custom apps get it right away. Public apps need a review first.",
+    "claimIds": [
+     "shopify-15",
+     "shopify-14",
+     "shopify-13"
+    ],
+    "cost": "minutes"
+   },
+   {
+    "symptom": "Calls to your own store fail after a long quiet period.",
+    "errorText": null,
+    "cause": "Shopify pauses API access for custom apps owned by a merchant organization after 180 days of no activity.",
+    "fix": "Reactivate the app in the Dev Dashboard.",
+    "claimIds": [
+     "shopify-32"
+    ],
+    "cost": "minutes"
+   },
+   {
+    "symptom": "The merchant's sign-in fails at the redirect.",
+    "errorText": null,
+    "cause": "The redirect URI does not exactly match one saved for the app.",
+    "fix": "Copy the exact address into the Dev Dashboard or the app's TOML file.",
+    "claimIds": [
+     "shopify-17"
+    ],
+    "cost": "minutes"
+   }
+  ],
+  "cannotUndo": [
+   {
+    "text": "You cannot change the distribution method, Public or Custom, after you select it.",
+    "claimIds": [
+     "shopify-1"
+    ]
+   },
+   {
+    "text": "On January 15, 2027 Shopify uninstalls public apps without an IP allowlist from all stores and permanently removes them from the App Store.",
+    "claimIds": [
+     "shopify-35"
+    ]
+   },
+   {
+    "text": "Scopes you add later do not apply to stores that already installed the app. Each merchant must approve them.",
+    "claimIds": [
+     "shopify-25"
+    ]
+   }
+  ],
+  "aiRules": [
+   {
+    "text": "Do not use Shopify API data or merchant data to train, fine-tune or improve AI models, including large language models. The exception is written consent from Shopify or, for its own data, the merchant.",
+    "claimIds": [
+     "shopify-24"
+    ]
+   }
+  ]
+ }
+}

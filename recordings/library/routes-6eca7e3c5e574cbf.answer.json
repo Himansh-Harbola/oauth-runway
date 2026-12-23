@@ -1,0 +1,53 @@
+{"producer":"claude-opus-5-6","value":{
+"outcome":"own_app",
+"outcomeClaimIds":["spotify-1","spotify-5","spotify-p1"],
+"fork":null,
+"routes":[
+{"audience":"me","variant":null,"providerName":"Personal tier","exists":"yes","creation":"needs_paid_plan","review":"not_needed","limitKind":"none",
+"gates":[{"kind":"plan","claimIds":["spotify-2"]}],
+"summary":"You can create an app in the Dashboard and connect your own account without approval. You need Spotify Premium, and use must be personal and non-commercial.",
+"summaryClaimIds":["spotify-1","spotify-2","spotify-3","spotify-4"],
+"accessClaimIds":["spotify-3"],
+"eligibilityClaimIds":["spotify-32"],
+"limitClaimIds":["spotify-4","spotify-7"],
+"reviewClaimIds":[],
+"costClaimIds":["spotify-2"],
+"waitStageClaimIds":[],
+"workItems":["create_account","create_app_console","redirect_and_scopes","first_connection"]},
+{"audience":"pilot","variant":null,"providerName":"Personal tier","exists":"yes","creation":"needs_paid_plan","review":"needed_above_cap","limitKind":"users",
+"gates":[{"kind":"plan","claimIds":["spotify-2"]}],
+"summary":"You can add up to five other Spotify users by hand without approval. The tier is for personal, non-commercial use only, so a commercial pilot needs the Business tier.",
+"summaryClaimIds":["spotify-3","spotify-4","spotify-8"],
+"accessClaimIds":["spotify-3"],
+"eligibilityClaimIds":["spotify-32"],
+"limitClaimIds":["spotify-3","spotify-4","spotify-7"],
+"reviewClaimIds":["spotify-8"],
+"costClaimIds":["spotify-2"],
+"waitStageClaimIds":[],
+"workItems":["pilot_installs"]},
+{"audience":"everyone","variant":null,"providerName":"Business tier","exists":"yes","creation":"company_or_partner_only","review":"needed_before_outside_users","limitKind":"users",
+"gates":[],
+"summary":"You need a registered business, business verification and approval of your integration. Even then, you may not feed Spotify content into an AI model, and apps that stream Spotify audio may not be commercial.",
+"summaryClaimIds":["spotify-8","spotify-12","spotify-23","spotify-24"],
+"accessClaimIds":[],
+"eligibilityClaimIds":["spotify-10","spotify-8","spotify-9","spotify-24","spotify-32"],
+"limitClaimIds":["spotify-29","spotify-4","spotify-3"],
+"reviewClaimIds":["spotify-8","spotify-p1","spotify-12","spotify-13","spotify-29","spotify-18"],
+"costClaimIds":[],
+"waitStageClaimIds":["spotify-15"],
+"workItems":["partner_application","reviewer_questions","promote_to_production"]}
+],
+"otherRoutes":[{"text":"Extended Quota Access is the old scheme. Pending applications for it do not carry over, so you must apply again for the Business tier.","claimIds":["spotify-16"]}],
+"startEarly":[
+{"text":"Have a registered company or organization and a public product before you apply for the Business tier.","claimIds":["spotify-10"],"audience":"everyone"},
+{"text":"If you are a sole trader, start registering a company. Spotify is still reviewing whether sole traders can apply.","claimIds":["spotify-11","spotify-8"],"audience":"everyone"}
+],
+"clockNotes":[
+{"text":"Spotify sets no review time for the Business tier.","claimIds":["spotify-14"],"audience":"everyone"},
+{"text":"Spotify promises neither a processing time nor approval.","claimIds":["spotify-15"],"audience":"everyone"},
+{"text":"Your app stays on its current tier during the review, so Personal limits still apply until approval.","claimIds":["spotify-29"],"audience":"everyone"},
+{"text":"If business verification fails, you must correct the details and apply again. Spotify says it emails you which part failed.","claimIds":["spotify-28"],"audience":"everyone"},
+{"text":"One applicant reported repeated rejections because Spotify could not verify the business, with no reason given.","claimIds":["spotify-17"],"audience":"everyone"}
+],
+"conflicts":[]
+}}

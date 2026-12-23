@@ -1,0 +1,2088 @@
+{
+ "id": "spotify",
+ "slug": "spotify",
+ "version": 1,
+ "status": "library",
+ "producer": "claude-opus-5-6",
+ "createdAt": "2026-12-23T00:00:00.000Z",
+ "quotesMatchedAt": "2026-12-23",
+ "challengedBy": "claude-fable-5-2 and claude-opus-5-6, each on the other's facts",
+ "personReadAt": null,
+ "outcome": "own_app",
+ "outcomeBasis": "catalog",
+ "outcomeClaimIds": [],
+ "app": {
+  "name": "Spotify",
+  "site": "spotify.com",
+  "identity": "library",
+  "officialSites": [
+   {
+    "site": "spotify.com",
+    "signals": [
+     "library"
+    ]
+   }
+  ],
+  "composio": {
+   "page": "spotify",
+   "auth": [
+    "OAUTH2"
+   ],
+   "managed": false,
+   "guideUrl": null,
+   "mcpTwin": null
+  },
+  "oauth": {
+   "authorizeUrl": "https://accounts.spotify.com/authorize",
+   "tokenUrl": "https://accounts.spotify.com/api/token",
+   "pkce": [],
+   "registers": false
+  },
+  "console": {
+   "url": "https://developer.spotify.com/dashboard",
+   "seenOn": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps"
+  }
+ },
+ "claims": [
+  {
+   "question": "create_app",
+   "audience": "all",
+   "appliesTo": "Any Spotify developer account",
+   "product": null,
+   "statement": "You register the app in the Developer Dashboard. A developer account can hold up to 25 apps.",
+   "quote": "You can create up to 25 apps per developer account. To create an app, go to your Dashboard and click Create app to open the following form:",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-1",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+   "pageTitle": "Apps | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:58:08.110Z",
+   "pageHash": "1d0f23f0d1aa92ef",
+   "context": "id and client secret. the app provides, among other things, the client id that every authorization flow uses, and the client secret that the authorization code and client credentials flows also need. you can create up to 25 apps per developer account. to create an app, go to your dashboard and click create app to open the following form: fill in the form: enter an app name and app description. users see both when they authorize your app. add at least one redirect uri. accept the developer terms of service and design guidelines. click",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "all",
+   "appliesTo": "Owner of a Personal app; users who sign in. The Business docs do not repeat the owner rule",
+   "product": null,
+   "statement": "On a Personal app, the owner must have Spotify Premium or every API call fails with 403. Users who sign in do not need Premium, except to control playback.",
+   "quote": "The app owner needs Spotify Premium, or every request returns 403. Users who sign in don't need Premium, except to control playback.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-2",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/tutorials/building-with-ai.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/tutorials/building-with-ai.md",
+   "pageTitle": "# Build with Agents",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:19.227Z",
+   "pageHash": "849c63ec13c719fb",
+   "context": "limits. if the developer needs commercial use or a wider audience, point them to https://developer.spotify.com/business/apply and keep using the app's current tier while the application is pending. - the app owner needs spotify premium, or every request returns 403. users who sign in don't need premium, except to control playback. - for user data, use authorization code with pkce, or authorization code if there's a secure backend. use client credentials only for public data. - redirect uris must use https, except loopback addr",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "pilot",
+   "appliesTo": "Personal tier apps",
+   "product": null,
+   "statement": "Until approval, only the owner and up to five other Spotify users that you add by hand can use the app.",
+   "quote": "The app owner and up to five other Spotify users you add in User Management.",
+   "quantity": {
+    "min": null,
+    "max": 5,
+    "unit": "user",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": "before_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-3",
+   "url": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers",
+   "pageTitle": "Access tiers | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.956Z",
+   "pageHash": "7a6ab3448a197a7d",
+   "context": "ness what you can build build for yourself. add spotify to a personal, non-commercial project. ship it in your product. add spotify features to a product you offer to your users. who can use your app the app owner and up to five other spotify users you add in user management. all spotify users. what you need the app owner needs spotify premium. a registered business, business verification, and approval for your integration. request limits account-level quotas shared acros",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "all",
+   "appliesTo": "New apps (Personal tier)",
+   "product": null,
+   "statement": "A Personal tier app may only be used for personal, non-commercial purposes.",
+   "quote": "your app is on the Personal tier, which is for personal, non-commercial use.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-4",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+   "pageTitle": "Apps | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:58:08.110Z",
+   "pageHash": "1d0f23f0d1aa92ef",
+   "context": "different elements: metrics: daily and monthly active users and number of users per country. the metrics are initially empty. user management: the spotify users who can access your app. web api tier: your app is on the personal tier, which is for personal, non-commercial use. a personal app can have up to five allowlisted users. app details, under basic information: your app's settings. client id: the unique identifier of your app. client secret: used to authenticate your",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "pilot",
+   "appliesTo": "Users not on a Personal app allowlist",
+   "product": null,
+   "statement": "Sign-in succeeds even for people you have not added; only the later API call fails. A working login does not prove access.",
+   "quote": "The allowlist is checked every time your app calls the Web API with a user's access token, not when the user authorizes your app",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-5",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/user-management.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/user-management.md",
+   "pageTitle": "# User Management",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:56.300Z",
+   "pageHash": "4c54680d640cb1af",
+   "context": "n't need to add yourself, and you don't count toward the limit. - up to 5 other users can be added on the user management page. nobody is added automatically. what happens when your app calls the api the allowlist is checked every time your app calls the web api with a user's access token, not when the user authorizes your app: 1. the user authorizes your app through the oauth authorization flow. this works whether or not they're on the allowlist. 2. your app calls the web api with the user's access token. 3. if the user i",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "pilot",
+   "appliesTo": "Users not on a Personal app allowlist",
+   "product": null,
+   "statement": "The 403 text \"the user may not be registered\" means the person is not on your app allowlist.",
+   "quote": "HTTP/1.1 403 Forbidden Check settings on https://developer.spotify.com/dashboard, the user may not be registered.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-6",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/user-management.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/user-management.md",
+   "pageTitle": "# User Management",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:56.300Z",
+   "pageHash": "4c54680d640cb1af",
+   "context": "e scopes the user granted, the endpoints your app's tier can use, and spotify premium for playback control. 4. if the user isn't on the allowlist: the request returns 403 forbidden with this message: http/1.1 403 forbidden check settings on https://developer.spotify.com/dashboard, the user may not be registered. note: authorizing your app successfully doesn't mean the user is allowlisted. only the result of a real api request can confirm that. how to manage users access the user management tab the user manag",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "all",
+   "appliesTo": "Personal apps of one developer account",
+   "product": null,
+   "statement": "Creating more apps does not give you more quota: Personal apps under the same developer account share it.",
+   "quote": "Personal apps are subject to a quota system that limits the total number of requests made across all apps belonging to a single developer account.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-7",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal",
+   "pageTitle": "Quotas & Rate Limits | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:58:08.161Z",
+   "pageHash": "b884c7364e500987",
+   "context": "rate limits restrict your app's requests, and how to handle each error. on this page quota system rate limits distinguishing quota errors from rate limit errors handling the limit errors quota system personal apps are subject to a quota system that limits the total number of requests made across all apps belonging to a single developer account. how the quota system works endpoints are grouped into quota buckets. requests to endpoints in the same bucket count toward a shared limit. the specific bucket groupings and their limits are not publi",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_trigger",
+   "audience": "everyone",
+   "appliesTo": "Apps for users beyond the Personal allowlist",
+   "product": null,
+   "statement": "To serve all Spotify users you need the Business tier: a registered business, business verification, and approval of the integration.",
+   "quote": "A registered business, business verification, and approval for your integration.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-8",
+   "url": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers",
+   "pageTitle": "Access tiers | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.956Z",
+   "pageHash": "7a6ab3448a197a7d",
+   "context": "roduct you offer to your users. who can use your app the app owner and up to five other spotify users you add in user management. all spotify users. what you need the app owner needs spotify premium. a registered business, business verification, and approval for your integration. request limits account-level quotas shared across your personal apps, plus rate limits. rate limits apply, including endpoint-specific limits. personal api reference · quotas and rate limits · user m",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Business Tier applicants",
+   "product": null,
+   "statement": "The 250K monthly active user minimum is gone. Any registered business can apply.",
+   "quote": "have removed the 250K monthly active user requirement for Business Tier, so any registered business can now apply.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-12-08",
+   "speaker": null,
+   "id": "spotify-9",
+   "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+   "finalUrl": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+   "pageTitle": "Updates to Spotify for Developers | Spotify for Developers Skip to content",
+   "sourceKind": "official_blog",
+   "sourceDate": "2026-12-08",
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.632Z",
+   "pageHash": "16e5227f58d31314",
+   "context": " working script in an afternoon. your apps can serve up to 5 users. business: for businesses building public integrations that may reach a larger number of end users. we listened to the community and have removed the 250k monthly active user requirement for business tier, so any registered business can now apply. the business application process has been adjusted, so all applicants will now need to have their business undergo kyb verification as part of the application process. you can read more about the ful",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Who can apply for Business",
+   "product": null,
+   "statement": "Applicants must be a registered company or organization and have a public product.",
+   "quote": "Registered companies or organizations with a public product.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-10",
+   "url": "https://developer.spotify.com/business",
+   "finalUrl": "https://developer.spotify.com/business",
+   "pageTitle": "Business | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:54.133Z",
+   "pageHash": "1147a0c330ab784c",
+   "context": " you're welcome to apply again. faq quick answers before you apply. how do i know which scopes to request? see the scopes documentation. you can request more scopes later. who can apply for business? registered companies or organizations with a public product. what happens after i apply? we verify your business, then review your app against the developer terms and developer policy. do i keep my client id? yes. your client id stays the same when you move to",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Sole traders",
+   "product": null,
+   "statement": "Spotify has not decided whether sole traders can apply, so do not plan on it without a registered company.",
+   "quote": "Can sole traders apply? We’re reviewing this and will reply as soon as possible.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "updated 22 Dec (2026)",
+   "speaker": "unknown",
+   "id": "spotify-11",
+   "url": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "finalUrl": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "pageTitle": "Changes to Spotify for Developers: new tiers and updated Terms - Spotify Community",
+   "sourceKind": "official_forum",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:23.293Z",
+   "pageHash": "5087a80dc2a0f4af",
+   "context": " here. for questions about your own app, start a new thread in spotify for developers. the team will answer as quickly as they can. thanks for building with spotify. common questions (updated 22 dec) can sole traders apply? we're reviewing this and will reply as soon as possible. how long do business tier reviews take? there's no set review time. my business tier application was rejected. can i apply again? if specific details in your application couldn't be verified, we'll e",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Business applicants",
+   "product": null,
+   "statement": "Spotify verifies the business first, then reviews the app against its Developer Terms and Developer Policy.",
+   "quote": "We verify your business, then review your app against the Developer Terms and Developer Policy.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-12",
+   "url": "https://developer.spotify.com/business",
+   "finalUrl": "https://developer.spotify.com/business",
+   "pageTitle": "Business | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:54.133Z",
+   "pageHash": "1147a0c330ab784c",
+   "context": "copes to request? see the scopes documentation. you can request more scopes later. who can apply for business? registered companies or organizations with a public product. what happens after i apply? we verify your business, then review your app against the developer terms and developer policy. do i keep my client id? yes. your client id stays the same when you move to business. ready when you are ready to apply? one submission covers your business, your use case and your technical details.",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Business applicants",
+   "product": null,
+   "statement": "You must describe the integration and justify the permissions it needs, and you follow the review in the Dashboard.",
+   "quote": "provide your company details for verification, and describe your integration and the permissions it needs. You can follow the review in the Developer Dashboard.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-13",
+   "url": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers",
+   "pageTitle": "Access tiers | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.956Z",
+   "pageHash": "7a6ab3448a197a7d",
+   "context": "endpoint-specific limits. personal api reference · quotas and rate limits · user management business api reference · rate limits apply for business access select the app you want to move to business, provide your company details for verification, and describe your integration and the permissions it needs. you can follow the review in the developer dashboard. your app stays on its current tier while the application is under review. apply for business access footer get started personal business partner guidelines design accessibility legal community forum ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Business tier reviews",
+   "product": null,
+   "statement": "Spotify publishes no review time for the Business tier.",
+   "quote": "How long do Business tier reviews take? There’s no set review time.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "updated 22 Dec (2026)",
+   "speaker": "unknown",
+   "id": "spotify-14",
+   "url": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "finalUrl": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "pageTitle": "Changes to Spotify for Developers: new tiers and updated Terms - Spotify Community",
+   "sourceKind": "official_forum",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:23.293Z",
+   "pageHash": "5087a80dc2a0f4af",
+   "context": "pers. the team will answer as quickly as they can. thanks for building with spotify. common questions (updated 22 dec) can sole traders apply? we're reviewing this and will reply as soon as possible. how long do business tier reviews take? there's no set review time. my business tier application was rejected. can i apply again? if specific details in your application couldn't be verified, we'll email you to say which part of the verification failed, so you can co",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_time",
+   "audience": "everyone",
+   "appliesTo": "Applications for extended access",
+   "product": null,
+   "statement": "The Developer Policy gives no promise on processing time or on approval.",
+   "quote": "Spotify makes no guarantees or promises on processing times, or that such extended access request will be approved.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "Effective as of 7 January, 2027",
+   "speaker": null,
+   "id": "spotify-15",
+   "url": "https://developer.spotify.com/personal/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:23.350Z",
+   "pageHash": "a27ccd7491556a31",
+   "context": "ete all forms and applications as required by spotify. this criteria may change at any time in accordance with the developer terms. while we hope to process applications within reasonable timeframes, spotify makes no guarantees or promises on processing times, or that such extended access request will be approved. if spotify grants an additional quota: you must use the additional quota granted only for the use case that spotify reviewed and approved. if any of the information you provided to spotify changes, y",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Developers with a pending Extended Quota Access application",
+   "product": null,
+   "statement": "Applications made under the old Extended Quota Access scheme do not carry over. You must apply again for Business.",
+   "quote": "If you previously had a pending application for Extended Quota Access, you need to reapply for Business Tier.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-12-08",
+   "speaker": null,
+   "id": "spotify-16",
+   "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+   "finalUrl": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+   "pageTitle": "Updates to Spotify for Developers | Spotify for Developers Skip to content",
+   "sourceKind": "official_blog",
+   "sourceDate": "2026-12-08",
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.632Z",
+   "pageHash": "16e5227f58d31314",
+   "context": "how do i know which tier i fit into? you'll see which tier your app is in your dashboard. apps previously in development mode are now in the personal tier. extended quota access is now business tier. if you previously had a pending application for extended quota access, you need to reapply for business tier. new websitenew website our new website is organized by tier, so you can clearly see the resources relevant to you. api references, guides, and policies are all in one place, and the specs are more ma",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "everyone",
+   "appliesTo": "One US LLC applicant, December 2026",
+   "product": null,
+   "statement": "A developer with a registered US LLC reports repeated Business rejections because the business could not be verified. Posted before Spotify's FAQ promised an email naming the failed part.",
+   "quote": "both were rejected with \"We weren't able to verify your business,\" with no reason in the email or the Dashboard.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "December 2026",
+   "speaker": "unknown",
+   "id": "spotify-17",
+   "url": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "finalUrl": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "pageTitle": "Changes to Spotify for Developers: new tiers and updated Terms - Spotify Community",
+   "sourceKind": "official_forum",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:23.293Z",
+   "pageHash": "5087a80dc2a0f4af",
+   "context": "yb for us single-member llcs. my app (a free web app that combines a user's playlists into new ones) is run by a registered california llc with an ein. i applied for the business tier twice today and both were rejected with \"we weren't able to verify your business,\" with no reason in the email or the dashboard. the first time i entered the ein, the second time the secretary of state file number. name and address were entered exactly as on the state filing. the company's official address on its state filing ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Apps moving from Personal to Business",
+   "product": null,
+   "statement": "The client ID stays the same after approval, so you do not need a new app.",
+   "quote": "Yes. Your client ID stays the same when you move to Business.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-18",
+   "url": "https://developer.spotify.com/business",
+   "finalUrl": "https://developer.spotify.com/business",
+   "pageTitle": "Business | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:54.133Z",
+   "pageHash": "1147a0c330ab784c",
+   "context": "d companies or organizations with a public product. what happens after i apply? we verify your business, then review your app against the developer terms and developer policy. do i keep my client id? yes. your client id stays the same when you move to business. ready when you are ready to apply? one submission covers your business, your use case and your technical details. apply here more from spotify spotify technology the tools we use to build spotify, av",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "everyone",
+   "appliesTo": "Apps with approved extended access",
+   "product": null,
+   "statement": "Approval is not permanent: Spotify can revoke or downgrade access if your use stops matching the approved use case.",
+   "quote": "Spotify may revoke, suspend, or downgrade any previously approved extended access at any time if your SDA no longer meets the applicable eligibility or other criteria, if your use no longer aligns with the approved use case",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Effective as of 7 January, 2027",
+   "speaker": null,
+   "id": "spotify-19",
+   "url": "https://developer.spotify.com/personal/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:23.350Z",
+   "pageHash": "a27ccd7491556a31",
+   "context": " using the additional quota for a non-reviewed use case. please note that we review the applications on our platform from time to time. please ensure compliance with the developer terms at all times. spotify may revoke, suspend, or downgrade any previously approved extended access at any time if your sda no longer meets the applicable eligibility or other criteria, if your use no longer aligns with the approved use case, or if spotify determines that your sda no longer requires such extended access. limitations. certain access modes, tools, or features may be subject to additional eligibility requirements, user limi",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "redirect_rules",
+   "audience": "all",
+   "appliesTo": "Redirect URIs of any app",
+   "product": null,
+   "statement": "Redirect URIs need HTTPS. For local work use http with an explicit loopback IP and port; localhost is rejected.",
+   "quote": "On a loopback address, HTTP is allowed. Use the explicit IP and a port, like http://127.0.0.1:8000/callback or http://[::1]:8000/callback. localhost is not allowed.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-20",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri",
+   "pageTitle": "Redirect URIs | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:58:08.170Z",
+   "pageHash": "97eb6101e93f47a9",
+   "context": "troubleshooting requirements since we at spotify take security very seriously, you must follow these requirements when defining your redirect uri: use https, for example https://example.com/callback. on a loopback address, http is allowed. use the explicit ip and a port, like http://127.0.0.1:8000/callback or http://[::1]:8000/callback. localhost is not allowed. mobile and desktop apps can also use a custom scheme, like my-app-login://callback. pick a scheme only your app uses, and don't reuse one your app handles for other purposes. loopback addresses and p",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "all",
+   "appliesTo": "Refresh tokens for apps registered in the Developer Dashboard",
+   "product": null,
+   "statement": "Every user must sign in again 6 months after authorizing. Refreshing the access token does not extend this.",
+   "quote": "Refresh tokens for apps registered in the Developer Dashboard last 6 months (180 days), counted from when the user authorizes your app. Refreshing the access token doesn't extend that lifetime.",
+   "quantity": {
+    "min": 6,
+    "max": 6,
+    "unit": "month",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-21",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md",
+   "pageTitle": "# Refresh Tokens",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:56.750Z",
+   "pageHash": "32721465ebb2ab11",
+   "context": "en and use it next time, because the old one stops working. if it isn't, keep using the refresh token you have: js const refreshtoken = json.refresh token?? storedrefreshtoken; refresh token lifetime refresh tokens for apps registered in the developer dashboard last 6 months (180 days), counted from when the user authorizes your app. refreshing the access token doesn't extend that lifetime. when it runs out, the user must authorize your app again, which starts a new 6-month lifetime. build reauthorization into your app, and don't assume a refresh token stays valid forever. the expires i",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "All Spotify Developer Applications",
+   "product": null,
+   "statement": "The policy bars agents or assistants, including AI ones, and any app, that let a user control Spotify by voice, eyes, haptics or gesture.",
+   "quote": "Do not create an agent or assistant (including any AI agent or AI assistant) or any SDA that enables a user to control Spotify with their voice, eyes, haptics, or any other gesture or biological output",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "Effective as of 7 January, 2027",
+   "speaker": null,
+   "id": "spotify-22",
+   "url": "https://developer.spotify.com/personal/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:23.350Z",
+   "pageHash": "a27ccd7491556a31",
+   "context": "ge others to build: do not create ringtone or alert tone functionality or alarm functionality in an sda, unless you receive spotify's written approval. do not create a game, including trivia quizzes. do not create an agent or assistant (including any ai agent or ai assistant) or any sda that enables a user to control spotify with their voice, eyes, haptics, or any other gesture or biological output do not create any product or service which includes any non-interactive internet webcasting service. for example, you can't create an application which plays content from a single source to several s",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "All Spotify content and platform data",
+   "product": null,
+   "statement": "You may not train an AI model on Spotify content, and you may not feed the content into an AI model either.",
+   "quote": "use the Spotify Platform or any Spotify Content to train a machine learning or AI model or otherwise ingest Spotify Content into a machine learning or AI model.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Effective as of 7 January, 2027",
+   "speaker": null,
+   "id": "spotify-23",
+   "url": "https://developer.spotify.com/personal/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:23.350Z",
+   "pageHash": "a27ccd7491556a31",
+   "context": "marketing. do not \"crawl\" or \"scrape\", whether manually or by automated means, or otherwise use any automated means (including bots, scrapers, and spiders), to view, access or collect information, or use the spotify platform or any spotify content to train a machine learning or ai model or otherwise ingest spotify content into a machine learning or ai model. iv. streaming and commercial use streaming only permitted for premium subscribers. streaming of music and audiobook content through the spotify platform shall only be made available to subscribers to",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Streaming SDAs (apps that play Spotify audio)",
+   "product": null,
+   "statement": "Commercial use of an app that plays Spotify audio is not allowed. Only non-streaming apps have limited commercial uses.",
+   "quote": "Except for the limited commercial uses for Non-Streaming SDAs (set out below) commercial uses are not permitted for SDAs.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "Effective as of 7 January, 2027",
+   "speaker": null,
+   "id": "spotify-24",
+   "url": "https://developer.spotify.com/personal/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:23.350Z",
+   "pageHash": "a27ccd7491556a31",
+   "context": "emium service to the extent such functionality is available through the spotify platform. streaming of podcasts can be made available to all users of the spotify service. commercial use restrictions. except for the limited commercial uses for non-streaming sdas (set out below) commercial uses are not permitted for sdas. some examples of commercial uses that are not allowed include: the sale, whether integrated or as a standalone product, of a streaming sda, the spotify platform, spotify content or spotify service, o",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "all",
+   "appliesTo": "Existing developers",
+   "product": null,
+   "statement": "The new Terms and Policy bind existing developers from January 7, 2027 simply by continued use. New developers are bound from sign-up.",
+   "quote": "by continuing to use the service you accept the updated Terms and Policy, effective for existing developers as of January 7, 2027.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "2026-12-08",
+   "speaker": null,
+   "id": "spotify-25",
+   "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+   "finalUrl": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+   "pageTitle": "Updates to Spotify for Developers | Spotify for Developers Skip to content",
+   "sourceKind": "official_blog",
+   "sourceDate": "2026-12-08",
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:54.632Z",
+   "pageHash": "16e5227f58d31314",
+   "context": "developer policy to ensure they reflect the new experience - you can read the developer terms and the developer policy in full. for existing developers, you don't need to do anything to accept these, by continuing to use the service you accept the updated terms and policy, effective for existing developers as of january 7, 2027. all your new and existing applications must be compliant as of this date. new developers need to be compliant from the date you sign up. what to do nowwhat to do now explore the new site - updated do",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "agent_access",
+   "audience": "all",
+   "appliesTo": "Coding agents working on a Spotify app",
+   "product": null,
+   "statement": "An agent cannot tell your app's tier from its client ID. Check it in the Dashboard and tell the agent.",
+   "quote": "An agent can't determine the tier from a Client ID alone.",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-26",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/tutorials/building-with-ai.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/tutorials/building-with-ai.md",
+   "pageTitle": "# Build with Agents",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:19.227Z",
+   "pageHash": "849c63ec13c719fb",
+   "context": " auth and security guidelines. choose the app's tier use the documentation and openapi spec for your app's web api tier. to find it, select your app in the developer dashboard and check its overview. an agent can't determine the tier from a client id alone. if you haven't specified a tier, the agent should start with personal and ask you to check the dashboard when the tier affects what you can build. see access tiers for a comparison of user access, qu",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "agent_access",
+   "audience": "all",
+   "appliesTo": "AI coding tools used to build the app",
+   "product": null,
+   "statement": "You may give a coding agent Spotify docs, sample materials and APIs, but no other Spotify content.",
+   "quote": "you are strictly prohibited from inputting, or directing the AI-Assisted Development Tool to input, any other Spotify Content into any AI-Assisted Development Tool for any purpose.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-27",
+   "url": "https://developer.spotify.com/personal/documentation/terms",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/terms",
+   "pageTitle": "Spotify Developer Terms | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:22.319Z",
+   "pageHash": "4df94b4f0e599141",
+   "context": " tools. you may input documentation, sample materials and apis from the spotify platform into an ai-assisted development tool for the sole purpose of assisting you in the development of your sda, but you are strictly prohibited from inputting, or directing the ai-assisted development tool to input, any other spotify content into any ai-assisted development tool for any purpose. if you use an ai-assisted development tool in connection with the development of your sda, you must ensure that the elements of the spotify platform transmitted to the third-party provider of the ai-",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Business applicants whose details could not be verified",
+   "product": null,
+   "statement": "After a failed business check, Spotify says it emails you which part of the verification failed, and you may correct it and apply again.",
+   "quote": "If specific details in your application couldn't be verified, we'll email you to say which part of the verification failed, so you can correct it and apply again.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "updated 22 Dec (2026)",
+   "speaker": "unknown",
+   "id": "spotify-28",
+   "url": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "finalUrl": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+   "pageTitle": "Changes to Spotify for Developers: new tiers and updated Terms - Spotify Community",
+   "sourceKind": "official_forum",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:56:23.293Z",
+   "pageHash": "5087a80dc2a0f4af",
+   "context": "aders apply? we're reviewing this and will reply as soon as possible. how long do business tier reviews take? there's no set review time. my business tier application was rejected. can i apply again? if specific details in your application couldn't be verified, we'll email you to say which part of the verification failed, so you can correct it and apply again. what are the business tier rate limits? they aren't published, overall or per endpoint. can i do x with my app? we can't pre-approve apps through the community. please check the developer terms and d",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "limits_before_review",
+   "audience": "everyone",
+   "appliesTo": "Apps with a Business application under review",
+   "product": null,
+   "statement": "While the Business application is in review, the app stays on its current tier, so a Personal app keeps the Personal limits until approval.",
+   "quote": "Your app stays on its current tier while the application is under review.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-29",
+   "url": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers",
+   "pageTitle": "Access tiers | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:52:53.956Z",
+   "pageHash": "7a6ab3448a197a7d",
+   "context": " the app you want to move to business, provide your company details for verification, and describe your integration and the permissions it needs. you can follow the review in the developer dashboard. your app stays on its current tier while the application is under review. apply for business access footer get started personal business partner guidelines design accessibility legal community forum blog faq legal developer terms developer policy third-party licenses widge",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "renewal",
+   "audience": "all",
+   "appliesTo": "Any app (SDA) and its individual permissions",
+   "product": null,
+   "statement": "Spotify may suspend or end access, or single permissions, that your app has not used within a 90-day period, with or without notice.",
+   "quote": "We may suspend or end your access to the Spotify Platform or individual permissions that your SDA has not used or accessed within a 90-day period with or without notice to you.",
+   "quantity": {
+    "min": 90,
+    "max": null,
+    "unit": "day",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": "Last Updated: December 8, 2026",
+   "speaker": null,
+   "id": "spotify-30",
+   "url": "https://developer.spotify.com/personal/documentation/terms",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/terms",
+   "pageTitle": "Spotify Developer Terms | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:22.319Z",
+   "pageHash": "4df94b4f0e599141",
+   "context": "ess to the spotify platform (including its functionality), requiring you to delete data, terminating the developer terms or developer agreement with you, or any other action that we deem appropriate. we may suspend or end your access to the spotify platform or individual permissions that your sda has not used or accessed within a 90-day period with or without notice to you. spotify may terminate these developer terms by notice to you of termination or by terminating your ability to use the spotify platform. you may terminate these developer terms by ceasing all use of t",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "pilot",
+   "appliesTo": "Users added to a Personal app allowlist",
+   "product": null,
+   "statement": "Add each pilot user with the exact email of their Spotify account. With any other email they still get a 403 although you added them.",
+   "quote": "The email must match the one on the user's Spotify account exactly. If it doesn't, the user gets a `403` even though you added them.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-31",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/user-management.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/user-management.md",
+   "pageTitle": "# User Management",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:56.300Z",
+   "pageHash": "4c54680d640cb1af",
+   "context": "information. add a user 1. open the user management tab. 2. enter the user's full name, and under email the email address of their spotify account. 3. select add user. the user can then use your app. the email must match the one on the user's spotify account exactly. if it doesn't, the user gets a 403 even though you added them. remove a user 1. open the user management tab. 2. find the user in the list. 3. select the remove button next to their entry. removing a user frees up a slot. their access tokens aren't revoked, but ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "all",
+   "appliesTo": "Every developer accepting the Developer Terms",
+   "product": null,
+   "statement": "You must warrant that you are not a resident of, or an entity organized under the laws of, a \"country of concern\" under 28 C.F.R. Part 202.",
+   "quote": "not a resident of, nor an entity organized under the laws of a “country of concern” within the meaning of 28 C.F.R. Part 202",
+   "quantity": null,
+   "polarity": "denies",
+   "access": null,
+   "pageDate": "Last Updated: December 8, 2026",
+   "speaker": null,
+   "id": "spotify-32",
+   "url": "https://developer.spotify.com/personal/documentation/terms",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/terms",
+   "pageTitle": "Spotify Developer Terms | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:54:22.319Z",
+   "pageHash": "4df94b4f0e599141",
+   "context": " shall not infringe any intellectual property or other rights of spotify or any third party, including any right of copyright, trademark, patent, privacy, publicity, or contractual right; you are (i) not a resident of, nor an entity organized under the laws of a \"country of concern\" within the meaning of 28 c.f.r. part 202, and you have not been designated as a \"covered person\" within the meaning of 28 c.f.r. part 202; (ii) not, directly or indirectly, owned or controlled by any \"covered person\" or \"country of concern\"",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "everyone",
+   "appliesTo": "Business tier, after approval",
+   "product": null,
+   "statement": "Once the Business application is approved, any Spotify user can sign in to the app.",
+   "quote": "Approved. Any Spotify user can now sign in to your app.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": "after_review",
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-p1",
+   "url": "https://developer.spotify.com/business",
+   "finalUrl": "https://developer.spotify.com/business",
+   "pageTitle": "Business | Spotify for Developers Skip to content",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:54.133Z",
+   "pageHash": "1147a0c330ab784c",
+   "context": "w how review works every app is reviewed against the same public criteria. follow your status in the dashboard. in review we check your business and your use case. follow along in the dashboard. live approved. any spotify user can now sign in to your app. rejected we'll share the reason. if it can be resolved, you're welcome to apply again. faq quick answers before you apply. how do i know which scopes to request? see the scopes documentation. you can",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "token_lifetime",
+   "audience": "all",
+   "appliesTo": "User and app access tokens",
+   "product": null,
+   "statement": "Access tokens expire after 1 hour.",
+   "quote": "Access tokens expire after **1 hour**.",
+   "quantity": {
+    "min": 1,
+    "max": 1,
+    "unit": "hour",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-t1",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md",
+   "pageTitle": "# Refresh Tokens",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:56.750Z",
+   "pageHash": "32721465ebb2ab11",
+   "context": "refresh tokens how to use a refresh token to get a new access token without asking the user to log in again, and what to do when a refresh fails. access tokens expire after 1 hour. a refresh token lets your app get a new access token without sending the user through authorization again, so your app keeps working in the background. the refresh token itself can expire or be revok",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "token_lifetime",
+   "audience": "all",
+   "appliesTo": "Refresh tokens for apps registered in the Developer Dashboard",
+   "product": null,
+   "statement": "Refreshing the access token does not extend the refresh token's lifetime. When it runs out, the user must authorize the app again, which starts a new 6-month lifetime.",
+   "quote": "Refreshing the access token doesn't extend that lifetime. When it runs out, the user must authorize your app again, which starts a new 6-month lifetime.",
+   "quantity": {
+    "min": 6,
+    "max": 6,
+    "unit": "month",
+    "per": null
+   },
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-t2",
+   "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md",
+   "finalUrl": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md",
+   "pageTitle": "# Refresh Tokens",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-22T19:53:56.750Z",
+   "pageHash": "32721465ebb2ab11",
+   "context": "json.refresh token?? storedrefreshtoken; refresh token lifetime refresh tokens for apps registered in the developer dashboard last 6 months (180 days), counted from when the user authorizes your app. refreshing the access token doesn't extend that lifetime. when it runs out, the user must authorize your app again, which starts a new 6-month lifetime. build reauthorization into your app, and don't assume a refresh token stays valid forever. the expires in value in the token response is the access token's lifetime, not the refresh token's. you can ",
+   "support": "yes",
+   "supportNote": "Challenged by a second model when the library was made.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Business applicants",
+   "product": null,
+   "statement": "In the application you explain what you are building, how people will use it, and which permissions it needs.",
+   "quote": "Explain what you’re building, how people will use it, and which permissions it needs so we can review your application.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a1",
+   "url": "https://developer.spotify.com/business",
+   "finalUrl": "https://developer.spotify.com/business",
+   "pageTitle": "Business | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.157Z",
+   "pageHash": "5b567f0d49314850",
+   "context": " integration meets the requirements. 0 2 verify your business share your company information so we can verify your business. once that's done, you can tell us more about your app. 0 3 share your idea explain what you're building, how people will use it, and which permissions it needs so we can review your application. review how review works every app is reviewed against the same public criteria. follow your status in the dashboard. in review we check your business and your use case. follow along in the dashboard.",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "review_steps",
+   "audience": "everyone",
+   "appliesTo": "Business applicants",
+   "product": null,
+   "statement": "One submission covers your business, your use case and your technical details.",
+   "quote": "One submission covers your business, your use case and your technical details.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a2",
+   "url": "https://developer.spotify.com/business",
+   "finalUrl": "https://developer.spotify.com/business",
+   "pageTitle": "Business | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.158Z",
+   "pageHash": "5b567f0d49314850",
+   "context": "siness, then review your app against the developer terms and developer policy. do i keep my client id? yes. your client id stays the same when you move to business. ready when you are ready to apply? one submission covers your business, your use case and your technical details. apply here more from spotify spotify technology the tools we use to build spotify, available for your team. explore spotify technology footer get started personal business partner guidelines design a",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Non-Streaming SDAs (apps that do not play Spotify audio)",
+   "product": null,
+   "statement": "You may sell an app that does not stream Spotify audio, but you may not charge for access to Spotify or its content, or for a feature where Spotify is a material component.",
+   "quote": "the sale of, or sale of access to, a Non-Streaming SDA (including any e-commerce initiated via the Non-Streaming SDA); provided that you are not selling access (including via means of a paywall) to the Spotify Platform, Spotify Content or Spotify Service or any feature where the Spotify Platform, Spotify Content or Spotify Service is a material component.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a3",
+   "url": "https://developer.spotify.com/business/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/business/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.159Z",
+   "pageHash": "5fee28508d0cf57e",
+   "context": "ercial use permitted for non-streaming sdas. the following are the only permitted commercial uses of non-streaming sdas: the sale of advertising, sponsorships, or promotions on the non-streaming sda; the sale of, or sale of access to, a non-streaming sda (including any e-commerce initiated via the non-streaming sda); provided that you are not selling access (including via means of a paywall) to the spotify platform, spotify content or spotify service or any feature where the spotify platform, spotify content or spotify service is a material component. v. widgets and audio preview clips widgets. if you use spotify widgets, you must also comply with the restrictions set out in the spotify widgets terms. using audio preview clips. if you use audio pr",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "All SDAs (Spotify Developer Applications)",
+   "product": null,
+   "statement": "You may not build an app that analyzes Spotify content or the Spotify service for any purpose. Examples are new listening metrics, benchmarking, usage statistics and profiles of users.",
+   "quote": "Do not analyze the Spotify Content or the Spotify Service for any purpose, including without limitation, creating new or derived listenership metrics, benchmarking, functionality, usage statistics, user metrics, or building profiles of users, including for the purpose of targeting them with advertising or marketing.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a4",
+   "url": "https://developer.spotify.com/business/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/business/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.160Z",
+   "pageHash": "5fee28508d0cf57e",
+   "context": "prior written permission. your product or service must add independent value or functionality that improves users' interactions with spotify. do not generate news media, or commercial product offers. do not analyze the spotify content or the spotify service for any purpose, including without limitation, creating new or derived listenership metrics, benchmarking, functionality, usage statistics, user metrics, or building profiles of users, including for the purpose of targeting them with advertising or marketing. do not \"crawl\" or \"scrape\", whether manually or by automated means, or otherwise use any automated means (including bots, scrapers, and spiders), to view, access or collect information, or use the sp",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "eligibility",
+   "audience": "everyone",
+   "appliesTo": "Any product or service built on the Spotify Platform",
+   "product": null,
+   "statement": "You may not build a product that is integrated with streams or other content from another service. Song lyrics are one example.",
+   "quote": "Do not create any product or service which is integrated with streams or any other content from another service, including but not limited to song lyrics.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a5",
+   "url": "https://developer.spotify.com/business/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/business/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.162Z",
+   "pageHash": "5fee28508d0cf57e",
+   "context": "uct or service which includes any non-interactive internet webcasting service. for example, you can't create an application which plays content from a single source to several simultaneous listeners. do not create any product or service which is integrated with streams or any other content from another service, including but not limited to song lyrics. do not synchronize any sound recordings with any visual media, including any advertising, film, television program, slideshow, video, or similar content. do not permit any device or system to segue, ",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Apps that show content from Spotify",
+   "product": null,
+   "statement": "You must always show the Spotify logo with content that comes from Spotify. Use the full logo, or the icon alone where there is not enough room.",
+   "quote": "To comply with our licensing agreements, you must always attribute content from Spotify with the logo.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a6",
+   "url": "https://developer.spotify.com/business/documentation/design",
+   "finalUrl": "https://developer.spotify.com/business/documentation/design",
+   "pageTitle": "Design & Branding Guidelines | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.163Z",
+   "pageHash": "8afc5d35e5a58a88",
+   "context": "lders. if you use any spotify metadata (including artist, album and track names, album artwork, and audio playback) it must always be accompanied by the spotify brand. attribute with the spotify logo to comply with our licensing agreements, you must always attribute content from spotify with the logo. in partner integrations, you should always use our full logo (icon + wordmark). we do allow using only our icon if it's featured as an app icon on the app screen of a device. spotify full logo and ic",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Apps that use Spotify metadata",
+   "product": null,
+   "statement": "Artist, album and track names, album artwork and audio playback from Spotify must always link back to Spotify.",
+   "quote": "If you use any Spotify metadata (including artist, album and track names, album artwork and audio playback) it must always link back to the Spotify Service.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a7",
+   "url": "https://developer.spotify.com/business/documentation/design",
+   "finalUrl": "https://developer.spotify.com/business/documentation/design",
+   "pageTitle": "Design & Branding Guidelines | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.165Z",
+   "pageHash": "8afc5d35e5a58a88",
+   "context": "rected to the spotify application installed on the partner platform. if the app is not installed, the user should be directed to the app store so that they can install spotify. using spotify metadata if you use any spotify metadata (including artist, album and track names, album artwork and audio playback) it must always link back to the spotify service. how to link to spotify if the spotify app is not installed then the link should say, get spotify free if the spotify app is installed then use any of the following text strings: open spotify, play on",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "create_app",
+   "audience": "everyone",
+   "appliesTo": "All apps registered in the Dashboard",
+   "product": null,
+   "statement": "The app name should not include \"Spotify\" or sound or look like \"Spotify\". It should not imply that Spotify endorses it. Saying the app is \"for Spotify\" is acceptable.",
+   "quote": "The app name should not include 'Spotify' or be similar to 'Spotify' in sound or spelling.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a8",
+   "url": "https://developer.spotify.com/business/documentation/design",
+   "finalUrl": "https://developer.spotify.com/business/documentation/design",
+   "pageTitle": "Design & Branding Guidelines | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.167Z",
+   "pageHash": "8afc5d35e5a58a88",
+   "context": " to enter the name of your app. this name will be used in communications to your app's users when you seek authorization to access their data. we have a few pointers to consider when naming your app: the app name should not include 'spotify' or be similar to 'spotify' in sound or spelling. it shouldn't imply endorsement by spotify, but suggesting to users that it is 'for spotify' is acceptable. your application's logo your logo should not include, or look similar to the spotify logo or",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "All SDAs (Spotify Developer Applications)",
+   "product": null,
+   "statement": "Your app must not look like a Spotify product. This covers the overall look, colors, typography, layout and interface design.",
+   "quote": "You must not adopt an overall look-and-feel, color scheme, typography, layout, or interface design that would cause a reasonable user to believe the SDA is a Spotify product or service.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "spotify-a9",
+   "url": "https://developer.spotify.com/business/documentation/policy",
+   "finalUrl": "https://developer.spotify.com/business/documentation/policy",
+   "pageTitle": "Spotify Developer Policy | Spotify for Developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T04:29:01.168Z",
+   "pageHash": "5fee28508d0cf57e",
+   "context": "bited and may result in the termination of access to the spotify platform, as well as other legal remedies. visual differentiation: your sda must be visually distinguishable from the spotify service. you must not adopt an overall look-and-feel, color scheme, typography, layout, or interface design that would cause a reasonable user to believe the sda is a spotify product or service. without limiting the generality of the foregoing, you must not use spotify mix, spotify circular, or any other proprietary spotify typeface in your sda. spotify reserves the right to require modifica",
+   "support": "yes",
+   "supportNote": "Added on the last morning, after a review found that requirements were missing. Challenged by a second model.",
+   "check": null
+  }
+ ],
+ "observations": [],
+ "draft": {
+  "routes": {
+   "outcome": "own_app",
+   "outcomeClaimIds": [
+    "spotify-1",
+    "spotify-5",
+    "spotify-p1"
+   ],
+   "fork": null,
+   "routes": [
+    {
+     "audience": "me",
+     "variant": null,
+     "providerName": "Personal tier",
+     "exists": "yes",
+     "creation": "needs_paid_plan",
+     "review": "not_needed",
+     "limitKind": "none",
+     "gates": [
+      {
+       "kind": "plan",
+       "claimIds": [
+        "spotify-2"
+       ]
+      }
+     ],
+     "summary": "You can create an app in the Dashboard and connect your own account without approval. You need Spotify Premium, and use must be personal and non-commercial.",
+     "summaryClaimIds": [
+      "spotify-1",
+      "spotify-2",
+      "spotify-3",
+      "spotify-4"
+     ],
+     "accessClaimIds": [
+      "spotify-3"
+     ],
+     "eligibilityClaimIds": [
+      "spotify-32"
+     ],
+     "limitClaimIds": [
+      "spotify-4",
+      "spotify-7"
+     ],
+     "reviewClaimIds": [],
+     "costClaimIds": [
+      "spotify-2"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "create_account",
+      "create_app_console",
+      "redirect_and_scopes",
+      "first_connection"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "variant": null,
+     "providerName": "Personal tier",
+     "exists": "yes",
+     "creation": "needs_paid_plan",
+     "review": "needed_above_cap",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "plan",
+       "claimIds": [
+        "spotify-2"
+       ]
+      }
+     ],
+     "summary": "You can add up to five other Spotify users by hand without approval. The tier is for personal, non-commercial use only, so a commercial pilot needs the Business tier.",
+     "summaryClaimIds": [
+      "spotify-3",
+      "spotify-4",
+      "spotify-8"
+     ],
+     "accessClaimIds": [
+      "spotify-3"
+     ],
+     "eligibilityClaimIds": [
+      "spotify-32"
+     ],
+     "limitClaimIds": [
+      "spotify-3",
+      "spotify-4",
+      "spotify-7"
+     ],
+     "reviewClaimIds": [
+      "spotify-8"
+     ],
+     "costClaimIds": [
+      "spotify-2"
+     ],
+     "waitStageClaimIds": [],
+     "workItems": [
+      "pilot_installs"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "variant": null,
+     "providerName": "Business tier",
+     "exists": "yes",
+     "creation": "company_or_partner_only",
+     "review": "needed_before_outside_users",
+     "limitKind": "users",
+     "gates": [
+      {
+       "kind": "eligibility",
+       "claimIds": [
+        "spotify-a4",
+        "spotify-a5",
+        "spotify-a3"
+       ]
+      }
+     ],
+     "summary": "You need a registered business, business verification and approval of your integration. Even then, you may not feed Spotify content into an AI model, and apps that stream Spotify audio may not be commercial.",
+     "summaryClaimIds": [
+      "spotify-8",
+      "spotify-12",
+      "spotify-23",
+      "spotify-24"
+     ],
+     "accessClaimIds": [],
+     "eligibilityClaimIds": [
+      "spotify-10",
+      "spotify-8",
+      "spotify-9",
+      "spotify-24",
+      "spotify-32"
+     ],
+     "limitClaimIds": [
+      "spotify-29",
+      "spotify-4",
+      "spotify-3"
+     ],
+     "reviewClaimIds": [
+      "spotify-8",
+      "spotify-p1",
+      "spotify-12",
+      "spotify-13",
+      "spotify-29",
+      "spotify-18"
+     ],
+     "costClaimIds": [],
+     "waitStageClaimIds": [
+      "spotify-15"
+     ],
+     "workItems": [
+      "partner_application",
+      "reviewer_questions",
+      "promote_to_production"
+     ]
+    }
+   ],
+   "otherRoutes": [
+    {
+     "text": "Extended Quota Access is the old scheme. Pending applications for it do not carry over, so you must apply again for the Business tier.",
+     "claimIds": [
+      "spotify-16"
+     ]
+    }
+   ],
+   "startEarly": [
+    {
+     "text": "Have a registered company or organization and a public product before you apply for the Business tier.",
+     "claimIds": [
+      "spotify-10"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "If you are a sole trader, start registering a company. Spotify is still reviewing whether sole traders can apply.",
+     "claimIds": [
+      "spotify-11",
+      "spotify-8"
+     ],
+     "audience": "everyone"
+    }
+   ],
+   "clockNotes": [
+    {
+     "text": "Spotify sets no review time for the Business tier.",
+     "claimIds": [
+      "spotify-14"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "Spotify promises neither a processing time nor approval.",
+     "claimIds": [
+      "spotify-15"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "Your app stays on its current tier during the review, so Personal limits still apply until approval.",
+     "claimIds": [
+      "spotify-29"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "If business verification fails, you must correct the details and apply again. Spotify says it emails you which part failed.",
+     "claimIds": [
+      "spotify-28"
+     ],
+     "audience": "everyone"
+    },
+    {
+     "text": "One applicant reported repeated rejections because Spotify could not verify the business, with no reason given.",
+     "claimIds": [
+      "spotify-17"
+     ],
+     "audience": "everyone"
+    }
+   ],
+   "conflicts": []
+  },
+  "steps": {
+   "steps": [
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "account_signup",
+     "title": "Sign up for a Spotify developer account",
+     "detail": "Use the Spotify account that will own the app. The app owner must have Spotify Premium while the app is on the Personal tier, so pick an account you can keep on Premium. You register and manage your apps in the Developer Dashboard.",
+     "doneWhen": "You can open the Developer Dashboard and see the Create app button.",
+     "claimIds": [
+      "spotify-1",
+      "spotify-2"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "legal_accept",
+     "title": "Read and accept the Developer Terms and Developer Policy",
+     "detail": "Read them before you build. You may not feed Spotify content into an AI model or train one on it. You may not build an agent that lets users control Spotify by voice or gesture. You must also warrant that you are not a resident of, or an entity organized under the laws of, a \"country of concern\". The updated Terms and Policy apply to existing developers from January 7, 2027 through continued use. If you use an AI coding tool, give it no Spotify content beyond the docs, sample materials and APIs.",
+     "doneWhen": "You have accepted the terms and checked that your product does none of the barred things.",
+     "claimIds": [
+      "spotify-25",
+      "spotify-32",
+      "spotify-23",
+      "spotify-22",
+      "spotify-27"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "payment",
+     "title": "Get Spotify Premium on the account that owns the app",
+     "detail": "A new app starts on the Personal tier. There, the owner needs Spotify Premium or every request returns 403. Users who sign in do not need Premium, except to control playback.",
+     "doneWhen": "The owner's Spotify account shows an active Premium plan.",
+     "claimIds": [
+      "spotify-2",
+      "spotify-4"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Create the app in the Developer Dashboard",
+     "detail": "Click Create app and fill in the form. Enter the redirect address as a redirect URI. It must use HTTPS. For local work, HTTP is allowed on a loopback address with the explicit IP and a port, like http://127.0.0.1:8000/callback; localhost is not allowed. The app starts on the Personal tier, which is for personal, non-commercial use. One app is enough: Personal apps under one developer account share a quota, and the client ID stays the same if you move to the Business tier.",
+     "doneWhen": "The app appears in your Dashboard with your redirect URI saved.",
+     "claimIds": [
+      "spotify-1",
+      "spotify-20",
+      "spotify-4",
+      "spotify-7",
+      "spotify-18"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "copy_secret",
+     "title": "Copy the client ID and client secret",
+     "detail": "Open the app in the Dashboard and copy both values to a safe place. They stay in use later: the client ID does not change when the app moves to the Business tier. Note the app's tier too, because a coding agent cannot tell it from the client ID.",
+     "doneWhen": "The client ID and client secret are stored where you keep secrets.",
+     "claimIds": [
+      "spotify-18",
+      "spotify-26"
+     ]
+    },
+    {
+     "audience": "me",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect your own Spotify account",
+     "detail": "Sign in with the account that owns the app and approve the permissions. Then make a Web API call, because a working sign-in alone does not prove access. Access tokens expire after 1 hour, so also check that a refresh works. You must authorize the app again after 6 months.",
+     "doneWhen": "A Web API call for your own account returns data instead of an error.",
+     "claimIds": [
+      "spotify-3",
+      "spotify-5",
+      "spotify-t1",
+      "spotify-t2"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "console_form",
+     "title": "Add each pilot user in User Management",
+     "detail": "Add up to five other Spotify users to the app in the Dashboard. Use the exact email of each person's Spotify account, or they get a 403 even though you added them. This tier is for personal, non-commercial use, so do not run a paid or commercial pilot on it. Pilot users do not need Premium, except to control playback.",
+     "doneWhen": "Every pilot user is listed in User Management with the email of their Spotify account.",
+     "claimIds": [
+      "spotify-3",
+      "spotify-31",
+      "spotify-4",
+      "spotify-2"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect one pilot user and call the Web API",
+     "detail": "Ask a pilot user to sign in and approve the app. Then make a Web API call with that user's token. Spotify checks the allowlist on each API call, not at sign-in, so a person you did not add can still sign in and then fail.",
+     "doneWhen": "A Web API call for the pilot user returns data instead of an error.",
+     "claimIds": [
+      "spotify-5",
+      "spotify-6",
+      "spotify-3"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "write_code",
+     "title": "Follow Spotify's design and branding rules in your app",
+     "detail": "Spotify reviews the app against its Developer Policy, so fix the design before you apply. Show the Spotify logo wherever you show content from Spotify, or the icon alone where the logo does not fit. Link artist, album and track names and album artwork back to Spotify. Keep \"Spotify\" and similar words out of the app name. Saying that it is \"for Spotify\" is fine. Do not copy Spotify's look, colors, typography or layout.",
+     "doneWhen": "Every screen with Spotify content shows the logo and links back to Spotify, and the app name and look are clearly your own.",
+     "claimIds": [
+      "spotify-a6",
+      "spotify-a7",
+      "spotify-a8",
+      "spotify-a9",
+      "spotify-12"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Write your Business tier application",
+     "detail": "First check that you can apply. You need a registered company or organization and a public product. Any registered business can apply; the old 250K monthly active user rule is gone. An app that plays Spotify audio may not be commercial. Then write down your company details, a description of your integration, and the permissions it needs with a reason for each. Spotify reviews the app against its Developer Terms and Developer Policy, so check your text against both. Also explain how people will use it. One submission covers the business, the use case and the technical details. Spotify's public pages do not say which details.",
+     "doneWhen": "You have company details, an integration description and a reason for each permission in writing.",
+     "claimIds": [
+      "spotify-8",
+      "spotify-10",
+      "spotify-9",
+      "spotify-24",
+      "spotify-13",
+      "spotify-12",
+      "spotify-a1",
+      "spotify-a2"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "identity_check",
+     "title": "Enter your company details for business verification",
+     "detail": "Give the details of the registered company in the application. Spotify verifies the business before it reviews the app, so an error here stops everything after it. Check each detail against your registration papers.",
+     "doneWhen": "The company details in the application match your registration papers.",
+     "claimIds": [
+      "spotify-12",
+      "spotify-13",
+      "spotify-8"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "submit_review",
+     "title": "Submit the Business tier application",
+     "detail": "Add the description of your integration and the permissions it needs, then send the application. Use your existing app, since its client ID stays the same on the Business tier. If you had a pending application for Extended Quota Access, it does not carry over and you need to apply again here.",
+     "doneWhen": "The Developer Dashboard shows the application as under review.",
+     "claimIds": [
+      "spotify-13",
+      "spotify-18",
+      "spotify-16"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "provider_review",
+     "title": "Wait for Spotify to verify the business and approve the app",
+     "detail": "Spotify verifies your business, then reviews the app against the Developer Terms and Developer Policy. Follow the review in the Developer Dashboard. Spotify makes no promise on processing time or approval. The app keeps its current tier and limits while you wait. If the business check fails, Spotify staff say an email will name the part that failed, so you can correct it and apply again.",
+     "doneWhen": "The Dashboard shows the application as approved.",
+     "claimIds": [
+      "spotify-12",
+      "spotify-13",
+      "spotify-14",
+      "spotify-15",
+      "spotify-29",
+      "spotify-28"
+     ]
+    },
+    {
+     "audience": "everyone",
+     "carriesOver": false,
+     "variant": null,
+     "kind": "test_connection",
+     "title": "Connect a customer who was never on your user list",
+     "detail": "After approval, any Spotify user can sign in to the app. Ask a customer you did not add in User Management to sign in, then make a Web API call for them. Plan for each user to authorize the app again after 6 months.",
+     "doneWhen": "A Web API call for that customer returns data instead of an error.",
+     "claimIds": [
+      "spotify-p1",
+      "spotify-5",
+      "spotify-t2"
+     ]
+    }
+   ],
+   "blockers": [
+    {
+     "symptom": "Your agent needs to read Spotify content with an AI model.",
+     "errorText": null,
+     "cause": "The Developer Policy bars feeding Spotify content into a machine learning or AI model.",
+     "fix": "Remove that feature. Keep Spotify content out of every model prompt and training set before you apply.",
+     "claimIds": [
+      "spotify-23"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "Your paid product plays Spotify audio.",
+     "errorText": null,
+     "cause": "Commercial use is not permitted for apps that stream Spotify audio. Only non-streaming apps have limited commercial uses.",
+     "fix": "Remove audio playback from the commercial product, or keep the app non-commercial.",
+     "claimIds": [
+      "spotify-24"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "You want to serve all users but have no registered company.",
+     "errorText": null,
+     "cause": "The Business tier is for registered companies or organizations with a public product. Spotify staff say sole traders are still under review.",
+     "fix": "Register a company and make the product public before you apply.",
+     "claimIds": [
+      "spotify-10",
+      "spotify-8",
+      "spotify-11"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "You live in, or your company is organized in, a \"country of concern\".",
+     "errorText": null,
+     "cause": "The Developer Terms make every developer warrant that this is not the case.",
+     "fix": "Check the definition in 28 C.F.R. Part 202 before you accept the terms.",
+     "claimIds": [
+      "spotify-32"
+     ],
+     "cost": "dead_end"
+    },
+    {
+     "symptom": "The Business application is rejected at business verification.",
+     "errorText": "We weren't able to verify your business,",
+     "cause": "Spotify could not confirm some of the company details. A developer with a registered company reported this on the forum.",
+     "fix": "Look for the email that says which part failed. Correct that part and apply again.",
+     "claimIds": [
+      "spotify-17",
+      "spotify-28"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "A person you did not add signs in, but their API calls fail with 403.",
+     "errorText": "the user may not be registered",
+     "cause": "The person is not in User Management. Spotify checks the list on each API call, not at sign-in.",
+     "fix": "Add the person in User Management. The ceiling is five other users; beyond that you need the Business tier.",
+     "claimIds": [
+      "spotify-6",
+      "spotify-5",
+      "spotify-3",
+      "spotify-8"
+     ],
+     "cost": "weeks"
+    },
+    {
+     "symptom": "Users have to sign in again although your token refresh works.",
+     "errorText": null,
+     "cause": "Refresh tokens last 6 months from when the user authorizes the app. Refreshing the access token does not extend that.",
+     "fix": "Ask each user to authorize the app again before then. That starts a new 6-month lifetime.",
+     "claimIds": [
+      "spotify-21",
+      "spotify-t2"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "Access or a single permission stops working after a long idle period.",
+     "errorText": null,
+     "cause": "Spotify may suspend or end access or permissions that your app has not used within a 90-day period, with or without notice.",
+     "fix": "Request only permissions your product uses regularly.",
+     "claimIds": [
+      "spotify-30"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "Every API request returns 403, even for your own account.",
+     "errorText": null,
+     "cause": "The owner of a Personal tier app does not have Spotify Premium.",
+     "fix": "Get Spotify Premium on the account that owns the app.",
+     "claimIds": [
+      "spotify-2"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "A pilot user you added still gets a 403.",
+     "errorText": null,
+     "cause": "The email in User Management does not match the one on the user's Spotify account.",
+     "fix": "Ask the user for the exact email on their Spotify account and add that one.",
+     "claimIds": [
+      "spotify-31"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "Spotify does not accept your local redirect URI.",
+     "errorText": null,
+     "cause": "localhost is not allowed as a redirect URI.",
+     "fix": "Use the explicit loopback IP and a port, like http://127.0.0.1:8000/callback. Use HTTPS for any other address.",
+     "claimIds": [
+      "spotify-20"
+     ],
+     "cost": "minutes"
+    }
+   ],
+   "cannotUndo": [
+    {
+     "text": "Business approval can be taken back. Spotify may revoke, suspend or downgrade it at any time if your use no longer matches the approved use case.",
+     "claimIds": [
+      "spotify-19"
+     ]
+    }
+   ],
+   "aiRules": [
+    {
+     "text": "Do not feed Spotify content into a machine learning or AI model, and do not use it to train one.",
+     "claimIds": [
+      "spotify-23"
+     ]
+    },
+    {
+     "text": "Spotify bars any \"agent or assistant (including any AI agent or AI assistant) or any SDA that enables a user to control Spotify\" by voice, eyes or gesture. SDA means your app. This may cover every AI agent, so ask Spotify first.",
+     "claimIds": [
+      "spotify-22"
+     ]
+    }
+   ]
+  }
+ },
+ "computed": {
+  "routes": [
+   {
+    "audience": "me",
+    "variant": null,
+    "level": "self_serve",
+    "because": [
+     "spotify-3"
+    ],
+    "signLine": "35 to 85 min, no review; a paid plan needed",
+    "notTested": null,
+    "cap": null,
+    "gates": [
+     {
+      "kind": "plan",
+      "claimIds": [
+       "spotify-2"
+      ]
+     }
+    ],
+    "work": {
+     "min": 35,
+     "max": 85,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "no",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "pilot",
+    "variant": null,
+    "level": "limited",
+    "because": [
+     "spotify-3",
+     "spotify-4",
+     "spotify-7"
+    ],
+    "signLine": "35 to 85 min, works for up to 5 users; personal, non-commercial use only; a paid plan needed",
+    "notTested": null,
+    "cap": {
+     "max": 5,
+     "unit": "user",
+     "claimId": "spotify-3"
+    },
+    "gates": [
+     {
+      "kind": "plan",
+      "claimIds": [
+       "spotify-2"
+      ]
+     }
+    ],
+    "work": {
+     "min": 35,
+     "max": 85,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "optional",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   },
+   {
+    "audience": "everyone",
+    "variant": null,
+    "level": "gated",
+    "because": [
+     "spotify-10",
+     "spotify-9"
+    ],
+    "signLine": "registered businesses only; if you qualify, 3 to 8 hours of work, then a review, wait not published",
+    "notTested": null,
+    "cap": {
+     "max": 5,
+     "unit": "user",
+     "claimId": "spotify-3"
+    },
+    "gates": [
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "spotify-a4",
+       "spotify-a5",
+       "spotify-a3"
+      ]
+     }
+    ],
+    "work": {
+     "min": 155,
+     "max": 505,
+     "basis": "estimate"
+    },
+    "wait": {
+     "needed": "yes",
+     "published": false,
+     "unpublished": 0,
+     "totalMaxDays": null,
+     "stages": []
+    }
+   }
+  ],
+  "conflicts": [],
+  "alwaysShown": {
+   "aiRules": [
+    "spotify-22",
+    "spotify-23"
+   ],
+   "cannotUndo": [
+    "spotify-19"
+   ],
+   "timing": [
+    "spotify-14",
+    "spotify-15"
+   ]
+  },
+  "removed": []
+ },
+ "coverage": {
+  "searches": [],
+  "pages": [
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+    "title": "Apps | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/tutorials/building-with-ai.md",
+    "title": "# Build with Agents",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers",
+    "title": "Access tiers | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/user-management.md",
+    "title": "# User Management",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal",
+    "title": "Quotas & Rate Limits | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+    "title": "Updates to Spotify for Developers | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official_blog",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/business",
+    "title": "Business | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://community.spotify.com/forum/en/discussion/7564912/changes-to-spotify-for-developers-new-tiers-and-updated-terms",
+    "title": "Changes to Spotify for Developers: new tiers and updated Terms - Spotify Community",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official_forum",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/policy",
+    "title": "Spotify Developer Policy | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri",
+    "title": "Redirect URIs | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens.md",
+    "title": "# Refresh Tokens",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/terms",
+    "title": "Spotify Developer Terms | Spotify for Developers Skip to content",
+    "status": 200,
+    "via": "direct",
+    "sourceKind": "official",
+    "words": 0,
+    "reason": null
+   }
+  ],
+  "developerHosts": [],
+  "createAppSourced": true,
+  "reviewSearchSucceeded": true,
+  "unreadReviewPage": false,
+  "judged": true,
+  "switches": [],
+  "skipped": [],
+  "seconds": 0
+ },
+ "openQuestions": [],
+ "rejected": [],
+ "notes": {
+  "unconfirmed": [
+   {
+    "text": "How long approval for the Business tier takes. Spotify publishes no time.",
+    "claimIds": [
+     "spotify-14"
+    ]
+   },
+   {
+    "text": "What the Business tier costs. The application form is behind a login.",
+    "claimIds": []
+   },
+   {
+    "text": "Whether a business can apply before its product is public. Developers asked on Spotify's forum, and staff had not answered by December 22, 2026.",
+    "claimIds": []
+   },
+   {
+    "text": "Whether Spotify bars every AI agent, or only one that is controlled by voice, eyes or gestures. Its sentence can be read both ways.",
+    "claimIds": [
+     "spotify-22"
+    ]
+   }
+  ],
+  "outdated": [
+   {
+    "old": "You need 250,000 monthly users before you can apply.",
+    "now": "That minimum is gone. Any registered business can apply.",
+    "claimIds": [
+     "spotify-9"
+    ]
+   },
+   {
+    "old": "Spotify connections last forever.",
+    "now": "Every user must sign in again 6 months after authorizing.",
+    "claimIds": [
+     "spotify-21"
+    ]
+   },
+   {
+    "old": "Use http://localhost while you develop.",
+    "now": "Spotify rejects localhost. Use an explicit loopback address with a port.",
+    "claimIds": [
+     "spotify-20"
+    ]
+   }
+  ]
+ }
+}

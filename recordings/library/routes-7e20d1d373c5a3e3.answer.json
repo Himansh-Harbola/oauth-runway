@@ -1,0 +1,82 @@
+{"producer": "claude-opus-5-6", "value": {
+"outcome": "own_app",
+"outcomeClaimIds": ["docusign-5", "docusign-1", "docusign-22", "docusign-t1", "docusign-p2"],
+"fork": null,
+"routes": [
+{
+"audience": "me",
+"variant": null,
+"providerName": "Integration key in a developer (demo) account",
+"exists": "yes",
+"creation": "open",
+"review": "optional_lifts_limit",
+"limitKind": "environment",
+"gates": [{"kind": "plan", "claimIds": ["docusign-4", "docusign-28"]}],
+"summary": "You can test a new integration key in the demo environment at once. Demo envelopes are not legally binding. Live use needs go-live from a paid production account.",
+"summaryClaimIds": ["docusign-1", "docusign-2", "docusign-3", "docusign-4"],
+"accessClaimIds": ["docusign-1"],
+"eligibilityClaimIds": [],
+"limitClaimIds": ["docusign-2", "docusign-24"],
+"reviewClaimIds": ["docusign-3", "docusign-11", "docusign-14"],
+"costClaimIds": ["docusign-15", "docusign-4"],
+"waitStageClaimIds": ["docusign-10"],
+"workItems": ["create_account", "create_app_console", "redirect_and_scopes", "first_connection", "promote_to_production"]
+},
+{
+"audience": "pilot",
+"variant": null,
+"providerName": "Public integration",
+"exists": "yes",
+"creation": "company_or_partner_only",
+"review": "needed_before_outside_users",
+"limitKind": "environment",
+"gates": [],
+"summary": "Customers who connect their own accounts make this a public integration. You must join the Docusign Partner Program and promote your key to production first.",
+"summaryClaimIds": ["docusign-5", "docusign-3", "docusign-p2"],
+"accessClaimIds": [],
+"eligibilityClaimIds": ["docusign-5"],
+"limitClaimIds": ["docusign-2"],
+"reviewClaimIds": ["docusign-3", "docusign-p2", "docusign-12", "docusign-11", "docusign-14", "docusign-29"],
+"costClaimIds": ["docusign-13", "docusign-30"],
+"waitStageClaimIds": ["docusign-10"],
+"workItems": ["partner_application", "reviewer_questions", "promote_to_production"]
+},
+{
+"audience": "everyone",
+"variant": null,
+"providerName": "Public integration",
+"exists": "yes",
+"creation": "company_or_partner_only",
+"review": "needed_before_outside_users",
+"limitKind": "environment",
+"gates": [],
+"summary": "You must join the Docusign Partner Program and promote your key to production. After promotion, the key can make API calls against any account.",
+"summaryClaimIds": ["docusign-5", "docusign-3", "docusign-p2"],
+"accessClaimIds": [],
+"eligibilityClaimIds": ["docusign-5"],
+"limitClaimIds": ["docusign-2", "docusign-24"],
+"reviewClaimIds": ["docusign-3", "docusign-p2", "docusign-12", "docusign-11", "docusign-14", "docusign-29"],
+"costClaimIds": ["docusign-13", "docusign-30"],
+"waitStageClaimIds": ["docusign-10"],
+"workItems": []
+}
+],
+"otherRoutes": [
+{"text": "Each customer creates an integration key in their own Docusign account and gives it to your app. This was suggested on the Docusign forum for products that cannot join the Partner Program.", "claimIds": ["docusign-8"]},
+{"text": "The Docusign MCP server is a separate product path. A production integration key needs Docusign approval before it works with that server.", "claimIds": ["docusign-25"]},
+{"text": "Any Docusign developer account can test your app in the demo environment. This is for testing, not for live customers.", "claimIds": ["docusign-p1"]},
+{"text": "The old go-live rule of making 20 API calls first has been removed. Ignore older guides that ask for it.", "claimIds": ["docusign-19"]}
+],
+"startEarly": [
+{"text": "Apply to the Docusign Partner Program now. Joining can take several weeks.", "claimIds": ["docusign-9", "docusign-5"], "audience": "pilot"},
+{"text": "Ask Docusign about company size before you rely on the Partner Program. One company reported on the forum that it was rejected for having fewer than 20 employees.", "claimIds": ["docusign-7"], "audience": "pilot"},
+{"text": "Build Digital Referral into a new eSignature integration. It is required before you can receive the free partner production account.", "claimIds": ["docusign-29"], "audience": "pilot"}
+],
+"clockNotes": [
+{"text": "Choose the right integration type before you submit. Once the app is in review or live you cannot change it, and must contact Docusign Customer Support.", "claimIds": ["docusign-17"], "audience": "me"},
+{"text": "Request the status of each envelope no more than once per 15 minutes. Going over is flagged and can make the app fail go-live review.", "claimIds": ["docusign-31"], "audience": "me"},
+{"text": "Check that your account can promote a key before you pay for a plan. Go-live requires a production enterprise account or an API plan. One Business Pro user reported that promotion was refused.", "claimIds": ["docusign-28", "docusign-16"], "audience": "me"},
+{"text": "Most accounts must pass identity verification before they can submit an app.", "claimIds": ["docusign-14"], "audience": "me"}
+],
+"conflicts": []
+}}
