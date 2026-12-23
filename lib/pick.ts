@@ -23,6 +23,8 @@ function trackOf(view: Pick<GuideView, 'steps' | 'routes' | 'fork'>, who: Audien
   return carried(best) ? best : variant
 }
 const CREATES = /\b(create|register|set up|make|add)\b.*\b(app|client|connection|integration|project)\b/i, CLIENT = /\b(create|register|set up|make|add)\b.*\b(oauth|client)\b/i
+/** The keys that go to Composio. A token for one workspace, or for setting things up, is a secret too, and it is not one of them. */
+const copiesKeys = (s: StepView) => s.kind === 'copy_secret' && (!/\btokens?\b/i.test(s.title) || /\b(?:secrets?|client|consumer|credentials?)\b/i.test(s.title))
 /**
  * The steps for one audience: its own, and the earlier ones that carry over. Where an OAuth app is created, the two Composio
  * steps go where they are needed: the address before the app exists, the keys right before the first connection, or once the app is set up when a review comes first.
@@ -33,19 +35,19 @@ export function stepsFor(view: Pick<GuideView, 'steps' | 'routes' | 'composio' |
   if (!view.composio || !steps.length || !makesApp(view, who, variant)) return steps
   const first = (test: (s: StepView) => boolean, from = 0) => { const i = steps.findIndex((s, n) => n >= from && test(s)); return i < 0 ? null : i }
   const made = first(s => s.kind !== 'copy_secret' && CLIENT.test(s.title)) ?? first(s => (s.kind !== 'copy_secret' && CREATES.test(s.title)) || s.kind === 'api_create' || s.kind === 'prefilled_link') ?? first(s => s.kind === 'console_form' || s.kind === 'write_code') ?? 0
-  const secrets = steps.map((s, n) => s.kind === 'copy_secret' ? n + 1 : 0), setUp = steps[made].who === who ? made + 1 : steps.filter(s => ORDER.indexOf(s.who) <= ORDER.indexOf(steps[made].who)).length
+  const secrets = steps.map((s, n) => copiesKeys(s) ? n + 1 : 0), setUp = steps[made].who === who ? made + 1 : steps.filter(s => ORDER.indexOf(s.who) <= ORDER.indexOf(steps[made].who)).length
   const connect = first(s => s.kind === 'test_connection' || s.kind === 'customer_admin', made + 1), review = first(s => s.kind === 'submit_review' || s.kind === 'provider_review', made + 1), ready = Math.max(made + 1, ...(secrets.some(Boolean) ? secrets : [setUp]))
   // Reviewers and the first users need a working connection, so the keys never wait for the approval, unless the keys themselves do.
   // Whatever stands first, nobody can connect before Composio has the keys.
   const keys = connect !== null ? Math.min(connect, review === null || connect < review ? connect : ready) : ready
   const [address, handOver] = view.composio
   // Keys copied for a wider audience are not the ones the developer tested with.
-  const newer = steps.slice(0, keys).findLast(s => s.kind === 'copy_secret'), tested = !!newer && newer.who !== 'me' && view.steps.some(s => s.who === 'me' && s.kind === 'test_connection' && (s.variant === null || s.variant === variant))
+  const newer = steps.slice(0, keys).findLast(copiesKeys), tested = !!newer && newer.who !== 'me' && view.steps.some(s => s.who === 'me' && s.kind === 'test_connection' && (s.variant === null || s.variant === variant))
   // One audience may have a step that copies the keys while another has none: the sentence belongs to the list on the screen, not to the whole guide.
-  const told = steps.slice(0, keys).some(s => s.kind === 'copy_secret'), detail = `${told ? '' : handOver.copyFirst ?? ''}${handOver.detail}`
+  const told = steps.slice(0, keys).some(copiesKeys), detail = `${told ? '' : handOver.copyFirst ?? ''}${handOver.detail}`
   const give = { ...handOver, detail: tested ? `If you connected your own account before, put these keys in place of the ones you used then. ${detail}` : detail }
   // Some providers hand out test keys first and the real ones after the review. The second pair has to follow the first.
-  const again = steps.findLastIndex((s, n) => n >= keys && s.kind === 'copy_secret') + 1, rest = steps.slice(keys)
+  const again = steps.findLastIndex((s, n) => n >= keys && copiesKeys(s)) + 1, rest = steps.slice(keys)
   if (again) rest.splice(again - keys, 0, { ...give, key: `${give.key}-new`, who: steps[again - 1].who, title: give.title.replace('Give the', 'Give the new'), detail: `These replace the keys you tested with. ${handOver.detail}` })
   return [...steps.slice(0, made), { ...address, who: steps[made].who }, ...steps.slice(made, keys), { ...give, who: steps[keys - 1].who }, ...rest]
 }

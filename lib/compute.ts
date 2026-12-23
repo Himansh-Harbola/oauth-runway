@@ -57,7 +57,7 @@ export function compute({ routes, steps }: { routes: DraftRoutes; steps: DraftSt
     return { audience: route.audience, variant: route.variant, level, because, notTested, cap: capOf(route, facts), gates: gatesOf(route, facts), work, wait, signLine: signLine(route, level, work, wait, facts) }
   })
   return {
-    routes: made,
+    routes: made, ...(timed && { timed }),
     conflicts: [...routes.conflicts.map(c => ({ ...c, by: 'writer' as const })), ...missed.map(c => ({ ...c, by: 'code' as const }))],
     alwaysShown: { aiRules: about('ai_rules'), cannotUndo: about('irreversible'), timing: about('review_time').filter(id => !made.some(r => r.wait.stages.some(s => s.claimId === id))) },
     removed,

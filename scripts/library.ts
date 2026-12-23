@@ -13,7 +13,7 @@ import { writeRoutes, writeSteps } from '../lib/pipeline/write.ts'
 import { makerOf } from '../lib/products.ts'
 
 /** What a review found missing after the guide was written: new facts, sentences for a step that exists, new steps, and conditions for the top of a route. The writer never saw them, so its saved answers still fit. */
-type Added = { claims: Claim[]; edits: { step: string; add: string; claimIds: string[]; doneWhen?: string; title?: string; /** The step moves to the place in front of this one. */ before?: string }[]; /** More words for the way out of a known problem. */ fixes?: { symptom: string; add: string; claimIds: string[] }[]; steps: { before: string; step: DraftSteps['steps'][number] }[]; /** The provider's own words in place of a sentence that said less than they do. */ aiRules?: DraftSteps['aiRules']; conditions: { audience: Audience; claimIds: string[] }[]; /** Kinds of work the new steps ask for, so the estimate counts them. */ work?: { audience: Audience; items: WorkItem[] }[] }
+type Added = { claims: Claim[]; edits: { step: string; add: string; claimIds: string[]; doneWhen?: string; title?: string; /** The step moves to the place in front of this one. */ before?: string }[]; /** More words for the way out of a known problem. */ fixes?: { symptom: string; add: string; claimIds: string[] }[]; steps: { before: string; step: DraftSteps['steps'][number] }[]; /** The provider's own words in place of a sentence that said less than they do. */ aiRules?: DraftSteps['aiRules']; conditions: { audience: Audience; claimIds: string[] }[]; /** Kinds of work the new steps ask for, so the estimate counts them. */ work?: { audience: Audience; items: WorkItem[] }[]; /** Problems the writer did not know. */ blockers?: DraftSteps['blockers']; /** Rules for AI products that came later. */ rules?: DraftSteps['aiRules']; /** Other ways in, told first. */ otherRoutes?: DraftRoutes['otherRoutes']; conflicts?: DraftRoutes['conflicts']; /** A summary or an early hint that said too much or too little, in better words. */ reworded?: { was: string; now: string; claimIds: string[] }[] }
 type Source = { added?: Added; console?: Guide['app']['console']; slug: string; name: string; site: string; toolkit?: string; timed?: Timed; authorizeUrl: string; tokenUrl: string; quotesMatchedAt: string; challengedBy: string; personReadAt: string | null; notes: Guide['notes']; observations: Observation[]; claims: Claim[] }
 function withAdded(slug: string, routes: DraftRoutes, steps: DraftSteps, added: Added, claims: Claim[], observations: Observation[]): { routes: DraftRoutes; steps: DraftSteps } {
   const list = steps.steps.map(s => ({ ...s })), at = (title: string) => { const i = list.findIndex(s => s.title === title); if (i < 0) throw new Error(`${slug}: no step is called "${title}"`); return i }
@@ -21,13 +21,18 @@ function withAdded(slug: string, routes: DraftRoutes, steps: DraftSteps, added: 
   const blockers = steps.blockers.map(b => { const f = added.fixes?.find(f => f.symptom === b.symptom); return f ? { ...b, fix: `${b.fix} ${f.add}`, claimIds: [...new Set([...b.claimIds, ...f.claimIds])] } : b })
   for (const f of added.fixes ?? []) if (!steps.blockers.some(b => b.symptom === f.symptom)) throw new Error(`${slug}: no problem is called "${f.symptom}"`)
   for (const s of added.steps) list.splice(at(s.before), 0, s.step)
+  // The costliest problem stands first.
+  const COST = ['dead_end', 'weeks', 'hours', 'minutes'], problems = added.blockers ? [...blockers, ...added.blockers].sort((a, b) => COST.indexOf(a.cost) - COST.indexOf(b.cost)) : blockers
+  const better = (text: string) => added.reworded?.find(r => r.was === text), startEarly = routes.startEarly.map(l => { const r = better(l.text); return r ? { ...l, text: r.now, claimIds: r.claimIds } : l })
+  for (const r of added.reworded ?? []) if (![...routes.startEarly.map(l => l.text), ...routes.routes.map(x => x.summary)].includes(r.was)) throw new Error(`${slug}: no sentence says "${r.was}"`)
   const opened = routes.routes.map(r => {
     const ids = added.conditions.filter(c => c.audience === r.audience).flatMap(c => c.claimIds), had = r.gates.find(g => g.kind === 'eligibility')
     const workItems = [...new Set([...r.workItems, ...(added.work ?? []).filter(w => w.audience === r.audience).flatMap(w => w.items)])]
-    return { ...r, workItems, gates: ids.length ? [...r.gates.filter(g => g !== had), { kind: 'eligibility' as const, claimIds: [...ids, ...had?.claimIds ?? []] }] : r.gates }
+    const said = better(r.summary)
+    return { ...r, ...(said && { summary: said.now, summaryClaimIds: said.claimIds }), workItems, gates: ids.length ? [...r.gates.filter(g => g !== had), { kind: 'eligibility' as const, claimIds: [...ids, ...had?.claimIds ?? []] }] : r.gates }
   })
   // The same guard as for a model: a sentence with a number that none of its sources contain does not get in.
-  const checked = guard({ ...routes, routes: opened }, { ...steps, steps: list, blockers, aiRules: steps.aiRules.map(r => added.aiRules?.find(a => a.claimIds.join() === r.claimIds.join()) ?? r) }, new Map(claims.map(c => [c.id, c])), observations)
+  const checked = guard({ ...routes, routes: opened, startEarly, otherRoutes: [...added.otherRoutes ?? [], ...routes.otherRoutes], conflicts: [...routes.conflicts, ...added.conflicts ?? []] }, { ...steps, steps: list, blockers: problems, aiRules: [...steps.aiRules.map(r => added.aiRules?.find(a => a.claimIds.join() === r.claimIds.join()) ?? r), ...added.rules ?? []] }, new Map(claims.map(c => [c.id, c])), observations)
   if (checked.removed.length) throw new Error(`${slug}: ${JSON.stringify(checked.removed[0])}`)
   return checked
 }

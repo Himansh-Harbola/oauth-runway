@@ -35,7 +35,7 @@ export const Grades = ({ name, rows }: { name: string; rows: Grade[] }) => (
     <p className="ck-ruler" aria-hidden="true"><span>App</span><span><i>0</i><i>5</i><i>10</i></span><span>Grade</span><span>Biggest fault left</span></p>
     <ol aria-label={name}>
       {[...rows].sort((a, b) => b.grade - a.grade).map((r, i) => (
-        <li key={r.name} style={{ '--i': i, '--grade': `${r.grade * 10}%`, '--first': `${(r.first ?? 0) * 10}%` } as React.CSSProperties}>
+        <li key={r.name + (r.note ?? '')} style={{ '--i': i, '--grade': `${r.grade * 10}%`, '--first': `${(r.first ?? 0) * 10}%` } as React.CSSProperties}>
           <p className="ck-app"><Logo slug={r.logo} name={r.name} side={36} /><span>{r.href ? <Link href={r.href} prefetch={false}>{r.name}</Link> : <b>{r.name}</b>}{r.note && <small>{r.note}</small>}</span></p>
           <span className="ck-track" aria-hidden="true"><i className="ck-bar" />{r.first !== null && <i className="ck-first" />}</span>
           <p className="ck-grade num"><span className="hidden">Grade: </span><b>{r.grade}</b><span className="hidden"> out of 10. </span>{r.first !== null && <small>first {r.first}</small>}</p>

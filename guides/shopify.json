@@ -1836,6 +1836,84 @@
    "support": "yes",
    "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
    "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "For a service that only accepts trusted addresses, add Composio's outbound IP addresses to its allowlist when you use your own app.",
+   "quote": "If you use your own OAuth app or API credentials with one of these services, add Composio's outbound IP addresses to its allowlist.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "shopify-a19",
+   "url": "https://docs.composio.dev/docs/security/outbound-ips",
+   "finalUrl": "https://docs.composio.dev/docs/security/outbound-ips",
+   "pageTitle": "Outbound IP addresses (/docs/security/outbound-ips)",
+   "sourceKind": "composio",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.748Z",
+   "pageHash": "773686654ef71cb1",
+   "context": "txt. fetch it to find every page. some services only accept requests from ip addresses you trust, such as a salesforce connected app with ip restrictions or a gong oauth integration with trusted ips. if you use your own oauth app or api credentials with one of these services, add composio's outbound ip addresses to its allowlist. ip addresses [ ip-addresses] requests to connected services, including oauth authorization, token refreshes, and tool calls, come from the addresses of the composio cloud region your organization is ",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Composio lists the addresses for each region. Add every address of your region, because a partial list makes connections fail now and then.",
+   "quote": "Add every address for your region. Requests can come from any of them, so a partial list makes connections fail intermittently.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "shopify-a20",
+   "url": "https://docs.composio.dev/docs/security/outbound-ips",
+   "finalUrl": "https://docs.composio.dev/docs/security/outbound-ips",
+   "pageTitle": "Outbound IP addresses (/docs/security/outbound-ips)",
+   "sourceKind": "composio",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.749Z",
+   "pageHash": "773686654ef71cb1",
+   "context": "s-region] 52.72.72.59/32 54.243.138.89/32 eu region [ eu-region] the eu region sends requests from these addresses in aws frankfurt ( eu-central-1). 18.193.12.236/32 52.59.29.216/32 63.183.253.249/32 add every address for your region. requests can come from any of them, so a partial list makes connections fail intermittently. if you use the same oauth app or credentials in both regions, add both lists. a byoc deployment or a self-hosted installation sends requests from its own network, not from these addresses. allowlist ",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "cost",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "You keep all of your first $1,000,000 USD of lifetime app revenue and 85% of what comes after. A 2.9% processing fee applies to all billing.",
+   "quote": "You keep 100% of your first $1,000,000 USD in lifetime gross app revenue, and 85% of earnings above that. Only revenue earned on or after January 1, 2025 counts toward this threshold. All billing is subject to a 2.9% processing fee and applicable sales tax.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "shopify-a21",
+   "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+   "finalUrl": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+   "pageTitle": "Revenue share for Shopify App Store developers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.750Z",
+   "pageHash": "704eeb977d4603dd",
+   "context": "are' md: 'https://shopify.dev/docs/apps/launch/distribution/revenue-share.md' --- revenue share for shopify app store developers shopify's revenue share model is designed to help app developers grow. you keep 100% of your first $1,000,000 usd in lifetime gross app revenue, and 85% of earnings above that. only revenue earned on or after january 1, 2025 counts toward this threshold. all billing is subject to a 2.9% processing fee and applicable sales tax. get started to access the revenue share plan, you need to register with the shopify app store for a one-time fee of $19 usd per partner account. if you distribute your app to multiple merchants, you ",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
   }
  ],
  "observations": [],
@@ -2200,12 +2278,14 @@
      "variant": null,
      "kind": "console_form",
      "title": "Set an IP allowlist for the custom app",
-     "detail": "A custom app created after November 20, 2026 must have an IP allowlist before you can install it on a store outside your organization. From January 1, 2027 this covers every custom app, whenever it was created. List every address that will call Shopify for your product. Calls from any other address fail with a 403 once enforcement is on.",
-     "doneWhen": "The app's settings show your saved addresses.",
+     "detail": "A custom app created after November 20, 2026 must have an IP allowlist before you can install it on a store outside your organization. From January 1, 2027 this covers every custom app, whenever it was created. List every address that will call Shopify for your product. Calls from any other address fail with a 403 once enforcement is on. If Composio makes the calls, add all of Composio's outbound addresses for your region. They are on its page Outbound IP addresses.",
+     "doneWhen": "The settings show every address that will call Shopify, including those of Composio if you use it.",
      "claimIds": [
       "shopify-29",
       "shopify-8",
-      "shopify-10"
+      "shopify-10",
+      "shopify-a19",
+      "shopify-a20"
      ]
     },
     {
@@ -2329,12 +2409,14 @@
      "variant": null,
      "kind": "console_form",
      "title": "Set and enforce an IP allowlist for the public app",
-     "detail": "Public apps must configure and enforce an IP allowlist in the Dev Dashboard. List every address that will call Shopify for your product. Calls from any other address fail with a 403. On January 15, 2027 Shopify uninstalls public apps without an allowlist from all stores and removes them from the App Store permanently.",
-     "doneWhen": "The Dev Dashboard shows the allowlist as enforced, and a call from your server succeeds.",
+     "detail": "Public apps must configure and enforce an IP allowlist in the Dev Dashboard. List every address that will call Shopify for your product. Calls from any other address fail with a 403. On January 15, 2027 Shopify uninstalls public apps without an allowlist from all stores and removes them from the App Store permanently. If Composio makes the calls, add all of Composio's outbound addresses for your region. They are on its page Outbound IP addresses.",
+     "doneWhen": "The Dev Dashboard shows the allowlist as enforced, and a call succeeds from wherever your product calls Shopify.",
      "claimIds": [
       "shopify-9",
       "shopify-10",
-      "shopify-35"
+      "shopify-35",
+      "shopify-a19",
+      "shopify-a20"
      ]
     },
     {
@@ -2375,10 +2457,11 @@
      "variant": null,
      "kind": "write_code",
      "title": "Take merchant payments through Shopify",
-     "detail": "Do this if you charge merchants for the app. Apps that bill outside Shopify cannot be distributed through the App Store, unless Shopify has told you otherwise. Remove any outside checkout from the install and upgrade screens.",
+     "detail": "Do this if you charge merchants for the app. Apps that bill outside Shopify cannot be distributed through the App Store, unless Shopify has told you otherwise. Remove any outside checkout from the install and upgrade screens. Count on a processing fee of 2.9% on all billing. Shopify takes no share of your first $1,000,000 USD of lifetime app revenue.",
      "doneWhen": "A test upgrade goes through Shopify billing.",
      "claimIds": [
-      "shopify-23"
+      "shopify-23",
+      "shopify-a21"
      ]
     },
     {
@@ -2564,9 +2647,10 @@
      "symptom": "API calls fail with a 403.",
      "errorText": null,
      "cause": "The call came from an address outside your IP allowlist, or Shopify could not confirm the address.",
-     "fix": "Add every address that calls Shopify for your product to the allowlist.",
+     "fix": "Add every address that calls Shopify for your product to the allowlist. If Composio makes the calls, its outbound addresses must be on the list too.",
      "claimIds": [
-      "shopify-10"
+      "shopify-10",
+      "shopify-a19"
      ],
      "cost": "hours"
     },

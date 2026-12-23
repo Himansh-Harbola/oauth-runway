@@ -31,7 +31,7 @@ const NOW: Record<StageName, (name: string) => string> = {
 const QUIET = 45
 
 /** A run from its first second to the finished guide, which takes over at the same address. */
-export function Live({ run: opened, events: told, first, now: served, thinks, hardStop }: { run: Run; events: RunEvent[]; first: Answer; now: number; thinks: boolean; hardStop: number }) {
+export function Live({ run: opened, events: told, first, now: served, thinks, hardStop, joined }: { run: Run; events: RunEvent[]; first: Answer; now: number; thinks: boolean; hardStop: number; /** Somebody else started this run. */ joined: boolean }) {
   const [nudge, setNudge] = useState(0), { run, events, offline } = useRun(opened, told, nudge)
   const s = useMemo(() => story(run, events, thinks), [run, events, thinks]), working = s.phase === 'working', now = useNow(served, working)
   const [other, setOther] = useState(false), [wanted, setWanted] = useState<string | null>(null), heading = useRef<HTMLHeadingElement>(null)
@@ -107,6 +107,7 @@ export function Live({ run: opened, events: told, first, now: served, thinks, ha
                 <div className="live-now" ref={tower}>
                   <h1 ref={heading} tabIndex={-1}><span className="hidden">{name}: </span><span key={title} className="live-in">{title}</span></h1>
                   {text && <p className="live-text">{text}</p>}
+                  {joined && working && <p className="live-text">Somebody asked for this app shortly before you. You are watching the same run.</p>}
                   {working && <p className="live-next">Next: {next ? lower(next.title) : thinks ? 'the guide opens here by itself' : 'what it found opens here by itself'}.</p>}
                 </div>
                 {asking && <SiteForm main label={s.asks?.options.length ? 'None of these? Paste its website' : 'Paste its website'} button="Use this website" options={s.asks?.options} action={giveSite} />}

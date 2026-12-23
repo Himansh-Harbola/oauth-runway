@@ -12,7 +12,7 @@ import type { Removed } from '../guard.ts'
 import { makerOf } from '../products.ts'
 import { canThink, emptyCoverage, noteSearches, restOver, stage, type ReadPage, type Run } from './context.ts'
 import { discover } from './discover.ts'
-import { findFacts, readAgain, type Rejected } from './facts.ts'
+import { byRules, findFacts, readAgain, type Facts, type Rejected } from './facts.ts'
 import { planGap, verdictOpen, whatIsLeft, worthAsking } from './gap.ts'
 import { identify, type Unsure } from './identify.ts'
 import { authorizeUrlIn, read } from './read.ts'
@@ -53,7 +53,7 @@ export async function research(job: Job, tools: Tools): Promise<Result> {
     signal: tools.signal ? AbortSignal.any([tools.signal, limit]) : limit, seconds: () => (Date.now() - begun) / 1000 }
 
   // Filled in as the run goes, so that stopping at any moment still leaves something true to show.
-  const so_far = { oauth: { authorizeUrl: null, tokenUrl: null, pkce: [], registers: false } as Guide['app']['oauth'], observations: [] as Observation[], claims: [] as Claim[], rejected: [] as Rejected[], pages: [] as ReadPage[], routes: null as DraftRoutes | null, steps: null as DraftSteps | null, removed: [] as Removed[] }
+  const so_far = { oauth: { authorizeUrl: null, tokenUrl: null, pkce: [], registers: false } as Guide['app']['oauth'], observations: [] as Observation[], claims: [] as Claim[], rejected: [] as Rejected[], heard: false, pages: [] as ReadPage[], routes: null as DraftRoutes | null, steps: null as DraftSteps | null, removed: [] as Removed[] }
 
   const work = async () => {
     const places = await stage(run, 'discover', async () => { const d = await discover(run); return { ...d, chosen: await select(run, d.candidates) } })
@@ -62,14 +62,14 @@ export async function research(job: Job, tools: Tools): Promise<Result> {
     so_far.oauth.authorizeUrl ??= authorizeUrlIn(so_far.pages, run)
     const clock = AbortSignal.timeout(Math.max(1, Math.round((tools.hardStopSeconds * LAST_END - run.seconds()) * 1000))), reading: Run = { ...run, signal: AbortSignal.any([run.signal, clock]) }
     const facts = await stage(run, 'extract', () => findFacts(reading, so_far.pages))
-    so_far.claims = facts.claims; so_far.rejected = facts.rejected
+    so_far.claims = facts.claims; so_far.rejected = facts.rejected; so_far.heard = !!facts.heard
 
     const open = worthAsking(so_far.claims), early = () => run.seconds() < tools.hardStopSeconds * LAST_START
     if (open.length) tell({ type: 'open', questions: open })
     if (canThink(run) && so_far.pages.length && early()) await stage(run, 'gap', async () => {
       let over = false
       // What arrives while the guide is being written would be in none of its sentences, so it is left out.
-      const keep = (more: { claims: Claim[]; rejected: Rejected[] }, pages: ReadPage[] = []) => { if (over) return; so_far.pages.push(...pages); so_far.claims.push(...more.claims); so_far.rejected.push(...more.rejected) }
+      const keep = (more: Facts, pages: ReadPage[] = []) => { if (over) return; so_far.heard ||= !!more.heard; so_far.pages.push(...pages); so_far.claims.push(...more.claims); so_far.rejected.push(...more.rejected) }
       const looks = async () => {
         let unreadTwice = [...so_far.pages]
         for (let look = 1; look <= MOST_LOOKS && early(); look++) {
@@ -100,12 +100,16 @@ export async function research(job: Job, tools: Tools): Promise<Result> {
   const stopped = new Promise<void>(resolve => run.signal.addEventListener('abort', () => setTimeout(resolve, 1500), { once: true }))
   await Promise.race([work().catch(error => { if (!run.signal.aborted) coverage.skipped.push(`stopped early: ${error instanceof Error ? error.message.slice(0, 120) : 'error'}`) }), stopped])
 
+  // A free key can be over its limit for the day. When no model answered about a single page, the sentences that rules find are better than an empty guide.
+  const mute = canThink(run) && !so_far.heard && so_far.pages.length > 0, raw = mute || !canThink(run)
+  if (mute) so_far.claims = byRules(run, so_far.pages).claims
+
   coverage.createAppSourced = so_far.claims.some(c => c.question === 'create_app' && decides(c)); coverage.seconds = Math.round(run.seconds())
   const officialSites = found.sites.list().filter(s => s.standing !== 'reported').map(({ site, signals }) => ({ site, signals }))
   const outcome = outcomeOf(so_far.routes, so_far.claims, hint), complete = so_far.routes && (outcome.outcome !== 'own_app' || so_far.steps)
   const guide: Guide = { ...blank, ...outcome,
-    status: !canThink(run) ? 'rules_only' : !complete ? 'partial' : tools.models.every(m => m.live) ? 'live' : 'recorded',
-    producer: [...run.usedModels].sort().join(' + ') || 'word rules', quotesMatchedAt: so_far.claims.length ? started.toISOString() : null,
+    status: raw ? 'rules_only' : !complete ? 'partial' : tools.models.every(m => m.live) ? 'live' : 'recorded',
+    producer: raw ? 'word rules' : [...run.usedModels].sort().join(' + ') || 'word rules', quotesMatchedAt: so_far.claims.length ? started.toISOString() : null,
     app: { name: found.name, site: found.site, identity: found.how, officialSites, composio, oauth: so_far.oauth, console: consoleOf(so_far.pages, url => { const site = siteOf(url); return !!site && found.sites.standing(site) !== 'reported' }) },
     claims: so_far.claims, observations: so_far.observations, draft: so_far.routes ? { routes: so_far.routes, steps: so_far.steps } : null,
     computed: so_far.routes ? compute({ routes: so_far.routes, steps: so_far.steps }, so_far.claims, so_far.observations, coverage, so_far.removed, undefined, makerOf({ name: found.name, officialSites })) : null,

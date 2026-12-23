@@ -27,7 +27,7 @@ const grow = (s: Segment, n: number) => ({ flexGrow: s.kind === 'open' ? 2 : sha
 
 export function Time({ view, route, who }: { view: GuideView; route: RouteView; who: Audience }) {
   const clock = view.clock.filter(c => reaches(c.who, who)), tried = view.tried.filter(t => reaches(t.who, who)), works = route.level === 'review_first' && route.cap
-  const paid = new Set(route.gates.flatMap(g => g.proof.slice(0, 5))), costs = view.costs.filter(c => reaches(c.who, who) && !paid.has(c.proof[0]))
+  const paid = new Set(route.gates.flatMap(g => g.proof.slice(0, 5))), costs = view.costs.filter(c => reaches(c.who, who) && (!c.variant || !route.variant || c.variant === route.variant) && !paid.has(c.proof[0]))
   const shown = new Set([...clock.flatMap(c => c.proof), ...route.bar.flatMap(s => s.proof)]), timing = route.level === 'review_first' ? view.timing.filter(t => !shown.has(t.proof[0])).slice(0, 6) : []
   const fact = (id: string): Line => ({ text: view.proofs[id].statement, proof: [id] }), said = (ids: string[]) => ids.filter(id => view.proofs[id]).map(fact)
   return (
@@ -53,7 +53,8 @@ export function Time({ view, route, who }: { view: GuideView; route: RouteView; 
           </div>
         )}
       <div className="g-tiles">
-        {route.gates.map(g => <Tile key={g.kind} icon={GATE[g.kind][0]} tone={GATE[g.kind][1]} title={upper(g.words)}><Lines lines={said(g.proof.slice(0, 5))} most={2} /></Tile>)}
+        {!route.stopped && route.work.parts.length > 0 && <Tile icon="clock" title={`What the ${route.work.words} consist of`}><Lines lines={route.work.parts.map(text => ({ text, proof: [] }))} most={5} /></Tile>}
+        {route.gates.map(g => <Tile key={g.words} icon={GATE[g.kind][0]} tone={GATE[g.kind][1]} title={upper(g.words)}><Lines lines={said(g.proof.slice(0, 5))} most={2} /></Tile>)}
         {route.wait.sum && <Tile icon="wait" tone="hold" title={`${upper(route.wait.words)} in all`}><p>Our sum, if the stages run back to back. {view.name} gives each stage, not the total{route.wait.rough ? ', and guarantees none of them' : ''}.</p></Tile>}
         {route.wait.longer && view.proofs[route.wait.longer] && <Tile icon="wait" tone="hold" title="It can take months"><Cited ids={[route.wait.longer]}>{view.proofs[route.wait.longer].statement}</Cited></Tile>}
         {route.level === 'gated' && route.stopped && !route.closed && <Tile icon="key" title="If you qualify"><p>About {route.work.words} of work, our estimate. Then a review: {route.wait.words}.</p>{route.wait.stages.length > 0 && <Lines lines={said(route.wait.stages.map(s => s.proof))} />}</Tile>}

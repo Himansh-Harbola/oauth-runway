@@ -47,6 +47,7 @@ Google showed these limits for our key in AI Studio on 23 December 2026. Every m
 - The better models allow 100 calls a day together, two for each run. On the first evening Helium and 3.6 Flash were used up after six runs and our tests, and the others were often overloaded.
 - When the better models are used up or overloaded, Flash Lite writes the guide too. It is simpler then.
 - The two Flash Lite models return fewer facts than Claude Haiku 5.5 did in our trials. So they get one page at a time, with the passages pointed out that sound like a rule. They still file some facts under the wrong question or the wrong people. Code corrects the cases that we saw.
+- The two share the reading, and each fact goes for its second look to the one that did not write it. Only when that one is over its limit does the same model look again.
 - Any of these models can be overloaded for a few seconds or for minutes. The next one then gets the question at once. If none answers in time, the guide is partial and says so.
 - Two runs at the same time share the calls of a minute, so both are slower. We have not measured by how much.
 
@@ -61,20 +62,21 @@ Google showed these limits for our key in AI Studio on 23 December 2026. Every m
 | Provider | Still open |
 |---|---|
 | DocuSign | Whether a small company can join the partner program. The page with the entry rules did not load for us. One small company reported a rejection for having fewer than 20 employees. |
-| DocuSign | Which paid plans are enough to go live. A developer was refused with Business Pro, and DocuSign staff did not say which plan works. |
-| DocuSign | Which integrations are promoted automatically. DocuSign only says that some may qualify. |
+| DocuSign | Which paid plans are enough to go live. A developer was refused with Business Pro, and Docusign staff did not say which plan works. |
+| DocuSign | Which integrations are promoted automatically. Docusign only says that some may qualify. |
 | DocuSign | What the partner program costs, and how long the partner application takes. |
-| DocuSign | Whether a first customer could use your app as a private custom integration, without the partner program. DocuSign's older go-live section puts integrations that your customers' employees use internally in that group, but calls an app that many customers connect a public integration. |
+| DocuSign | Whether a first customer could use your app as a private custom integration, without the partner program. Docusign's older go-live section puts integrations that your customers' employees use internally in that group, but calls an app that many customers connect a public integration. |
 | GitHub | Whether GitHub reviews OAuth apps. We found no page that asks for a review, and none that says there is no review. |
 | GitHub | How long a GitHub Marketplace listing takes to be reviewed. You need a listing only to be found or sold there. |
 | GitHub | Rules written for AI products. We checked sections H and J of the Terms of Service and found none. |
 | Google | What the security assessment costs for Gmail. The only prices Google publishes are on its Health API page. |
 | Google | Who gets the free assessment tier that Google's FAQ mentions. |
 | Google | Whether adding a permission during a review starts the review again. |
+| Google | Whether Composio's Gmail toolkit will go through Google's MCP servers by February 1, 2027. Composio's Gmail page did not mention the rule on December 23, 2026. |
 | HubSpot | What a customer sees when your app already has 25 installs and they try to connect. |
 | HubSpot | How long reviews take in practice. HubSpot's forum thread about it did not load for us. |
 | HubSpot | How long a refresh token lasts, and what makes a customer connect again. |
-| LinkedIn | How long the Community Management review takes. We found no published time. The 30 business days you may read about are for its Advertising API. |
+| LinkedIn | How long the Community Management review takes. LinkedIn publishes no time. The 30 business days you may read about are for its Advertising API. |
 | LinkedIn | What a "default page" is. LinkedIn says an individual developer selects one when creating an app, and does not explain it. |
 | LinkedIn | Whether an app can be created without the website. We found no API or command-line way. |
 | Microsoft | Whether one person without a registered company can become a verified publisher. A developer asked on Microsoft's forum in October 2026, and we found no answer from Microsoft. |
@@ -83,12 +85,13 @@ Google showed these limits for our key in AI Studio on 23 December 2026. Every m
 | Notion | How long an access token for the Notion API lasts. Notion gives times only for its MCP server. |
 | Notion | The rules for redirect addresses, such as whether localhost is allowed. |
 | Notion | Whether Notion's developer terms limit AI training. That page did not load for us, so read it before you launch. |
-| Shopify | How long an App Store review takes. We found no figure from Shopify. Developers reported waits from 10 business days to a month. |
+| Shopify | How long an App Store review takes. Shopify gives no figure. Developers reported waits from 10 business days to a month. |
 | Shopify | Whether a store can install a public app while it is still a draft. |
 | Shopify | Whether an app for one store needs any approval. We found only a table cell that says it does not. |
 | Slack | Whether an unlisted app has a limit on installs. We checked the pages on distribution, rate limits and terms, and found none. |
 | Slack | How long reviews take in practice. Slack shows a current estimate on the submission page, which needs a login. |
 | Slack | Which rule covers a commercial app before it can be submitted. For most apps, submitting is what gives the authorization the terms ask for, and that needs 10 active workspaces first. |
-| Spotify | How long approval for the Business tier takes. We found no published time. |
+| Spotify | How long approval for the Business tier takes. Spotify publishes no time. |
 | Spotify | What the Business tier costs. The application form is behind a login. |
 | Spotify | Whether a business can apply before its product is public. Developers asked on Spotify's forum, and staff had not answered by December 22, 2026. |
+| Spotify | Whether Spotify bars every AI agent, or only one that is controlled by voice, eyes or gestures. Its sentence can be read both ways. |

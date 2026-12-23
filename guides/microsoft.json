@@ -1546,6 +1546,32 @@
    "support": "yes",
    "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
    "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Another Microsoft page still says that, by default, a user can let an app into their mailbox.",
+   "quote": "by default, a user can consent to allow an app to access their mailbox",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "microsoft-a19",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+   "finalUrl": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+   "pageTitle": "Configure How Users Consent to Applications - Microsoft Entra ID",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.759Z",
+   "pageHash": "737d201ad744f198",
+   "context": "s to do so. different permissions allow different levels of access. by default, all users are allowed to consent to applications for permissions that don't require administrator consent. for example, by default, a user can consent to allow an app to access their mailbox but can't consent to allow an app unfettered access to read and write to all files in your organization. to reduce the risk of malicious applications attempting to trick users into granting them acce",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
   }
  ],
  "observations": [],
@@ -1611,10 +1637,11 @@
        ]
       }
      ],
-     "summary": "A multitenant app is open to users in other tenants. Until you are publisher verified, expect each customer's administrator to approve it. Under Microsoft's default policy, mail and calendar access needs an administrator anyway.",
+     "summary": "A multitenant app is open to users in other tenants. Until you are publisher verified, expect each customer's administrator to approve it. By default in new tenants, mail and calendar access needs an administrator anyway.",
      "summaryClaimIds": [
       "microsoft-p2",
       "microsoft-12",
+      "microsoft-6",
       "microsoft-7",
       "microsoft-8"
      ],
@@ -1664,11 +1691,12 @@
        ]
       }
      ],
-     "summary": "Any customer can connect to a multitenant app if their administrator approves it. Get publisher verified so the app is not treated as risky. Mail and calendar access still needs an administrator under Microsoft's default policy.",
+     "summary": "Any customer can connect to a multitenant app if their administrator approves it. Get publisher verified so the app is not treated as risky. By default in new tenants, mail and calendar access still needs an administrator.",
      "summaryClaimIds": [
       "microsoft-p2",
       "microsoft-4",
       "microsoft-12",
+      "microsoft-6",
       "microsoft-7",
       "microsoft-8"
      ],
@@ -1752,7 +1780,16 @@
      "audience": "everyone"
     }
    ],
-   "conflicts": []
+   "conflicts": [
+    {
+     "topic": "Whether a normal user may let an app into their own mailbox without an administrator",
+     "claimIds": [
+      "microsoft-6",
+      "microsoft-7",
+      "microsoft-a19"
+     ]
+    }
+   ]
   },
   "steps": {
    "steps": [
@@ -2327,7 +2364,17 @@
     }
    }
   ],
-  "conflicts": [],
+  "conflicts": [
+   {
+    "topic": "Whether a normal user may let an app into their own mailbox without an administrator",
+    "claimIds": [
+     "microsoft-6",
+     "microsoft-7",
+     "microsoft-a19"
+    ],
+    "by": "writer"
+   }
+  ],
   "alwaysShown": {
    "aiRules": [
     "microsoft-28"

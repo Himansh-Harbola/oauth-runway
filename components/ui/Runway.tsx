@@ -28,7 +28,7 @@ export const Axis = () => <span className="axis" aria-hidden="true">{MARKS.map((
 
 /** The conditions that stand behind an answer, each with its own sign. */
 const SIGNS: [RegExp, IconName, string][] = [
-  [/^their check|review|months/, 'wait', 'hold'], [/administrator/, 'building', ''], [/AI rule|automated/, 'alert', 'stop'], [/fee|paid plan/, 'card', ''], [/active/, 'users', 'hold'], [/entry conditions/, 'key', ''], [/registered|partner|company|personal/i, 'building', 'hold'],
+  [/^their check|review|months/, 'wait', 'hold'], [/administrator/, 'building', ''], [/AI rule|automated/, 'alert', 'stop'], [/AI agents/, 'agent', 'hold'], [/fee|paid plan/, 'card', ''], [/active/, 'users', 'hold'], [/entry conditions/, 'key', ''], [/registered|partner|company|personal/i, 'building', 'hold'],
 ]
 export const parts = (small: string) => { const [first, ...rest] = small.split('; '); return { first, rest } }
 export const Conditions = ({ list }: { list: string[] }): ReactNode => list.map(words => {

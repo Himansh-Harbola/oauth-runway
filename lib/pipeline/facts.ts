@@ -13,7 +13,8 @@ import { ask, askWhy, canThink, type ReadPage, type Run } from './context.ts'
 /** From pages to facts. A model proposes, code compares every quote with the page, a second model attacks what is left. */
 
 export type Rejected = Guide['rejected'][number]
-export type Facts = { claims: Claim[]; rejected: Rejected[] }
+/** `heard`: a model answered about at least one page. */
+export type Facts = { claims: Claim[]; rejected: Rejected[]; heard?: boolean }
 
 /** A model returns about twenty facts a call, however much it is given. Two pages at a time leave room for what matters on each. */
 const BATCH_PAGES = 2, BATCH_CHARS = 60_000, JUDGE_AT_ONCE = 25
@@ -104,10 +105,12 @@ export function check(run: Run, raws: RawClaim[], pages: ReadPage[], had: Claim[
 }
 
 /** The second look. "No" removes a fact; "narrowed" replaces its wording, if the new wording also passes the number check. How to invite a tester stays a fact when only the claim that testers can connect today falls. */
-async function challenge(run: Run, facts: Facts): Promise<Facts> {
+async function challenge(run: Run, facts: Facts, wrote: Map<string, string>): Promise<Facts> {
   const items = facts.claims.filter(c => JUDGED.includes(c.question) || c.polarity === 'denies').sort((a, b) => JUDGED.indexOf(a.question) - JUDGED.indexOf(b.question))
-  const groups = Array.from({ length: Math.ceil(items.length / JUDGE_AT_ONCE) }, (_, i) => items.slice(i * JUDGE_AT_ONCE, (i + 1) * JUDGE_AT_ONCE))
-  const answers = await Promise.all(groups.map(async group => repair(Verdicts, await ask(run, { stage: 'judge', prompt: judgePrompt(group), schema: Verdicts, timeoutMs: 65_000 }))))
+  // Small models share the reading. Each gets the facts of the other one to argue against.
+  const writers = small(run) ? [...new Set(items.map(c => wrote.get(c.id)))] : [undefined], whole = (writer?: string) => writers.length > 1 ? items.filter(c => wrote.get(c.id) === writer) : items
+  const groups = writers.flatMap(writer => { const own = whole(writer); return Array.from({ length: Math.ceil(own.length / JUDGE_AT_ONCE) }, (_, i) => ({ group: own.slice(i * JUDGE_AT_ONCE, (i + 1) * JUDGE_AT_ONCE), writer })) })
+  const answers = await Promise.all(groups.map(async ({ group, writer }) => repair(Verdicts, await ask(run, { stage: 'judge', prompt: judgePrompt(group), schema: Verdicts, timeoutMs: 65_000, ...(writer && { avoid: writer }) }))))
   const verdicts = new Map(answers.flatMap(a => a.data ? a.data.verdicts.map(v => [v.id, v] as const) : []))
   if (verdicts.size) run.coverage.judged = true
   const claims: Claim[] = [], rejected = [...facts.rejected]
@@ -134,25 +137,28 @@ export function byRules(run: Run, pages: ReadPage[]): Facts {
 export async function findFacts(run: Run, pages: ReadPage[]): Promise<Facts> {
   if (!pages.length) return { claims: [], rejected: [] }
   if (!canThink(run)) return byRules(run, pages)
+  const wrote = new Map<string, string>()
   const parts = await Promise.all(batches(pages, small(run) ? 1 : BATCH_PAGES).map(async batch => {
-    let { raws, reason } = await askAbout(run, batch)
+    let { raws, reason, model } = await askAbout(run, batch)
     if (!raws && reason && SMALLER_HELPS.includes(reason) && batch.length > 1 && !run.signal.aborted) { const singles = (await Promise.all(batch.map(p => askAbout(run, [p])))).map(s => s.raws); raws = singles.some(Boolean) ? singles.flatMap(s => s ?? []) : null }
-    if (!raws) { run.coverage.skipped.push(`facts from ${batch.map(p => p.finalUrl).join(', ')}`); return { claims: [], rejected: [] } }
-    return announce(run, check(run, raws, batch))
+    if (!raws) { run.coverage.skipped.push(`facts from ${batch.map(p => p.finalUrl).join(', ')}`); return { claims: [], rejected: [], heard: false } }
+    return { ...announce(run, signed(check(run, raws, batch), wrote, model)), heard: true }
   }))
-  return challenge(run, { claims: parts.flatMap(p => p.claims), rejected: parts.flatMap(p => p.rejected) })
+  return { ...await challenge(run, { claims: parts.flatMap(p => p.claims), rejected: parts.flatMap(p => p.rejected) }, wrote), heard: parts.some(p => p.heard) }
 }
+/** Remembers which model wrote each fact, so that another one can doubt it. */
+function signed(facts: Facts, wrote: Map<string, string>, model?: string): Facts { if (model) for (const c of facts.claims) wrote.set(c.id, model); return facts }
 
 /** One page alone may still work where two did not. A model that is over its limit or too slow would only get more to do. */
 const SMALLER_HELPS: LlmFailure[] = ['too_long', 'schema', 'refusal']
-async function askAbout(run: Run, batch: ReadPage[], again = false): Promise<{ raws: RawClaim[] | null; reason: LlmFailure | null }> {
+async function askAbout(run: Run, batch: ReadPage[], again = false): Promise<{ raws: RawClaim[] | null; reason: LlmFailure | null; model?: string }> {
   const { name, site, sites } = run.subject
   const parts = batch.map(p => ({ id: p.id, url: p.finalUrl, kind: sourceOf(p.finalUrl, sites).replace('_', ' '), text: p.forModel }))
   const marked = small(run) && !again && batch.length === 1 ? conditions(batch[0].forModel) : null, prompt = marked ? markedPrompt(name, site, parts[0], marked, run.boundary) : extractPrompt(name, site, parts, run.boundary, again)
   // One of the small models sometimes returns nothing for a page full of rules.
   const enough = marked && ((value: unknown) => ((value as { claims?: unknown[] }).claims?.length ?? 0) >= Math.min(4, Math.floor(marked.length / 3)))
-  const { value, reason } = await askWhy(run, { stage: 'extract', prompt, schema: Extraction, timeoutMs: again || small(run) ? 45_000 : 75_000, ...(enough && { enough }) })
-  return { raws: value ? repairList(RawClaim, (value as { claims?: unknown }).claims).good : null, reason }
+  const { value, reason, model } = await askWhy(run, { stage: 'extract', prompt, schema: Extraction, timeoutMs: again || small(run) ? 45_000 : 75_000, ...(enough && { enough }) })
+  return { raws: value ? repairList(RawClaim, (value as { claims?: unknown }).claims).good : null, reason, model }
 }
 function announce(run: Run, facts: Facts): Facts {
   for (const c of facts.claims) run.tell({ type: 'claim', claim: { id: c.id, question: c.question, statement: c.statement, quote: c.quote, url: c.finalUrl, sourceKind: c.sourceKind } })
@@ -174,9 +180,9 @@ export async function readAgain(run: Run, pages: ReadPage[], claims: Claim[]): P
     .map(p => ({ ...p, passages: unused(p, claims).filter(s => { const key = comparable(s); return !seen.has(key) && !!seen.add(key) }) })).filter(p => p.passages.length)
   const groups: (typeof left)[] = [], most = small(run) ? AGAIN_SMALL : AGAIN_PASSAGES
   for (const page of left) { const last = groups.at(-1); if (last && last.reduce((n, p) => n + p.passages.length, 0) + page.passages.length <= most) last.push(page); else groups.push([page]) }
-  const parts = await Promise.all(groups.map(async group => {
-    const { raws } = await askAbout(run, group.map(p => ({ ...p, forModel: p.passages.join('\n[...]\n') })), true)
-    return announce(run, check(run, raws ?? [], group, claims))
+  const wrote = new Map<string, string>(), parts = await Promise.all(groups.map(async group => {
+    const { raws, model } = await askAbout(run, group.map(p => ({ ...p, forModel: p.passages.join('\n[...]\n') })), true)
+    return { ...announce(run, signed(check(run, raws ?? [], group, claims), wrote, model)), heard: !!raws }
   }))
-  return challenge(run, { claims: parts.flatMap(p => p.claims), rejected: parts.flatMap(p => p.rejected) })
+  return { ...await challenge(run, { claims: parts.flatMap(p => p.claims), rejected: parts.flatMap(p => p.rejected) }, wrote), heard: parts.some(p => p.heard) }
 }

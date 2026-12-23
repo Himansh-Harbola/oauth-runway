@@ -10,16 +10,16 @@ Two models worked on the ten library guides, Claude Opus 5.6 and Claude Fable 5.
 |---|---|---|---|---|---|
 | DocuSign | 47 | 40 | 10 | docusign-28, docusign-30 to docusign-32 | docusign-22, docusign-26, docusign-27 |
 | GitHub | 39 | 32 | 2 | github-28 to github-33, github-t3 | none |
-| Google | 61 | 54 | 8 | google-29 to google-30, google-33 to google-34, google-36 to google-38 | none |
+| Google | 75 | 54 | 8 | google-29 to google-30, google-33 to google-34, google-36 to google-38, google-a18 to google-a31 | none |
 | HubSpot | 53 | 50 | 5 | hubspot-31, hubspot-33, hubspot-36 | none |
 | LinkedIn | 49 | 41 | 4 | linkedin-29 to linkedin-36 | none |
-| Microsoft | 57 | 42 | 8 | microsoft-29, microsoft-31 to microsoft-34 | microsoft-1, microsoft-9 to microsoft-11, microsoft-21 to microsoft-24, microsoft-26, microsoft-28 |
-| Notion | 33 | 30 | 3 | notion-29, notion-31 to notion-32 | none |
-| Shopify | 67 | 52 | 11 | shopify-29 to shopify-33, shopify-35 to shopify-40, shopify-p5, shopify-t3 to shopify-t4 | shopify-26 |
-| Slack | 58 | 55 | 11 | slack-29 to slack-30, slack-t2 | none |
+| Microsoft | 58 | 42 | 8 | microsoft-29, microsoft-31 to microsoft-34, microsoft-a19 | microsoft-1, microsoft-9 to microsoft-11, microsoft-21 to microsoft-24, microsoft-26, microsoft-28 |
+| Notion | 37 | 30 | 3 | notion-29, notion-31 to notion-32, notion-a1 to notion-a4 | none |
+| Shopify | 70 | 52 | 11 | shopify-29 to shopify-33, shopify-35 to shopify-40, shopify-a19 to shopify-a21, shopify-p5, shopify-t3 to shopify-t4 | shopify-26 |
+| Slack | 62 | 55 | 11 | slack-29 to slack-30, slack-a21 to slack-a24, slack-t2 | none |
 | Spotify | 44 | 39 | 6 | spotify-28 to spotify-32 | none |
 
-No fact had to be removed. 72 facts came last, nine for each provider whose answer involves a review. A review of the finished site had found requirements that four guides left out, so we searched again for all eight. The other model read every one of the 72 quotes where it stands and had 24 facts reworded. Another 29 came from the third review: nine for Slack, six for Google, four each for Shopify, HubSpot and Microsoft, two for DocuSign. The fourth review added 11: five for Microsoft, five for Shopify, one for GitHub. The fifth added four: two for Google, two for Slack. One model found each gap, the other read the page.
+No fact had to be removed. 72 facts came last, nine for each provider whose answer involves a review. A review of the finished site had found requirements that four guides left out, so we searched again for all eight. The other model read every one of the 72 quotes where it stands and had 24 facts reworded. Another 29 came from the third review: nine for Slack, six for Google, four each for Shopify, HubSpot and Microsoft, two for DocuSign. The fourth review added 11: five for Microsoft, five for Shopify, one for GitHub. The fifth added four: two for Google, two for Slack. One model found each gap, the other read the page. The last audit, on the evening of 23 December, added 26: fourteen for Google, four each for Slack and Notion, three for Shopify, one for Microsoft. Those 26 were found by Claude Opus 5.6 and compared with their pages by other Opus 5.6 agents, so no second model has read them.
 
 Most of the changed facts had a true quote and a statement that said too much, too little, or left out a condition. In a few, only a date or a better source was missing.
 
@@ -84,6 +84,37 @@ The site was changed after each of these. The one about our rules is narrowed, n
 | "Use GitHub MCP: its server registers your client by itself, so there is no app to create" | GitHub's MCP server needs an OAuth app like the rest of its API, and so does Box's. The site had offered this for every app with an MCP server in Composio's catalog. It now does so only where the catalog says that clients register themselves | The sixth and last review |
 | A run fits into 270 seconds, as the calculated clock had shown | That clock counted searches, pages and model answers, and not the time of our own code. In a live run without a model key, one search pattern kept the whole server busy for 45 seconds over a long text. The same run now takes 11 seconds, and a test watches the pattern | The last live run before handing over |
 | "Composio's catalog has no Strava toolkit yet", in a step of the live guide for Strava | The list of toolkits that Composio publishes leaves Strava out, but a Strava page with a toolkit is still online. The step now says what the list says and links to it. The same guide gave the sign-in address for phones, and the page where people see their connected apps instead of the one where an app is made. Both rules are changed, for every app | A separate model compared the eighth real run with Strava's pages |
+| The Google guide has the rules that Google sets for AI agents | It lacked the one that decides most: from February 1, 2027 external agents have to use Google's own MCP servers or gwscli, not the plain Gmail API | An agent compared 19 statements of the library with the providers' pages, on the last evening |
+| The script for Composio is complete | It named no permissions. Composio then asks for its own default set, and for Gmail that is the whole mailbox | An agent followed the guides as a developer would |
+| "List every address that will call Shopify for your product" is enough for the allowlist | With Composio the calls come from Composio's addresses, and the guide did not say so | The same sample |
+
+## A last sample of the guidance
+
+On the evening of 23 December a separate Opus 5.6 agent took 19 statements from all ten library guides and compared each with the provider's pages of that evening. None was wrong. Seven left something out, and the guides say it now.
+
+| Guide | What it said | What the pages say | What we added |
+|---|---|---|---|
+| Slack | 10 or more active workspaces before you submit, and 30 days until the next try after a refusal for low usage | True | |
+| Slack | Up to 10 business days, then up to 10 weeks | True. The 12 weeks in all are our sum, and marked so | |
+| Slack | An unlisted app reads history at one request a minute, 15 messages each | True | |
+| Google | Just me: a Personal project needs no verification, has no user cap, and stays Personal | Incomplete | In a Google Workspace organization the administrator may still have to allow the scopes |
+| Google | First customers: fewer than 100 users, over the life of the project | Incomplete | A customer's administrator can block unverified apps |
+| Google | About 10 business days for a sensitive scope, 6 weeks for a restricted one, not guaranteed | True | |
+| Google | The rules for AI products: no training, a client of their own for agents, protection against prompt injection | Incomplete | From February 1, 2027 external agents must use Google's MCP servers or gwscli. It is a step, a condition and an open question now |
+| GitHub | Expiring tokens for apps made from January 5, 2027. No # in a redirect address from February 1, 2027 | True | |
+| GitHub | A private app installs only on its owner's account, a public one on any | True | |
+| Microsoft | Normal users cannot approve mail or calendar permissions | Incomplete | This is the default of new tenants, and another Microsoft page says the opposite. The guide shows both |
+| Microsoft | Partner checks usually take 3 to 5 business days, and publisher verification is free | True | |
+| Notion | A public connection works without a review, and its scope of installation is final | True | |
+| Notion | Just me: an internal connection gives you a token at once | Incomplete | It opens no page until you grant access. A personal access token is quicker for your own scripts |
+| Shopify | An app for one customer needs an IP allowlist first | Incomplete | When Composio makes the calls, its addresses belong on the list |
+| Shopify | $19 USD once, and an app for several merchants has to be in the App Store | Incomplete | A processing fee of 2.9% on all billing |
+| Spotify | Five other users on the Personal tier, and only registered businesses on the next one | True | |
+| HubSpot | 10 installs, 25 before a listing, 3 active ones to be listed, a first review within 10 business days | True | |
+| LinkedIn | Community Management is for registered organizations, and no review time is published | True | |
+| DocuSign | The partner program comes first and takes weeks, and a manual review takes 24 to 48 hours | True | |
+
+The same evening another agent followed three guides as a developer would, up to the point where an account is needed. Four gaps came out: the script for Composio named no permissions, no step said how to start a connection, Slack's guide did not say where the client ID and the secret are, and no step switched the Gmail API on. All four are closed.
 
 ## Where a provider contradicts itself
 

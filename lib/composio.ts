@@ -7,13 +7,17 @@ const DOCS = 'https://docs.composio.dev/docs/authentication'
 
 export type ExtraStep = { kind: StepKind; title: string; detail: string; doneWhen: string; /** To say in front when no earlier step of the chosen audience has copied the keys. */ copyFirst?: string; copy: { label: string; value: string; code?: boolean }[]; links: { label: string; href: string }[] }
 
-/** SLACK, GOOGLE, X_TWITTER: the start of an environment variable name. */
-const envName = (name: string) => name.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'APP'
+/** SLACK, GOOGLE, X_TWITTER: the start of an environment variable name. It cannot begin with a digit, so 1Password becomes APP_1PASSWORD. */
+const envName = (name: string) => (name.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'APP').replace(/^(?=\d)/, 'APP_')
 export const secretNames = (name: string) => ({ id: `${envName(name)}_CLIENT_ID`, secret: `${envName(name)}_CLIENT_SECRET` })
 
 export function composioCode(guide: Pick<Guide, 'app'>): string {
   const { name, composio } = guide.app, env = secretNames(name)
-  return `import { Composio } from '@composio/core'
+  return `// npm install @composio/core, then: node --env-file=.env auth-config.mjs
+import { Composio } from '@composio/core'
+
+const { ${env.id}, ${env.secret} } = process.env
+if (!${env.id} || !${env.secret}) throw new Error('Set ${env.id} and ${env.secret} first.')
 
 const composio = new Composio() // reads COMPOSIO_API_KEY
 const config = await composio.authConfigs.create('${composio?.page ?? 'your-toolkit'}', {
@@ -21,13 +25,22 @@ const config = await composio.authConfigs.create('${composio?.page ?? 'your-tool
   authScheme: 'OAUTH2',
   name: '${name.replace(/'/g, '')}, our own app',
   credentials: {
-    client_id: process.env.${env.id},
-    client_secret: process.env.${env.secret},
+    client_id: ${env.id},
+    client_secret: ${env.secret},
     oauth_redirect_uri: '${CALLBACK}', // exactly the address you entered at ${name.replace(/[\r\n]/g, ' ')}
+    scopes: 'first-scope,second-scope', // the permissions you chose. Without this line Composio asks for its own default set
   },
 })
 console.log(config.id) // starts with ac_`
 }
+/** The same for every app: the page that one person opens to connect. */
+export const LINK_CODE = `// node --env-file=.env connect.mjs
+import { Composio } from '@composio/core'
+
+const composio = new Composio() // reads COMPOSIO_API_KEY
+// First your own ID for this person, then the ID that starts with ac_.
+const request = await composio.connectedAccounts.link('your-user-id', 'ac_...')
+console.log(request.redirectUrl) // this person opens it, signs in and agrees`
 
 /** First: the address to register. Second: the keys, right before the first connection. `ownDomain`: the provider checks who owns the callback's domain. */
 export function composioSteps(guide: Pick<Guide, 'app'>, ownDomain = false): [ExtraStep, ExtraStep] {
@@ -47,8 +60,8 @@ export function composioSteps(guide: Pick<Guide, 'app'>, ownDomain = false): [Ex
     },
     {
       kind: 'composio_config', title: 'Give the client ID and secret to Composio', copyFirst,
-      detail: `Put the two values in environment variables called ${env.id} and ${env.secret}. Then your agent can run this once. Never paste the secret into a chat.${ownDomain ? ' The script uses Composio\'s own address. Once you register one on your own domain, put that one into oauth_redirect_uri of this auth config, because both must be the same.' : ''}`,
-      doneWhen: 'The script prints an ID that starts with ac_.', copy: [{ label: 'Create the auth config', value: composioCode(guide), code: true }], links: [],
+      detail: `Put the two values in environment variables called ${env.id} and ${env.secret}. Then your agent can run the first script once. Put the permissions you chose into its scopes line. The second script makes the link that a person opens to connect. Never paste the secret into a chat.${ownDomain ? ' The script uses Composio\'s own address. Once you register one on your own domain, put that one into oauth_redirect_uri of this auth config, because both must be the same.' : ''}`,
+      doneWhen: 'The first script prints an ID that starts with ac_, and the second prints a link.', copy: [{ label: 'Create the auth config', value: composioCode(guide), code: true }, { label: 'Make a link for one person', value: LINK_CODE, code: true }], links: [{ label: 'Choosing scopes in Composio', href: `${DOCS}/controlling-scopes` }, { label: 'Connecting an account', href: 'https://docs.composio.dev/docs/tools-direct/authenticating-tools' }],
     },
   ]
 }

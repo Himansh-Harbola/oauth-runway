@@ -5,12 +5,14 @@ import { GET as copy } from '../app/api/guides/[id]/[format]/route.ts'
 import { answer, linesOf, siblingNote } from '../lib/answer.ts'
 import { lookup } from '../lib/catalog.ts'
 import { agentPrompt } from '../lib/handoff.ts'
-import { titleOf } from '../lib/library.ts'
+import { library, titleOf } from '../lib/library.ts'
 import { guideMarkdown } from '../lib/markdown.ts'
 import type { Guide } from '../lib/schema.ts'
 import { explain } from '../lib/stuck.ts'
 import { whoActs } from '../lib/pick.ts'
-import { boardRows, routeFor, stepsFor, viewOf } from '../lib/view.ts'
+import { boardRows, routeFor, stepsFor, viewOf, type GuideView } from '../lib/view.ts'
+import { composioCode, LINK_CODE, secretNames } from '../lib/composio.ts'
+import ts from 'typescript'
 
 /** What two models found wrong on the finished site, in the third review. Each test is one thing a reader ran into. */
 
@@ -191,4 +193,59 @@ describe('the order of things, and what stands under whose name', () => {
 
 it('knows the message about an administrator in either order', () => {
   const view = viewOf(at('slack')); for (const text of ['This app is not approved by an admin', 'You need permission from your administrator']) expect(JSON.stringify(explain(text, view.blockers)), text).toMatch(/administrator has to approve/i)
+})
+
+describe('the last audit', () => {
+  const google = viewOf(library().get('google')!), slack = viewOf(library().get('slack')!)
+  const shown = (view: GuideView, who: 'me' | 'pilot' | 'everyone', variant: string | null = null) => stepsFor(view, who, variant)
+
+  it('the script for Composio names the permissions, and a second one makes the link that a person opens', () => {
+    const step = slack.composio![1], [config, link] = step.copy.map(c => c.value)
+    expect(config).toMatch(/oauth_redirect_uri: '[^']+',.*\n {4}scopes: '/); expect(link).toContain('composio.connectedAccounts.link('); expect(link).toContain('request.redirectUrl')
+  })
+  it('a token for setting things up is not the pair of keys that goes to Composio', () => {
+    const titles = shown(slack, 'me').map(s => s.title), at = (text: string) => titles.findIndex(t => t.includes(text))
+    expect(at('configuration token')).toBeLessThan(at('from a JSON manifest')); expect(at('from a JSON manifest')).toBeLessThan(at('Copy the client ID')); expect(at('Copy the client ID')).toBe(at('to Composio') - 1); expect(at('to Composio')).toBeLessThan(at('Connect your own'))
+    // Discord's guide copies a bot token and nothing else, so the step for Composio says where the two keys are.
+    expect(shown(viewOf(library().get('discord')!), 'me').find(s => s.title.startsWith('Give the client ID'))!.detail).toMatch(/^Copy the client ID and the client secret from your app's page at Discord/)
+  })
+  it('the fee for a security assessment stands only where an app reads mail', () => {
+    const fees = google.costs.filter(c => /assess/i.test(c.text)); expect(fees.length).toBeGreaterThan(0); expect(fees.map(c => c.variant)).toEqual(fees.map(() => 'read_or_change'))
+    const text = guideMarkdown(google, 'Google (Gmail)', 'https://x.example'), only = text.slice(text.indexOf('## Anyone, only send'), text.indexOf('## Anyone, read'))
+    expect(only.length).toBeGreaterThan(500); expect(only).not.toMatch(/\$500/)
+  })
+  it('Google\'s rule for AI agents is a step, a condition and a rule', () => {
+    for (const [who, variant] of [['pilot', null], ['everyone', 'send_only'], ['everyone', 'read_or_change']] as const) {
+      expect(shown(google, who, variant).map(s => s.title)).toContain('Plan how your agent will reach Gmail from February 1, 2027'); expect(routeFor(google, who, variant)!.gates.flatMap(g => g.proof)).toContain('google-a18')
+    }
+    expect(google.aiRules.some(r => r.text.includes('gwscli'))).toBe(true); expect(google.unconfirmed.some(l => l.text.includes('Composio\'s Gmail toolkit'))).toBe(true)
+  })
+  it('the hours show what they consist of, and the parts add up', () => {
+    for (const guide of library().values()) for (const r of viewOf(guide).routes) {
+      const minutes = r.work.parts.map(p => /: (\d+)(?: to (\d+))? (min|hours)/.exec(p)!).map(m => [Number(m[1]), Number(m[2] ?? m[1])].map(n => m[3] === 'hours' ? n * 60 : n)), work = guide.computed!.routes.find(x => x.audience === r.who && x.variant === r.variant)!.work
+      expect(minutes.reduce((s, m) => s + m[0], 0), `${guide.id} ${r.who}`).toBe(work.min); expect(minutes.reduce((s, m) => s + m[1], 0)).toBe(work.max)
+    }
+  })
+  it('a guide that an agent made says its grade and its known fault, also to another agent', () => {
+    for (const guide of library().values()) { const view = viewOf(guide); if (guide.status !== 'recorded') { expect(view.graded).toBeNull(); continue }
+      expect(view.mark).toBe(`Recorded run, graded ${view.graded!.grade} of 10`); expect(agentPrompt(view, view.name, 'me', null, 'https://x.example/g/a')).toContain(`gave it ${view.graded!.grade} out of 10. The biggest fault: `) }
+  })
+  it('the document about limits lists every open question of the library guides', () => {
+    const rows = readFileSync(new URL('../docs/limits.md', import.meta.url), 'utf8').split('\n')
+    for (const guide of library().values()) if (guide.status === 'library') for (const open of guide.notes!.unconfirmed) expect(rows.filter(r => r.includes(open.text)), `${guide.id}: ${open.text}`).toHaveLength(1)
+  })
+  it('the scripts for Composio can run as they stand, whatever the app is called', () => {
+    for (const name of ['Slack', '1Password', 'X (Twitter)', 'Café & Co.', "Domino's"]) {
+      const code = composioCode({ app: { name, composio: { page: 'slack' } } } as never), { id, secret } = secretNames(name)
+      for (const script of [code, LINK_CODE]) expect(ts.transpileModule(script, { reportDiagnostics: true, compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).diagnostics).toEqual([])
+      for (const variable of [id, secret]) { expect(variable).toMatch(/^[A-Z_][A-Z0-9_]*$/); expect(code.split(variable).length - 1).toBeGreaterThanOrEqual(3) }
+      expect(code.indexOf('throw new Error')).toBeLessThan(code.indexOf('new Composio()'))
+    }
+  })
+  it.each([['WHOOP', '/g/whoop'], ['whoop.com', '/g/whoop'], ['gmail', '/g/google']])('%s finds its guide', (typed, href) => expect(answer(lookup(typed), typed).guide!.href).toBe(href))
+  it('another company with the same name does not get that guide', () => expect(answer(lookup('whoop.io'), 'whoop.io').guide).toBeNull())
+  it('an app that Composio lists only by its MCP server is in the list', () => { const a = answer(lookup('Exa'), 'Exa'); expect(a.title).not.toContain('not in Composio'); expect(a.app).toBe('Exa'); expect(a.run!.query).toBe('Exa') })
+  it.each(['Adobe', 'Amazon', 'Google', 'Atlassian'])('%s is never answered with a question whose answer is the same name', typed => { const found = lookup(typed); if (found.kind === 'suggest') expect(found.options).not.toContain(typed) })
+  it('a long address is an address, and a long name is not a name', () => { expect(lookup(`https://developers.strava.com/docs/?utm_campaign=${'x'.repeat(200)}`)).toMatchObject({ kind: 'unknown', site: 'strava.com' }); expect(lookup('x'.repeat(130))).toEqual({ kind: 'message', reason: 'too_long' }) })
+  it('says so when only the first word of an address fits an app', () => { expect(answer(lookup('ada.com'), 'ada.com').text).toContain('We matched ada.com by its name only'); expect(answer(lookup('Ada'), 'Ada').text).not.toContain('by its name only') })
 })

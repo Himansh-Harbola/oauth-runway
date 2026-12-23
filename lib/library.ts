@@ -24,9 +24,11 @@ export const titleOf = (guide: { id: string; app?: { name: string }; name?: stri
 const same = (pattern: string, name: string) => pattern.endsWith(' *') ? name.toLowerCase().startsWith(pattern.slice(0, -1).toLowerCase()) : pattern.toLowerCase() === name.toLowerCase()
 /** The library guide that answers this app, if there is one. `about` is set when the guide was written for a sibling product of the same provider. */
 export function libraryGuideFor(found: Lookup): { guide: Guide; about: string | null } | null {
-  const name = found.kind === 'app' ? found.app.name : found.kind === 'choose' ? found.family : null
+  const name = found.kind === 'app' ? found.app.name : found.kind === 'choose' ? found.family : found.kind === 'suggest' ? found.typed : found.kind === 'unknown' ? found.name : null
   if (!name || / mcp$/i.test(name)) return null
   for (const guide of library().values()) {
+    // Two companies can share a name. Their websites tell them apart.
+    if (found.kind === 'unknown' && found.site && found.site !== guide.app.site) continue
     const entry = entryOf(guide.id), exact = same(guide.app.name, name) || (found.kind === 'app' && guide.app.composio?.page === found.app.page)
     if (exact || entry?.covers.some(p => same(p, name))) return { guide, about: exact || !entry?.about || entry.about === name ? null : entry.about }
   }
@@ -35,7 +37,7 @@ export function libraryGuideFor(found: Lookup): { guide: Guide; about: string | 
 
 /** The name of the app's picture in Composio's public collection. */
 export const logoOf = (guide: Pick<Guide, 'id' | 'app'>) => guide.app.composio?.page ?? (library().has(guide.id) ? guide.id : null)
-/** `grade`: what another model gave a run of the live agent. Checked guides have none. */
+/** `grade`: what another model gave a run of the live agent. Library guides have none. */
 export type BoardEntry = BoardRow & { logo: string | null; grade: number | null }
 export const board = (): BoardEntry[] => [...library().values()].flatMap(g => { const view = viewOf(g); return boardRows(view).map(row => ({ ...row, name: titleOf(g), logo: logoOf(g), grade: view.graded?.grade ?? null })) }).sort(boardOrder)
 export const signOf = (view: GuideView) => boardRows(view)[0]

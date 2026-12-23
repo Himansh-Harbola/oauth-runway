@@ -7,6 +7,10 @@ const config: NextConfig = {
   experimental: { agentUpgrade: false },
   // Library guides and the letters of the share pictures are read from disk at run time, so the host has to ship them with the server code.
   outputFileTracingIncludes: { '/**': ['./guides/**/*.json', './components/checked/*.ttf'] },
+  async redirects() {
+    // A guide stands under the provider's name. People type the product's.
+    return Object.entries({ gmail: 'google', outlook: 'microsoft' }).flatMap(([from, to]) => ['', '.md', '.json'].map(end => ({ source: `/g/${from}${end}`, destination: `/g/${to}${end}`, permanent: false })))
+  },
   async rewrites() {
     return [
       { source: '/g/:id.md', destination: '/api/guides/:id/md' },

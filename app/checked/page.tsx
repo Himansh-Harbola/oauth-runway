@@ -25,7 +25,7 @@ export const metadata: Metadata = { title: 'What we checked', description: 'What
  * Everything this page says about model APIs stands here and nowhere else.
  * The first one grows with every real run. The other two are about trials that are over, and stay true.
  */
-const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: 'Eight real runs with a free Gemini key are few. All ended with a guide after 96 to 227 seconds, and five of the eight had a wrong answer for one group of users. Two models graded them 3 to 6.5 out of 10. The library and every trial above were made without an API: Claude agents answered this site\'s own prompts from files.' }
+const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: 'Eight runs are few, and all of them ran on one evening with a free Gemini key. The library and every trial above were made without an API: Claude agents answered this site\'s own prompts from files.' }
 const HELPERS_ANSWERED = 'Claude Haiku 5.5 and Sonnet 5.6 answered the prompts as helper agents, not through an API.'
 const CLOCK_CALCULATED = 'The searches, the pages and the checks were real, and the clock was calculated: each answer was charged the time that its model needs through an API, by published speeds.'
 
@@ -35,7 +35,7 @@ const list = (names: string[]) => new Intl.ListFormat('en-GB').format(names)
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 const word = (n: number) => ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n)
 const share = (part: number, all: number) => ({ '--part': `${(part / all) * 100}%` }) as CSSProperties
-const all = [...trials.graded.rows, ...trials.timed.rows].map(r => r.grade)
+const span = (rows: { grade: number }[]) => { const all = rows.map(r => r.grade); return `${Math.min(...all)} to ${Math.max(...all)}` }
 
 const PARTS: [string, string][] = [['tried', 'Tried ourselves'], ['old', 'Old advice'], ['corrected', 'Second reading'], ['trials', 'Live agent'], ['mistakes', 'Our mistakes'], ['open', 'Not checked yet'], ['how', 'Quotes and pages'], ['limits', 'Limits'], ['why', 'Why this question'], ['files', 'Files']]
 const Part = ({ id, title, intro, children }: { id: string; title: ReactNode; intro?: ReactNode; children?: ReactNode }) => (
@@ -86,7 +86,7 @@ export default function Checked() {
         <Index parts={PARTS} />
         <div>
           <Part id="tried" title={<>We set something up at {word(setups.length)} providers, and stopped before anyone agreed</>}
-            intro={<>On 23 December 2026 an agent registered an app or a client at {setups.length} providers, with permission from the owner of the accounts. It stopped at every consent screen, so nothing after that has been tested. What could be deleted was deleted afterwards.</>}>
+            intro={<>On 23 December 2026 an agent registered an app or a client at {setups.length} providers, with permission from the owner of the accounts. It never went past a consent screen, so nothing after that has been tested. What could be deleted was deleted afterwards.</>}>
             <Tests tests={setups.map(s => ({ ...s, logo: app(s.provider).logo }))} done={TESTED} missing={UNTESTED} />
             <p className="ck-note"><b>None of the {word(setups.length)} is exactly the route that a library guide recommends.</b> So the recommended routes rest on the providers&apos; pages, and so does everything in the other {library.guides - library.tried.length} library guides.</p>
             <More words="Where each one differs from the guide"><p>At Google we made an external app in testing mode. The guide sends you to Personal mode, or to an app in production, and only the first steps are the same. At GitHub we made an OAuth app, and the guide recommends a GitHub App. At Notion we registered with the MCP server and not with the API. Linear has no library guide.</p></More>
@@ -115,6 +115,7 @@ export default function Checked() {
               </dl>
             </div>
             <p className="ck-note"><b>The other {second.added + second.left} facts have been read by one model only:</b> {second.added} that the second model added itself, and {second.left} that it did not open. {deciding ? `${deciding} of these decide an answer.` : 'None of these decides an answer: every fact that does was opened by both.'}</p>
+            <p className="ck-note"><b>A last sample, on the evening of 23 December:</b> another agent compared {checks.sample.statements} statements from all {word(library.guides)} guides with the providers&apos; pages of that evening. {checks.sample.right} were true, {checks.sample.incomplete} were true and left something out, and {checks.sample.wrong || 'none'} {checks.sample.wrong === 1 ? 'was' : 'were'} wrong. The guides say what was missing now.</p>
             <More words="The figures for each guide">
               <table className="ck-table">
                 <caption className="hidden">What the second model did, for each guide</caption>
@@ -124,9 +125,13 @@ export default function Checked() {
             </More>
           </Part>
 
-          <Part id="trials" title={<>Another model gave the live agent {Math.min(...all)} to {Math.max(...all)} out of 10</>}
-            intro={<>{trials.graded.rows.length} guides on this site were made by the live agent and are marked &ldquo;Recorded run&rdquo;. Another model then opened each provider&apos;s own pages and compared them line by line. A 6 means that the answers are right, but something that costs days is missing.</>}>
+          <Part id="trials" title={<>Recorded runs got {span([...trials.graded.rows, ...trials.timed.rows])} out of 10, real runs {span(trials.real.rows)}</>}
+            intro={<>A real run asks a model through its API, as your run does. {trials.graded.rows.length} guides on this site come from recorded runs: the same agent and the same pages, with answers that Claude models gave from files. Another model opened each provider&apos;s own pages and compared them line by line. A 6 means that the answers are right, but something that costs days is missing.</>}>
             <Tabs label="Which runs" tabs={[
+              { name: `${trials.real.rows.length} real runs`, view: <>
+                <p className="ck-intro">These used a free Gemini key, on {word(trials.real.apps)} apps that nobody had prepared. All ended with a guide, after {trials.real.from} to {trials.real.to} seconds. In {word(trials.real.wrong)} of the {word(trials.real.rows.length)}, the answer for one group of users was wrong. The way in and the need for a review were usually right, and the exceptions got lost.</p>
+                <Grades name="Grades of the runs with a real model" rows={trials.real.rows.map(t => ({ ...app(t.app), note: `at ${t.at}, ${t.seconds} seconds`, first: null, grade: t.grade, fault: t.fault }))} />
+              </> },
               { name: `${trials.graded.rows.length} guides on this site`, view: <>
                 <Score {...trials.graded} />
                 <Grades name="Grades of the guides the agent made" rows={trials.graded.rows.map(t => ({ ...app(t.app), href: `/g/${made.get(t.app)?.id}`, first: t.first, grade: t.grade, fault: t.fault }))} />

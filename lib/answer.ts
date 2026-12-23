@@ -73,6 +73,9 @@ export function siblingNote(guide: Guide, typed: string | undefined): string | n
 
 /** `earlier` is a guide that somebody's live run left behind for the same app. */
 export function answer(found: Lookup, typed: string, earlier: Guide | null = null): Answer {
+  // Composio lists some apps only by their MCP server: "Exa MCP", not "Exa".
+  const mcp = found.kind === 'unknown' && !libraryGuideFor(found) && !earlier ? inCatalog(`${found.name} MCP`) : null
+  if (mcp && found.kind === 'unknown') { const a = answer(lookup(mcp.name), mcp.name); return { ...a, app: properName(found.name), site: found.site, run: a.run && { ...a.run, query: typed.trim() } } }
   if (found.kind === 'message') return say({ kind: 'message', title: MESSAGES[found.reason] })
   if (found.kind === 'refused') return say({ kind: 'message', title: 'That is not a public web address.' })
   const ours = libraryGuideFor(found)
@@ -83,7 +86,7 @@ export function answer(found: Lookup, typed: string, earlier: Guide | null = nul
       text: ours.about ? aboutSibling(name, ours.about, ours.guide.app.name, splits(view, 'everyone')) : view.markDetail,
       guide: { ...links(ours.guide.id, ours.about && name !== ours.guide.app.name ? `?for=${encodeURIComponent(name)}` : ''), lines: linesOf(ours.guide, view, ours.about && name !== ours.guide.app.name ? name : null) },
       // Rules change, so every guide can be researched again. For a sibling product that is also the way to its own answer.
-      run: found.kind === 'app' ? { label: `Investigate ${ours.about ? `${name} itself` : 'it again, live'} ${TIME}`, query: typedApp } : null,
+      run: found.kind === 'app' ? { label: `Investigate ${ours.about ? `${name} itself` : 'it again, live'} ${TIME}`, query: typedApp } : found.kind === 'unknown' || found.kind === 'suggest' ? { label: `Investigate it again, live ${TIME}`, query: ours.guide.app.site ?? ours.guide.app.name } : null,
       options: found.kind === 'choose' ? found.options.filter(o => o !== ours.about).slice(0, 5) : [],
     })
   }
@@ -102,5 +105,5 @@ export function answer(found: Lookup, typed: string, earlier: Guide | null = nul
   const query = site ?? app.name
   if (perCustomer) return say({ kind: 'app', app: app.name, site, logo: app.page, known: [open('Each customer\'s administrator')], title: 'Each customer creates their own', text: `With ${app.name}, each customer's administrator creates the OAuth client inside their own account. There is no single app for you to register and get approved.`, run: { label: `See what their administrator must do ${TIME}`, query }, link: onComposio(app) })
   const words = SITUATIONS[situation](app.name), sibling = twin && situation === 'self_registering' ? ` For the API, look up ${twin.name}.` : twin ? ` ${twin.name} is a separate way in that registers itself.` : ''
-  return say({ kind: 'app', app: app.name, site, logo: app.page, known: KNOWN[situation](app.name), title: words.title, text: words.text + sibling, run: { label: words.run, query: situation === 'self_registering' ? app.name.replace(/ mcp$/i, '') : query }, options: twin && situation === 'self_registering' ? [twin.name] : [], link: onComposio(app) })
+  return say({ kind: 'app', app: app.name, site, logo: app.page, known: KNOWN[situation](app.name), title: words.title, text: words.text + sibling + (found.how === 'label' ? ` We matched ${site} by its name only, so check that it is the same company.` : ''), run: { label: words.run, query: situation === 'self_registering' ? app.name.replace(/ mcp$/i, '') : query }, options: twin && situation === 'self_registering' ? [twin.name] : [], link: onComposio(app) })
 }

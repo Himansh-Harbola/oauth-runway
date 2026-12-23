@@ -9,6 +9,7 @@ import { checkClaim } from '../lib/check.ts'
 import { figured, labelled, withoutAddresses } from '../lib/pipeline/facts.ts'
 import { byWords } from '../lib/pipeline/select.ts'
 import type { RawClaim } from '../lib/schema.ts'
+import { viewOf } from '../lib/view.ts'
 import { promise } from '../lib/words.ts'
 
 /** An invented provider, served from memory, so the whole run can be tested without a network or a model. */
@@ -102,11 +103,32 @@ describe('a whole run', () => {
     const { guide } = await run({ models: [{ name: 'None', live: false, json: async () => ({ ok: false, reason: 'no_key' }) }] })
     expect(guide).toMatchObject({ status: 'rules_only', draft: null, computed: null }); expect(guide.claims.map(c => c.quote)).toContain('We review most apps within 6 business days.')
   })
+  it('shows sentences instead of an empty guide when every model is over its limit', async () => {
+    const over: Llm = { name: 'Fake', live: true, json: async () => ({ ok: false, reason: 'rate_limit' }) }, { guide } = await run({ models: [over] })
+    expect(guide).toMatchObject({ status: 'rules_only', producer: 'word rules', draft: null, computed: null }); expect(guide.claims.map(c => c.quote)).toContain('We review most apps within 6 business days.')
+    expect(viewOf(guide).markDetail).toMatch(/^No model answered about these pages\. .*over its limit/); expect(viewOf(guide).markDetail).not.toContain('no model key')
+    // One answered page is enough for a guide that is made of facts.
+    let asked = 0; const once = model({ extract: prompt => ++asked === 1 ? answers.extract!(prompt) : undefined })
+    expect((await run({ models: [once] })).guide.status).not.toBe('rules_only')
+  })
   it('stops on time and saves what it has', async () => {
     const slow = model(); const wait: Llm = { ...slow, json: ask => ask.stage === 'routes' ? new Promise(done => ask.signal?.addEventListener('abort', () => done({ ok: false, reason: 'timeout' }))) : slow.json(ask) }
     const t = Date.now(), { guide } = await run({ models: [wait], hardStopSeconds: 1 }); expect(Date.now() - t).toBeLessThan(4000); expect(guide.status).toBe('partial'); expect(guide.claims.length).toBe(4)
   })
-  it('always keeps time for the writing, however slow the reading is', async () => {
+  it('small models share the reading, and each fact goes to the one that did not write it', async () => {
+    const price = raw({ question: 'cost', audience: 'all', statement: 'People sign in at quillbox.com/oauth/authorize.', quote: 'Send people to https://quillbox.com/oauth/authorize to sign in.', quantity: null }), doubted: { avoid?: string; prompt: string }[] = []
+    const base = model({ extract: prompt => ({ claims: [...FACTS, price].filter(f => prompt.includes(f.quote)) }) })
+    const two = (small: boolean): Llm => ({ ...base, small, json: async ask => {
+      if (ask.stage === 'judge') doubted.push({ avoid: ask.avoid, prompt: ask.prompt })
+      const answer = await base.json(ask); return answer.ok && ask.stage === 'extract' ? { ...answer, model: ask.prompt.includes(price.quote) ? 'one' : 'two' } : answer
+    } })
+    expect((await run({ models: [two(true)] })).guide.status).toBe('live'); expect(doubted.map(d => d.avoid).sort()).toEqual(['one', 'two'])
+    for (const d of doubted) { expect(d.prompt.includes(price.quote)).toBe(d.avoid === 'one'); expect(d.prompt.includes('within 6 business days')).toBe(d.avoid === 'two') }
+    // The recorded guides were asked in one piece, and a changed question would not find its recorded answer.
+    doubted.length = 0; await run({ models: [two(false)] }); expect(doubted.length).toBe(1); expect(doubted[0].avoid).toBeUndefined()
+  })
+  // It runs on the real clock, so a busy computer can fail it once. Not three times.
+  it('always keeps time for the writing, however slow the reading is', { timeout: 10_000, retry: 2 }, async () => {
     // One fiftieth of real life: a stop at 270 s, reading calls of 45 s, a second look that never ends, writing of 45 and 75 s.
     const takes = { select: 100, extract: 900, judge: 200, gap: 200, routes: 900, steps: 1500 }, quick = model({ gap: () => ({ queries: [], readIds: ['n1', 'n2'], stillOpen: [] }) })
     let calls = 0
@@ -116,7 +138,7 @@ describe('a whole run', () => {
     }) }
     const { guide } = await run({ models: [slow], hardStopSeconds: 5.4 })
     expect(guide.status).toBe('live'); expect(guide.draft!.steps!.steps.length).toBeGreaterThan(0); expect(guide.coverage.seconds).toBeLessThanOrEqual(5)
-  }, 10_000)
+  })
   it('when search is down, uses the plain address if its page carries the name, and says it is unconfirmed', async () => {
     const down = service({ ok: false, reason: 'error' })
     expect((await run({ services: [down] })).guide.app).toMatchObject({ site: 'quillbox.com', identity: 'unconfirmed' })

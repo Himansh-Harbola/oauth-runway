@@ -145,5 +145,10 @@ describe('POST /api/check-setup', () => {
 
 it('GET /api/health tells which keys are set and never their values', async () => {
   vi.stubEnv('ANTHROPIC_API_KEY', 'sk-very-private')
-  const { body } = await read(api.health.GET()); expect(body).toMatchObject({ model: { anthropic: true }, store: { file: true, upstash: false }, liveRuns: true }); expect(JSON.stringify(body)).not.toContain('private')
+  const { body } = await read(await api.health.GET()); expect(body).toMatchObject({ model: { anthropic: true }, store: { file: true, upstash: false, answers: true }, liveRuns: true }); expect(JSON.stringify(body)).not.toContain('private')
+})
+
+it('is asked once a day by the host, so that a free database is not deleted for lack of use', () => {
+  const { crons } = JSON.parse(readFileSync('vercel.json', 'utf8')) as { crons: { path: string; schedule: string }[] }
+  expect(crons.map(c => c.path)).toEqual(['/api/health']); expect(crons[0].schedule).toMatch(/^\d+ \d+ \* \* \*$/) // Vercel's free plan allows one call a day
 })

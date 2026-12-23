@@ -17,6 +17,20 @@ Composio already publishes guides for setting up your own OAuth app, at composio
 
 The part that decides a launch date is the part that is missing. So this site answers one question, "How long until my users can connect, and what do I do first?", and links to Composio's guides for the clicks.
 
+## Why these ten apps
+
+The assignment asks for a few varied apps. What varies most is the thing that stands between a finished app and its users, so each guide stands for one kind of it.
+
+| What stands in the way | Apps |
+|---|---|
+| Nothing: anyone can connect without a review | GitHub, Notion |
+| A review, which takes weeks or has no date | Slack, Google (Gmail), HubSpot, Shopify |
+| The customer's administrator | Microsoft |
+| Rules on who may apply at all | Spotify, LinkedIn, DocuSign |
+
+For seven of the ten Composio runs a shared app. They are here because that app ends where a product begins that wants its own name, its own permissions or its own limits. For Shopify, Spotify and DocuSign there is no shared app, so nobody gets around the setup.
+**Turned down:** ten apps of the easy kind. They would have been quicker to write and would have shown one answer ten times.
+
 ## The decisions
 
 ### 1. One fixed question for every app: who needs to connect?

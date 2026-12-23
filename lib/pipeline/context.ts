@@ -59,9 +59,9 @@ export function tally(list: string[], text: string) {
 /** Asks a model and hands back plain data, or null with the reason noted. Callers check every item themselves. */
 export const ask = async (run: Run, request: Omit<Ask, 'signal'>): Promise<unknown | null> => (await askWhy(run, request)).value
 /** The same with the reason, for a caller that can do something about it. */
-export async function askWhy(run: Run, request: Omit<Ask, 'signal'>): Promise<{ value: unknown | null; reason: LlmFailure | null }> {
+export async function askWhy(run: Run, request: Omit<Ask, 'signal'>): Promise<{ value: unknown | null; reason: LlmFailure | null; model?: string }> {
   const answer = await askModel(run.models, { ...request, signal: run.signal, note: hop => tally(run.coverage.switches, hop) }, (from, to, reason) => { run.coverage.switches.push(`${from} to ${to}: ${reason}`); run.tell({ type: 'switch', from, to, reason }) })
-  if (answer.ok) { run.usedModels.add(answer.model); return { value: answer.value, reason: null } }
+  if (answer.ok) { run.usedModels.add(answer.model); return { value: answer.value, reason: null, model: answer.model } }
   if (answer.reason !== 'no_key') run.coverage.skipped.push(`${request.stage}: ${answer.reason}`)
   return { value: null, reason: answer.reason }
 }

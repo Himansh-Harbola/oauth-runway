@@ -1700,6 +1700,370 @@
    "support": "yes",
    "supportNote": "Added on the last morning, after a review found that it was missing. Found by one model, compared with the page by another.",
    "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "From February 1, 2027, external AI agents that call Google Workspace data must use Google's Workspace MCP servers or its command-line tool gwscli.",
+   "quote": "MCP requirement enforcement starts February 1, 2027. External AI agents or similar access tools calling Google Workspace data must use Google Workspace MCP servers or `gwscli`.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a18",
+   "url": "https://developers.google.com/workspace/gmail/api/guides/quotas",
+   "finalUrl": "https://developers.google.com/workspace/gmail/api/guides/quotas",
+   "pageTitle": "https://developers.google.com/workspace/gmail/api/guides/quotas",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.586Z",
+   "pageHash": "d23e7c3989d6b368",
+   "context": "l mcp server usage begins incurring charges from the first request (with no daily no-charge allowance). prices are quoted across three billing tier buckets (light, medium, and premium). [!note] note: mcp requirement enforcement starts february 1, 2027. external ai agents or similar access tools calling google workspace data must use google workspace mcp servers or gwscli. internal agentic use cases aren't required to use mcp and can choose to use rest apis, mcp servers, or gwscli. to learn more about tier policies, quotas, and pricing, see usage tiers and quotas for g",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Google's Workspace AI Tools Addendum asks for a Google MCP server wherever an AI agent or an AI model drives the tool.",
+   "quote": "The GWS Access Tool must use a Google MCP where the GWS Access Tool is or is driven by an AI Agent, an AI Harness or an AI model",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a19",
+   "url": "https://workspace.google.com/terms/ai-tools/",
+   "finalUrl": "https://workspace.google.com/terms/ai-tools/",
+   "pageTitle": "Workspace AI Tools Addendum",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T17:41:12.592Z",
+   "pageHash": "f9c3fb92e16f5850",
+   "context": "y or (b) deployed or executed via a third-party ai harness. additional terms if you use or authorize any gws access tool to access or interact with any gws access point, the following terms apply: 1. the gws access tool must use a google mcp where the gws access tool is or is driven by an ai agent, an ai harness or an ai model, or systematically retrieves user data for indexing, embedding, or querying by an ai model. you may not obfuscate or otherwise allow any gws access tool to avoid classification as a gws access tool o",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The internal-use exception applies only to projects used by people within the same Google Workspace organization.",
+   "quote": "This exception applies only to projects used by users within the same Google Workspace organization.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a20",
+   "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+   "finalUrl": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+   "pageTitle": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.594Z",
+   "pageHash": "e24a1da3b584222b",
+   "context": "exception: google workspace customers can also designate projects as \"internal-use exception\" and request higher per-project rest api and mcp server usage quotas without switching to the scaled tier. this exception applies only to projects used by users within the same google workspace organization. except for inbound migrations into google workspace, projects must not share their api or mcp access directly with third-party services. for internal agentic use cases, customers aren't required to u",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "scopes",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "The tool of Google's Gmail MCP server that sends a message accepts the scope gmail.send.",
+   "quote": "Requires one of the following OAuth scopes:\n\n- `https://mail.google.com/`\n- `https://www.googleapis.com/auth/gmail.compose`\n- `https://www.googleapis.com/auth/gmail.modify`\n- `https://www.googleapis.com/auth/gmail.send`",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a21",
+   "url": "https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/send_message",
+   "finalUrl": "https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/send_message",
+   "pageTitle": "MCP Tools Reference: gmailmcp.googleapis.com",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.596Z",
+   "pageHash": "ddee669fe820ce69",
+   "context": "ties. for example, a web search tool would be open world, while a memory tool would not be open world. destructive hint: ❌ idempotent hint: ❌ read only hint: ❌ open world hint: ✅ authorization scopes requires one of the following oauth scopes: - https://mail.google.com/ - https://www.googleapis.com/auth/gmail.compose - https://www.googleapis.com/auth/gmail.modify - https://www.googleapis.com/auth/gmail.send - https://www.googleapis.com/auth/gmail.send.self",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "ai_rules",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "An OAuth client that calls the Gmail MCP server must have the setting \"Use this client for an AI-powered agent\" selected.",
+   "quote": "User-delegated OAuth 2.0 client IDs that call the Gmail MCP server must have **Use this client for an AI-powered agent** selected",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a22",
+   "url": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "finalUrl": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "pageTitle": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.600Z",
+   "pageHash": "c4472e6eabca1746",
+   "context": "copes required by your app, on the data access page, click save. configure your ai application to add the gmail remote mcp server to your ai application, follow the instructions for your application. user-delegated oauth 2.0 client ids that call the gmail mcp server must have use this client for an ai-powered agent selected in google auth platform clients. to update an existing oauth 2.0 client id, select this setting in google auth platform clients, as described in manage oauth clients. if you can't change this setting",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "irreversible",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Google's quickstart says that the setting for an AI-powered agent cannot be changed after you create the client.",
+   "quote": "You can't change this setting after you create the client.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a23",
+   "url": "https://developers.google.com/workspace/gmail/api/quickstart/js",
+   "finalUrl": "https://developers.google.com/workspace/gmail/api/quickstart/js",
+   "pageTitle": "https://developers.google.com/workspace/gmail/api/quickstart/js",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.601Z",
+   "pageHash": "cf795fcf36e75d22",
+   "context": "that takes actions on behalf of users, select use this client for an ai-powered agent. if your app supports both ai agent workflows and standard user features, create separate oauth clients for each. you can't change this setting after you create the client. 7. click create. the newly created credential appears under oauth 2.0 client ids. note that client secrets aren't used for web applications. 8. save the client id for use later in this quickstart. cr",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Any application that calls Google APIs must have those APIs enabled in its project.",
+   "quote": "Any application that calls Google APIs needs to enable those APIs in the API Console.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a24",
+   "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "pageTitle": "Required, call the from_client_secrets_file method to retrieve the client ID from a",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.606Z",
+   "pageHash": "992b7f0d73fb00aa",
+   "context": " if you want to use javascript on the server-side to manage oauth 2.0 interactions with google, consider using the node.js library on your backend platform. prerequisites enable apis for your project any application that calls google apis needs to enable those apis in the api console. to enable an api for your project: 1. open the api library in the google api console. 2. if prompted, select a project, or create a new one. 3. the api library lists all available apis, grouped by pr",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "all",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "With your own credentials, the Gmail API must be enabled in the project that owns them. Enable it under APIs & Services, wait a few minutes and retry.",
+   "quote": "When using custom OAuth credentials, the Gmail API must be enabled in the Google Cloud project that owns those credentials. Enable it in Google Cloud Console under APIs & Services, wait a few minutes, and retry.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a25",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "finalUrl": "https://docs.composio.dev/toolkits/gmail",
+   "pageTitle": "Gmail",
+   "sourceKind": "composio",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.622Z",
+   "pageHash": "c3bbd58cee727f4d",
+   "context": "n't establish the managed app's approved scopes. if you need your own oauth app, see managed vs custom auth and the setup steps above. why am i getting \"gmail api has not been used in project\" error? when using custom oauth credentials, the gmail api must be enabled in the google cloud project that owns those credentials. enable it in google cloud console under apis & services, wait a few minutes, and retry. why am i getting \"error 400: invalid scope\"? the requested scopes are invalid or incorrectly formatted in the authorization url. verify your scope values against the google oauth scopes docs. if you'",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "common_errors",
+   "audience": "pilot",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "admin_policy_enforced means that the policies of the user's Google Workspace administrator do not allow one or more of the scopes.",
+   "quote": "The Google Account is unable to authorize one or more scopes requested due to the policies of their Google Workspace administrator.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a26",
+   "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "finalUrl": "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "pageTitle": "Required, call the from_client_secrets_file method to retrieve the client ID from a",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.628Z",
+   "pageHash": "992b7f0d73fb00aa",
+   "context": "0 authorization endpoint may display user-facing error messages instead of the expected authentication and authorization flows. common error codes and suggested resolutions are: admin policy enforced the google account is unable to authorize one or more scopes requested due to the policies of their google workspace administrator. see the google workspace admin help article control which third-party & internal apps access google workspace data for more information about how an administrator may restrict access to all scopes or",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "pilot",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "In a Google Workspace organization, users might be blocked from an unverified app that their administrator does not trust.",
+   "quote": "Users might be blocked from activating unverified apps that you don't trust",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a27",
+   "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+   "finalUrl": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+   "pageTitle": "Control which apps access Google Workspace data | Apps & integrations | Google Workspace Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T17:41:12.634Z",
+   "pageHash": "cdb8a5468957aab2",
+   "context": "status, org unit, and api scopes associated with each service. app verification is google's program to ensure that third-party apps accessing sensitive customer data pass security and privacy checks. users might be blocked from activating unverified apps that you don't trust (see details on trusting apps later on this page). for more information, go to authorize unverified third-party apps. restrict or unrestrict google services you can restrict, or leave unrestricted, i",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "create_app",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Google has a one-page Personal mode setup. It creates an OAuth client that works only for your own Google Account.",
+   "quote": "Use **Personal mode onboarding** in the Google Cloud console to create an OAuth 2.0 client that works only for your Google Account and doesn't require app verification or separate OAuth consent screen setup",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a28",
+   "url": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "finalUrl": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "pageTitle": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.637Z",
+   "pageHash": "c4472e6eabca1746",
+   "context": "ustom setup: if multiple users will sign in with your oauth client, or if you want to enable only specific apis, mcp services, and oauth scopes, start at enable the apis. quick setup for personal use use personal mode onboarding in the google cloud console to create an oauth 2.0 client that works only for your google account and doesn't require app verification or separate oauth consent screen setup: 1. open personal mode onboarding in the google cloud console. the button pre-selects a web application client, which google antigravity and claude require: set up personal mode if your mcp client us",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "create_app",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "At the end of the one-page setup the console enables the core Google Workspace APIs and MCP services and creates the OAuth client.",
+   "quote": "The console enables core Google Workspace APIs and MCP services in your project and creates your OAuth client.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a29",
+   "url": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "finalUrl": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "pageTitle": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.639Z",
+   "pageHash": "c4472e6eabca1746",
+   "context": " verify that use this client for an ai-powered agent is selected. 4. review the google api services user data policy, select i agree to the google api services: user data policy., and click continue. the console enables core google workspace apis and mcp services in your project and creates your oauth client. 5. copy your client id and client secret, and then connect your client to the mcp server, skipping step 1 since you already have your oauth client id and secret. enable the apis skip this step if you",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "everyone",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "Composio's tool calls and token refreshes reach the provider from Composio's own servers.",
+   "quote": "Requests to connected services, including OAuth authorization, token refreshes, and tool calls, come from the addresses of the Composio Cloud region your organization is in.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a30",
+   "url": "https://docs.composio.dev/docs/security/outbound-ips",
+   "finalUrl": "https://docs.composio.dev/docs/security/outbound-ips",
+   "pageTitle": "Outbound IP addresses (/docs/security/outbound-ips)",
+   "sourceKind": "composio",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.640Z",
+   "pageHash": "773686654ef71cb1",
+   "context": "ng oauth integration with trusted ips. if you use your own oauth app or api credentials with one of these services, add composio's outbound ip addresses to its allowlist. ip addresses [ ip-addresses] requests to connected services, including oauth authorization, token refreshes, and tool calls, come from the addresses of the composio cloud region your organization is in. each region has its own addresses. us region [ us-region] 52.72.72.59/32 54.243.138.89/32 eu region [ eu-region] the eu region sends requests from these addresses in aws frankfurt ( eu-central-1). 18",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "If your own account belongs to a Google Workspace organization, its administrators may have to allow scopes of restricted Workspace services.",
+   "quote": "If your account belongs to a Google Workspace organization, user authorization of scopes associated with restricted Google Workspace services might still require configuration by your organization's administrators",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "google-a31",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "finalUrl": "https://support.google.com/cloud/answer/15549945",
+   "pageTitle": "Manage App Audience - Google Cloud Platform Console Help",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "direct",
+   "fetchedAt": "2026-12-23T17:48:22.650Z",
+   "pageHash": "b9b5b9f04374f962",
+   "context": "se (personal mode)). personal mode apps do not require oauth app verification, are not subject to the oauth user cap or 7-day test user token expiration, and do not display the unverified app screen. if your account belongs to a google workspace organization, user authorization of scopes associated with restricted google workspace services might still require configuration by your organization's administrators (see control which third-party and internal apps access google workspace data). personal mode is a one-time selection when configuring a new application: once a project is configured with a user type",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
   }
  ],
  "observations": [
@@ -1826,6 +2190,7 @@
       {
        "kind": "eligibility",
        "claimIds": [
+        "google-a18",
         "google-34"
        ]
       }
@@ -1870,6 +2235,7 @@
       {
        "kind": "eligibility",
        "claimIds": [
+        "google-a18",
         "google-23"
        ]
       }
@@ -1920,16 +2286,17 @@
      "limitKind": "users",
      "gates": [
       {
-       "kind": "eligibility",
-       "claimIds": [
-        "google-23"
-       ]
-      },
-      {
        "kind": "payment",
        "claimIds": [
         "google-21",
         "google-35"
+       ]
+      },
+      {
+       "kind": "eligibility",
+       "claimIds": [
+        "google-a18",
+        "google-23"
        ]
       }
      ],
@@ -2019,7 +2386,7 @@
      "audience": "everyone"
     },
     {
-     "text": "If a server can reach restricted Gmail data, ask outside assessors for a price. You agree the fee with the assessor, not with Google.",
+     "text": "Only if your app reads or changes email: if a server can reach that data, ask outside assessors for a price. You agree the fee with the assessor, not with Google.",
      "claimIds": [
       "google-35",
       "google-21"
@@ -2117,11 +2484,15 @@
      "variant": null,
      "kind": "console_form",
      "title": "Create a project for your own account only",
-     "detail": "Make a new Google Cloud project and keep it for your own use. The next step ties it to the Personal user type for good, so do not reuse a project that customers will connect to.",
-     "doneWhen": "The new project is selected in the console.",
+     "detail": "Make a new Google Cloud project and keep it for your own use. The next step ties it to the Personal user type for good, so do not reuse a project that customers will connect to. Then enable the Gmail API in this project, under APIs & Services. Without it, every Gmail call fails even after an account is connected. Shortcut: Google's one-page Personal mode setup enables the APIs and creates the client in one go. The link is on Google's page about the Gmail MCP server.",
+     "doneWhen": "The new project is selected in the console, and the Gmail API shows as enabled.",
      "claimIds": [
       "google-2",
-      "google-27"
+      "google-27",
+      "google-a24",
+      "google-a25",
+      "google-a28",
+      "google-a29"
      ]
     },
     {
@@ -2169,12 +2540,13 @@
      "variant": null,
      "kind": "console_form",
      "title": "Create the OAuth client for your own app",
-     "detail": "Create an OAuth client in this project and enter the redirect address on it. The form has a checkbox named \"Use this client for an AI-powered agent\". Tick it if the client is for an agent that takes actions for you. A change to the redirect address may take 5 minutes to a few hours to work.",
+     "detail": "Create an OAuth client in this project and enter the redirect address on it. The form has a checkbox named \"Use this client for an AI-powered agent\". Tick it if the client is for an agent that takes actions for you. A change to the redirect address may take 5 minutes to a few hours to work. Decide on that checkbox now: Google's quickstart says that you cannot change it afterwards.",
      "doneWhen": "The client appears in the console with your redirect address on it.",
      "claimIds": [
       "google-27",
       "see-3",
-      "google-28"
+      "google-28",
+      "google-a23"
      ]
     },
     {
@@ -2196,10 +2568,14 @@
      "variant": null,
      "kind": "test_connection",
      "title": "Connect your own Google Account",
-     "detail": "Connect with the Google Account that owns the project. Then make one Gmail call that your scope allows.",
+     "detail": "Connect with the Google Account that owns the project. Then make one Gmail call that your scope allows. If an AI agent makes the calls, this will need another way from February 1, 2027. Then Google wants external agents to use its own Gmail MCP server or gwscli. The one exception that we found is for projects used inside a single Google Workspace organization. If your account belongs to a Google Workspace organization, its administrator may have to allow the scopes first.",
      "doneWhen": "Your own account shows as connected and one Gmail call works.",
      "claimIds": [
-      "google-1"
+      "google-1",
+      "google-a18",
+      "google-a19",
+      "google-a20",
+      "google-a31"
      ]
     },
     {
@@ -2224,12 +2600,14 @@
      "variant": null,
      "kind": "console_form",
      "title": "Create a new project for the app customers will use",
-     "detail": "Make a separate Google Cloud project for customers. A project set to Personal cannot be changed to External. The unverified user cap belongs to this project for its whole life, so do not spend it on throwaway tests.",
-     "doneWhen": "The customer project is selected in the console.",
+     "detail": "Make a separate Google Cloud project for customers. A project set to Personal cannot be changed to External. The unverified user cap belongs to this project for its whole life, so do not spend it on throwaway tests. Then enable the Gmail API in this project, under APIs & Services. Without it, every Gmail call fails even after an account is connected.",
+     "doneWhen": "The customer project is selected in the console, and the Gmail API shows as enabled.",
      "claimIds": [
       "google-2",
       "google-7",
-      "google-27"
+      "google-27",
+      "google-a24",
+      "google-a25"
      ]
     },
     {
@@ -2278,14 +2656,15 @@
      "variant": null,
      "kind": "console_form",
      "title": "Create the OAuth client for your product",
-     "detail": "Create the client in the customer project and enter the redirect address on it. If you will seek verification, use a callback on your own domain that forwards to Composio, because you cannot verify composio.dev. Tick \"Use this client for an AI-powered agent\" if agents act for users. If you also offer standard features, make a separate client for them. A redirect change may take 5 minutes to a few hours to work.",
+     "detail": "Create the client in the customer project and enter the redirect address on it. If you will seek verification, use a callback on your own domain that forwards to Composio, because you cannot verify composio.dev. Tick \"Use this client for an AI-powered agent\" if agents act for users. If you also offer standard features, make a separate client for them. A redirect change may take 5 minutes to a few hours to work. Google's quickstart says that this setting cannot be changed afterwards.",
      "doneWhen": "The client appears in the customer project with your redirect address on it.",
      "claimIds": [
       "google-27",
       "google-12",
       "see-3",
       "google-25",
-      "google-28"
+      "google-28",
+      "google-a23"
      ]
     },
     {
@@ -2299,6 +2678,22 @@
      "claimIds": [
       "google-27",
       "google-25"
+     ]
+    },
+    {
+     "audience": "pilot",
+     "carriesOver": true,
+     "variant": null,
+     "kind": "draft_text",
+     "title": "Plan how your agent will reach Gmail from February 1, 2027",
+     "detail": "From that date an external AI agent must reach Gmail through Google's Gmail MCP server or its command-line tool gwscli, not through the plain Gmail API. The one exception is for projects used inside a single Google Workspace organization, so it does not cover your customers. Your scope can stay: the server's tool for sending accepts gmail.send. Your client needs the AI-agent setting. Ask Composio whether its Gmail toolkit will go through Google's server by then. Its Gmail page did not mention the rule when we read it.",
+     "doneWhen": "You know which way your agent's Gmail calls will go from February 1, 2027.",
+     "claimIds": [
+      "google-a18",
+      "google-a19",
+      "google-a20",
+      "google-a21",
+      "google-a22"
      ]
     },
     {
@@ -2334,11 +2729,13 @@
      "variant": null,
      "kind": "test_connection",
      "title": "Connect one pilot customer",
-     "detail": "Ask a user from your list to connect. Tell them first that Google shows a screen saying \"Google hasn't verified this app\" and that they must click Continue. Then make one Gmail call that your scope allows.",
+     "detail": "Ask a user from your list to connect. Tell them first that Google shows a screen saying \"Google hasn't verified this app\" and that they must click Continue. Then make one Gmail call that your scope allows. If the customer uses Google Workspace, ask its administrator first. People there might be blocked from an unverified app that the administrator does not trust.",
      "doneWhen": "The pilot user shows as connected and one Gmail call works.",
      "claimIds": [
       "google-6",
-      "try-1"
+      "try-1",
+      "google-a27",
+      "google-a26"
      ]
     },
     {
@@ -2532,13 +2929,14 @@
      "variant": "read_or_change",
      "kind": "sales_contact",
      "title": "Agree a security assessment with an outside assessor",
-     "detail": "You need this if the app can access restricted data from or through a server, even if you store none of it. An app that never sends the data through a server can skip it. You agree the price with the assessor. Google sets no price and charges no fee. As a guide, Google's Health API page gives $500 to $4,500 USD for this kind of assessment.",
+     "detail": "You need this if the app can access restricted data from or through a server, even if you store none of it. An app that never sends the data through a server can skip it. You agree the price with the assessor. Google sets no price and charges no fee. As a guide, Google's Health API page gives $500 to $4,500 USD for this kind of assessment. With Composio the calls run on Composio's servers, so plan for the assessment.",
      "doneWhen": "You have a price and a start date from an assessor.",
      "claimIds": [
       "google-35",
       "google-21",
       "google-29",
-      "google-30"
+      "google-30",
+      "google-a30"
      ]
     },
     {
@@ -2589,10 +2987,11 @@
      "variant": null,
      "kind": "test_connection",
      "title": "Connect a customer account from outside your organization",
-     "detail": "Use a Google Account that was not part of your setup. Connect it through your product, then make one Gmail call that your scope allows.",
+     "detail": "Use a Google Account that was not part of your setup. Connect it through your product, then make one Gmail call that your scope allows. With a company account, the customer's Google Workspace administrator may have to allow your client ID first.",
      "doneWhen": "The customer account shows as connected and one Gmail call works.",
      "claimIds": [
-      "google-p3"
+      "google-p3",
+      "google-a26"
      ]
     }
    ],
@@ -2709,6 +3108,27 @@
      "cost": "hours"
     },
     {
+     "symptom": "All connections stop after a long quiet period.",
+     "errorText": null,
+     "cause": "Google automatically deletes OAuth clients that have been inactive for six months.",
+     "fix": "Keep the client in use. If it has been deleted, create a new client and ask users to connect again.",
+     "claimIds": [
+      "google-36"
+     ],
+     "cost": "hours"
+    },
+    {
+     "symptom": "A customer with a company account cannot agree to your app's scopes.",
+     "errorText": "admin_policy_enforced",
+     "cause": "The policies of the customer's Google Workspace administrator do not allow one or more of the scopes.",
+     "fix": "Send the administrator your OAuth client ID and the scopes you ask for. Access can stay blocked until they allow it.",
+     "claimIds": [
+      "google-a26",
+      "google-a27"
+     ],
+     "cost": "hours"
+    },
+    {
      "symptom": "A user, or even the project owner, is blocked at sign-in.",
      "errorText": "Error 403: access_denied",
      "cause": "The app is still in Testing, and the account is not on the list of test users.",
@@ -2742,14 +3162,15 @@
      "cost": "minutes"
     },
     {
-     "symptom": "All connections stop after a long quiet period.",
+     "symptom": "Gmail calls fail although the account is connected.",
      "errorText": null,
-     "cause": "Google automatically deletes OAuth clients that have been inactive for six months.",
-     "fix": "Keep the client in use. If it has been deleted, create a new client and ask users to connect again.",
+     "cause": "The Gmail API is not enabled in the project that owns your client ID.",
+     "fix": "Enable the Gmail API in that project under APIs & Services, wait a few minutes and try again.",
      "claimIds": [
-      "google-36"
+      "google-a24",
+      "google-a25"
      ],
-     "cost": "hours"
+     "cost": "minutes"
     }
    ],
    "cannotUndo": [
@@ -2802,6 +3223,21 @@
      "text": "Protect against prompt injection. Use Model Armor from Google Cloud Platform or another prompt injection protection.",
      "claimIds": [
       "google-26"
+     ]
+    },
+    {
+     "text": "From February 1, 2027, an external AI agent must use Google's Workspace MCP servers or gwscli. Only projects used inside one Google Workspace organization are exempt.",
+     "claimIds": [
+      "google-a18",
+      "google-a19",
+      "google-a20"
+     ]
+    },
+    {
+     "text": "A client that calls the Gmail MCP server needs the setting \"Use this client for an AI-powered agent\".",
+     "claimIds": [
+      "google-a22",
+      "google-a23"
      ]
     }
    ]
@@ -2937,20 +3373,20 @@
      "google-39",
      "google-18"
     ],
-    "signLine": "1 to 6 working days of work, then review: about 7 weeks, and it can take months; entry conditions apply; a fee to pay",
+    "signLine": "1 to 6 working days of work, then review: about 7 weeks, and it can take months; a fee to pay; entry conditions apply",
     "notTested": null,
     "cap": null,
     "gates": [
      {
-      "kind": "eligibility",
-      "claimIds": [
-       "google-23"
-      ]
-     },
-     {
       "kind": "payment",
       "claimIds": [
        "google-21"
+      ]
+     },
+     {
+      "kind": "eligibility",
+      "claimIds": [
+       "google-23"
       ]
      }
     ],
@@ -3007,11 +3443,16 @@
    "aiRules": [
     "google-24",
     "google-25",
-    "google-26"
+    "google-26",
+    "google-a18",
+    "google-a19",
+    "google-a20",
+    "google-a22"
    ],
    "cannotUndo": [
     "google-2",
-    "google-7"
+    "google-7",
+    "google-a23"
    ],
    "timing": [
     "google-19",
@@ -3021,7 +3462,14 @@
     "google-38"
    ]
   },
-  "removed": []
+  "removed": [],
+  "timed": {
+   "minutes": 8,
+   "covers": [
+    "create_app_console",
+    "redirect_and_scopes"
+   ]
+  }
  },
  "coverage": {
   "searches": [],
@@ -3215,6 +3663,12 @@
    {
     "text": "Whether adding a permission during a review starts the review again.",
     "claimIds": []
+   },
+   {
+    "text": "Whether Composio's Gmail toolkit will go through Google's MCP servers by February 1, 2027. Composio's Gmail page did not mention the rule on December 23, 2026.",
+    "claimIds": [
+     "google-a18"
+    ]
    }
   ],
   "outdated": [
@@ -3232,6 +3686,13 @@
     "claimIds": [
      "google-35",
      "google-29"
+    ]
+   },
+   {
+    "old": "An AI agent can call the Gmail API directly.",
+    "now": "From February 1, 2027, external agents must go through Google's Workspace MCP servers or gwscli.",
+    "claimIds": [
+     "google-a18"
     ]
    }
   ]

@@ -10,7 +10,7 @@ import { AUDIENCE_WORDS, boardRows, pickFrom, routeFor, viewOf } from '@/lib/vie
 import { GuidePage } from '@/components/guide/GuidePage.tsx'
 import { LivePage } from '@/components/live/LivePage.tsx'
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ who?: string; path?: string; for?: string }> }
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ who?: string; path?: string; for?: string; joined?: string }> }
 
 /** One address for a guide's whole life: a run while it is being made, then the guide. */
 async function find(id: string) {
@@ -36,5 +36,5 @@ export default async function Page({ params, searchParams }: Props) {
   if (!found) notFound()
   if (found.guide) { const view = viewOf(found.guide), asked = await searchParams, name = typeof asked.for === 'string' ? asked.for : undefined, note = siblingNote(found.guide, name); return <GuidePage view={view} title={titleOf(found.guide)} logo={logoOf(found.guide)} rows={boardRows(view)} start={pickFrom(view, asked)} sibling={name && note ? { name, note } : null} /> }
   const { run, events } = found.run!
-  return <LivePage run={run} events={events} first={answer(lookup(run.query, { asTyped: true }), run.query)} />
+  return <LivePage run={run} events={events} first={answer(lookup(run.query, { asTyped: true }), run.query)} joined={(await searchParams).joined === '1'} />
 }

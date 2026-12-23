@@ -41,12 +41,14 @@ export function count() {
   }
   const added = second.flatMap(r => r.added), left = second.flatMap(r => r.left), deciding = new Set(all.flatMap(g => g.computed?.routes.flatMap(r => r.because) ?? []))
   const trials = table('trials.md', 'Five apps nobody prepared').map(([app, read, found, kept, , , , grade, fault]) => ({ app, read: Number(read), found: Number(found), kept: Number(kept), grade: Number(grade), fault }))
+  const real = table('trials.md', 'The first runs with a real model').map(([, run, seconds, kept, answers, grade, fault]) => ({ app: run.split(', ')[0], at: run.split(', ')[1], seconds: Number(seconds), kept: Number(kept), wrong: /\bwrong\b/i.test(answers), grade: Number(grade), fault }))
   const graded = table('trials.md', 'The guides on this site that the agent made').map(([app, kept, first, now, right, mostly, wrong, fault]) => ({ app, kept: Number(kept), first: first === 'new' ? null : Number(first), grade: Number(now), right: Number(right), mostly: Number(mostly), wrong: Number(wrong), fault }))
   const made = guides().filter(g => g.status !== 'library')
   // Every guide on the site that the agent made has its grade, for the facts it has now.
   if (made.length !== graded.length || made.some(g => graded.find(r => r.app === g.app.name)?.kept !== g.claims.length)) throw new Error('docs/trials.md: the table of graded guides does not fit the guides on the site')
   const timed = table('trials.md', 'Runs under the real time limit').map(([app, seconds, kept, before, now, right, mostly, wrong, fault]) => ({ app, seconds: Number(seconds), kept: Number(kept), before: before === 'none' ? null : Number(before), grade: Number(now), right: Number(right), mostly: Number(mostly), wrong: Number(wrong), fault }))
   const [known, typed] = table('trials.md', 'Smaller checks').map(([, tried, right]) => ({ tried: Number(tried), right: Number(right) }))
+  const sample = table('corrections.md', 'A last sample of the guidance').map(r => r[2])
   const theirs = table('decisions.md', 'Why this question').map(r => Number(r[1]))
 
   return {
@@ -66,9 +68,10 @@ export function count() {
     outdated: named(table('corrections.md', 'Advice you may still find that is no longer true'), 'provider', 'old', 'now', 'where').map(({ where, ...r }) => ({ ...r, url: /\((https:[^)]+)\)/.exec(where)?.[1] ?? '' })),
     mistakes: named(table('corrections.md', 'Our own mistakes'), 'had', 'truth', 'how'),
     trials: { read: sum(trials.map(t => t.read)), found: sum(trials.map(t => t.found)), kept: sum(trials.map(t => t.kept)), rows: trials, ruleFaults: named(table('trials.md', 'The writing step alone', 1), 'fault', 'fix'),
+      real: { rows: real, apps: new Set(real.map(r => r.app)).size, from: Math.min(...real.map(r => r.seconds)), to: Math.max(...real.map(r => r.seconds)), wrong: real.filter(r => r.wrong).length },
       graded: { rows: graded, answers: sum(graded.map(r => r.right + r.mostly + r.wrong)), right: sum(graded.map(r => r.right)), mostly: sum(graded.map(r => r.mostly)), wrong: sum(graded.map(r => r.wrong)) },
       timed: { rows: timed, from: Math.min(...timed.map(r => r.seconds)), to: Math.max(...timed.map(r => r.seconds)), answers: sum(timed.map(r => r.right + r.mostly + r.wrong)), right: sum(timed.map(r => r.right)), mostly: sum(timed.map(r => r.mostly)), wrong: sum(timed.map(r => r.wrong)) } },
-    checks: { known, typed },
+    checks: { known, typed, sample: { statements: sample.length, right: sample.filter(r => r.startsWith('True')).length, incomplete: sample.filter(r => r.startsWith('Incomplete')).length, wrong: sample.filter(r => r.startsWith('Wrong')).length } },
     composio: { guides: theirs[0], redirect: theirs[1], review: theirs[2], caps: theirs[3], waits: theirs[5] },
     catalog: { apps: CATALOG.length },
   }

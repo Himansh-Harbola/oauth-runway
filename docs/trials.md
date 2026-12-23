@@ -11,12 +11,12 @@ What happens when a visitor types an app that nobody prepared? These are the tri
 
 ## The first runs with a real model
 
-They ran in the evening, between 19:12 and 22:10 in India, with a free Gemini key and a free Tavily key. Nobody had written a guide for these apps. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest of the three. The grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages, not with all of them. The eighth was graded by a separate Opus 5.6 helper that had not worked on the engine and opened 14 pages.
+They ran in the evening, between 19:12 and 22:10 in India, with a free Gemini key and a free Tavily key. Nobody had written a guide for these apps. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest of the four. The grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages, not with all of them. The eighth was graded by a separate Opus 5.6 helper that had not worked on the engine and opened 14 pages.
 
 | Run | App | Seconds | Facts kept | The three answers | Grade | Biggest fault |
 |---|---|---|---|---|---|---|
 | 1 | Asana, 19:12 | 227 | 23 | Own account and everyone right. First customers wrong: "No review found" | 3 | Asana wants a review before anyone outside your organization connects, and the guide does not say so |
-| 2 | Asana, 20:49 | 157 | 84 | The same | 4 | The same. The steps for first customers leave out the review |
+| 2 | Asana, 20:49 | 157 | 84 | The same. First customers wrong again | 4 | The same. The steps for first customers leave out the review |
 | 3 | Pipedrive, 20:53 | 121 | 88 | Own account and first customers right. Everyone wrong: "Review first" | 4.5 | It never opened the page that says any company can install a private app from a link, and it took the waiting time from a forum post |
 | 4 | Eventbrite, 20:57 | 96 | 55 | "No review found" twice, which fits the pages. Everyone: "Unclear" | 5 | It took the optional listing in Eventbrite's marketplace for the way in |
 | 5 | Asana, 21:02 | 149 | 85 | All three right | 6.5 | It does not name everything the submission form asks for, such as the icon, the pictures and the privacy policy |
@@ -35,7 +35,7 @@ They ran in the evening, between 19:12 and 22:10 in India, with a free Gemini ke
 
 ## The guides on this site that the agent made
 
-They are marked "Recorded run". Six were graded twice: first in the early morning, then after the faults had been turned into general rules and the agent had run again. Each app kept its grader. QuickBooks, WHOOP and Discord were new to us when the agent ran on them.
+They are marked "Recorded run", with their grade. Six were graded twice: first in the early morning, then after the faults had been turned into general rules and the agent had run again. Each app kept its grader. QuickBooks, WHOOP and Discord were new to us when the agent ran on them.
 
 | App | Facts kept | First grade | Grade now | Answers right | Mostly right | Wrong | Biggest fault left |
 |---|---|---|---|---|---|---|---|

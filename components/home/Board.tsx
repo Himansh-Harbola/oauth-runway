@@ -49,7 +49,9 @@ function Row({ row, who, stand }: { row: BoardEntry; who: Audience; stand: Stand
 }
 
 /** All apps with a guide, on one scale of time. The slider asks how much time you have, and one line through all rows answers. */
-export function Board({ rows, grades }: { rows: BoardEntry[]; grades: string }) {
+/** What another model gave the agent: the runs on this site, and the first ones through a real model API. */
+export type Grades = { recorded: string; real: string; runs: number }
+export function Board({ rows, grades }: { rows: BoardEntry[]; grades: Grades }) {
   const board = useRef<HTMLDivElement>(null), timer = useRef(0)
   const [who, setWho] = useState<Audience>('everyone'), [kind, setKind] = useState<Kind | null>(null), [stop, setStop] = useState(START), [today, setToday] = useState<number | null>(null)
   const [days, words] = STOPS[stop], [, , whom] = WHO.find(w => w[0] === who)!
@@ -72,8 +74,8 @@ export function Board({ rows, grades }: { rows: BoardEntry[]; grades: string }) 
   function keys(e: KeyboardEvent) { const by = KEYS[e.key]; if (by === undefined) return; e.preventDefault(); go(stop + by) }
 
   const groups: [string, ReactNode, BoardEntry[]][] = [
-    ['Checked guides', 'Every quote was matched to its live page, and a second model tried to disprove most of the facts.', seen.filter(r => r.checked)],
-    ['Investigated by the agent', <>Real searches and real pages, made with the same steps a new app goes through. Another model compared each one with the provider&apos;s own pages and gave {grades} out of 10. <Link href="/checked#trials">What it found</Link></>, seen.filter(r => !r.checked)],
+    ['Library guides', 'Every quote was matched to its live page, and a second model tried to disprove most of the facts.', seen.filter(r => r.checked)],
+    ['Investigated by the agent', <>Real searches and real pages, made with the same steps a new app goes through. Another model compared each one with the provider&apos;s own pages and gave {grades.recorded} out of 10. The first {grades.runs} live runs with a free model key got {grades.real}. <Link href="/checked#trials">What it found</Link></>, seen.filter(r => !r.checked)],
   ]
   return (
     <div ref={board} className="board" style={{ '--now': `${at(days)}%` } as CSSProperties}>

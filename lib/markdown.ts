@@ -66,13 +66,13 @@ export function guideMarkdown(view: GuideView, title: string, origin: string, on
     add(`**${md(upper(r.name))}: ${lower(r.levelWords)}.** ${md(r.summary.text)}${cite(r.summary.proof)}`)
     if (r.stopped) add(r.closed ? `${md(name)} takes no new apps on this route.` : `${md(name)} does not open this route to every developer.`)
     add([
-      r.stopped ? '' : `- **Your work:** ${r.work.words}, ${r.work.basis === 'part_timed' ? 'partly timed by us, partly our estimate' : 'our estimate'}.`,
+      r.stopped ? '' : `- **Your work:** ${r.work.words}, ${r.work.basis === 'part_timed' ? 'partly timed by us, partly our estimate' : 'our estimate'}.${r.work.parts.length ? ` ${r.work.parts.join('. ')}.` : ''}`,
       r.wait.stages.length ? nested(needsReview ? 'Their review' : 'If you ask for a review', [...r.wait.stages.map(s => `${upper(s.words)}: "${md(proofs[s.proof]?.quote ?? '')}"${cite([s.proof])}`), ...(needsReview ? open.map(s => `${md(s.title)}. ${dot(md(s.note))}${cite(s.proof)}`) : [])])
         : r.stopped ? '' : `- **Their review:** ${needsReview ? `${r.wait.words}.${open.filter(s => s.proof.length).map(s => ` ${dot(md(s.note))}${cite(s.proof)}`).join('')}` : r.level === 'no_review_found' ? `we found none, and ${md(name)} does not say in so many words that none is needed.` : r.level === 'unclear' ? 'the pages we read do not settle this.' : r.letIn ? `none, but ${md(r.letIn)}.${cite(open[0]?.proof ?? [])}` : 'none needed before people can connect.'}`,
       r.wait.sum ? `- **In all:** ${r.wait.words}. This is our sum, if the stages run back to back. ${md(name)} gives each stage, not the total.` : '',
       r.cap && (r.level === 'review_first' || r.level === 'limited') ? `- **${r.level === 'limited' ? 'Works for' : 'Until then it works for'}:** up to ${r.cap.words}.${cite(r.cap.proof)}` : '',
       nested('What the limits are', r.limits.map(line)),
-      nested('What it costs', view.costs.filter(c => reaches(c.who, r.who) && !r.gates.some(g => g.proof.includes(c.proof[0]))).map(line)),
+      nested('What it costs', view.costs.filter(c => reaches(c.who, r.who) && (!c.variant || !r.variant || c.variant === r.variant) && !r.gates.some(g => g.proof.includes(c.proof[0]))).map(line)),
       ...r.gates.map(g => nested(upper(g.words), known(g.proof).map(p => md(p.statement) + cite([p.id])))),
       r.stopped ? '' : tried.length ? nested('What we tried ourselves', [...tried.map(line), ...view.notTried.map(md)]) : `- **What we tried ourselves:** nothing. We did not create an app with ${md(name)}. This guide rests on the pages it cites.`,
       nested('Start early', early.map(line)),

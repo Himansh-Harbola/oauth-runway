@@ -119,6 +119,12 @@ export const WORK_MINUTES = {
   promote_to_production: [30, 60], pilot_installs: [0, 0],
 } as const
 export type WorkItem = keyof typeof WORK_MINUTES
+export const WORK_WORDS: Record<WorkItem, string> = {
+  create_account: 'an account', create_app_console: 'creating the app', create_app_manifest: 'creating the app from a manifest', redirect_and_scopes: 'the redirect address and the permissions',
+  first_connection: 'the first connection', domain_proof: 'proving that a domain is yours', privacy_policy_and_ai_disclosure: 'a privacy policy', listing_text_and_images: 'the texts and pictures of a listing',
+  demo_video_or_test_account: 'a demo video or a test account', technical_documents: 'technical documents', reviewer_questions: 'the reviewer\'s questions', security_assessment: 'a security assessment', partner_application: 'a partner application',
+  promote_to_production: 'the move to production', pilot_installs: 'the first installs',
+}
 
 /** Limits describe the page. They are never sent to a model provider, and repair.ts shortens what is too long instead of losing it. */
 const Ids = z.array(z.string()).max(20)
@@ -171,6 +177,8 @@ export const Computed = z.object({
   /** Facts the page lists whether or not the writer used them. Timing holds every sentence about review time that is not a wait stage. */
   alwaysShown: z.object({ aiRules: Found, cannotUndo: Found, timing: Found }),
   removed: z.array(z.object({ where: z.string(), text: z.string(), reason: z.string() })),
+  /** Minutes that we measured in a setup of our own, and the kinds of work they stand for. */
+  timed: z.object({ minutes: z.number(), covers: z.array(z.string()) }).optional(),
 })
 export type Computed = z.infer<typeof Computed>
 

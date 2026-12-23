@@ -42,7 +42,7 @@ export function Finder({ start = null, tries = [] }: { start?: Answer | null; tr
     setBusy(true); setProblem(null)
     try {
       const response = await fetch('/api/runs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query }) }), reply = await response.json()
-      if (response.ok) return router.push(reply.url)
+      if (response.ok) return router.push(reply.url + (reply.joined ? '?joined=1' : ''))
       setProblem(response.status === 429 ? `This demo limits how many investigations it runs. ${reply.retryAt ? `Try again at ${clock(reply.retryAt)}. ` : ''}The guides below are always available.`
         : response.status === 503 ? 'Live investigation is paused on this deployment. The guides and the instant answer still work.' : reply.title ?? 'That did not work. Check the name or paste the website.')
     } catch { setProblem('We could not reach our own server. Check your connection and try again.') }

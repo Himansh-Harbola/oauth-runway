@@ -13,7 +13,7 @@ export type Situation = 'oauth_managed' | 'oauth_own' | 'oauth1' | 'self_registe
 export type Lookup =
   | { kind: 'message'; reason: 'empty' | 'too_long' | 'not_a_name' }
   | { kind: 'refused' }
-  | { kind: 'app'; app: CatalogApp; situation: Situation; how: 'name' | 'alias' | 'address'; site: string | null; twin: CatalogApp | null; perCustomer: boolean }
+  | { kind: 'app'; app: CatalogApp; situation: Situation; /** `label`: only the first word of the address fits the name of the app. */ how: 'name' | 'alias' | 'address' | 'label'; site: string | null; twin: CatalogApp | null; perCustomer: boolean }
   | { kind: 'choose'; family: string; options: string[]; total: number }
   | { kind: 'suggest'; typed: string; options: string[] }
   | { kind: 'unknown'; name: string; site: string | null }
@@ -46,7 +46,7 @@ function twinOf(app: CatalogApp): CatalogApp | null {
   const twin = inCatalog(/ mcp$/i.test(app.name) ? app.name.replace(/ mcp$/i, '') : `${app.name} MCP`)
   return twin && (/ mcp$/i.test(app.name) || registersItself(twin.name)) ? twin : null
 }
-const found = (app: CatalogApp, how: 'name' | 'alias' | 'address', site: string | null): Lookup =>
+const found = (app: CatalogApp, how: 'name' | 'alias' | 'address' | 'label', site: string | null): Lookup =>
   ({ kind: 'app', app, situation: situationOf(app), how, site, twin: twinOf(app), perCustomer: known.perCustomer.some(n => key(n) === key(app.name)) })
 
 function familyOf(name: string): Lookup | null {
@@ -80,7 +80,8 @@ function partly(text: string): string[] {
 export function lookup(input: string, { asTyped = false } = {}): Lookup {
   const text = input.trim().replace(/\s+/g, ' ')
   if (!text) return { kind: 'message', reason: 'empty' }
-  if (text.length > 120) return { kind: 'message', reason: 'too_long' }
+  // A name is short. An address with campaign parameters is not.
+  if (text.length > (/^\S+\.\S+$/.test(text) ? 2000 : 120)) return { kind: 'message', reason: 'too_long' }
 
   const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(text)
   if (hasScheme || /^[^\s/]+\.[a-z]{2,}(:\d+)?(\/\S*)?$/i.test(text) || /^localhost\b|^\d+(\.\d+){3}/i.test(text)) {
@@ -90,7 +91,7 @@ export function lookup(input: string, { asTyped = false } = {}): Lookup {
     if (!site || !label || !parse(host).isIcann) return { kind: 'refused' }
     const named = (known.addresses as Record<string, string>)[site]
     const app = byKey.get(key(named ?? '')) ?? (named ? null : byKey.get(key(site)) ?? byKey.get(key(label)))
-    if (app) return found(app, 'address', site)
+    if (app) return found(app, named || byKey.has(key(site)) ? 'address' : 'label', site)
     return (named && familyOf(named)) || { kind: 'unknown', name: label[0].toUpperCase() + label.slice(1), site }
   }
 
@@ -105,7 +106,7 @@ export function lookup(input: string, { asTyped = false } = {}): Lookup {
   // Short names are too close to each other to correct: "Wave" is not a typo for "Tave". Only the few apps that have a guide here are worth the question: "slak", "zom".
   if (!asTyped && k.length >= 3) {
     const most = k.length >= 8 ? 2 : 1
-    const names: [string, string][] = k.length < 5 ? known.prepared.map(n => [key(n), n]) : [...known.families.map(f => [key(f.name), f.name] as [string, string]), ...[...byKey].map(([name, app]) => [name, app.name] as [string, string])]
+    const names: [string, string][] = k.length < 5 ? known.prepared.map(n => [key(n), n]) : [...known.families.filter(f => familyOf(f.name)).map(f => [key(f.name), f.name] as [string, string]), ...[...byKey].map(([name, app]) => [name, app.name] as [string, string])]
     const near = names.filter(([name]) => Math.abs(name.length - k.length) <= most).map(([name, shown]) => ({ shown, d: distance(k, name) })).filter(x => x.d <= most).sort((a, b) => a.d - b.d)
     const options = [...new Set(near.map(x => x.shown))].slice(0, 3)
     if (options.length) return { kind: 'suggest', typed: text, options }

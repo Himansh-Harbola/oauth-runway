@@ -31,6 +31,7 @@ export function Header({ view, title, logo, rows, pick, go, queryOf, verdict, fi
           <div className="g-say">
             {note && <p className="g-note"><b>{note.slice(0, stop)}</b>{note.slice(stop)}</p>}
             <p className="g-verdict">{verdict}</p>
+            {view.graded && <p className="g-note"><b>Known fault in this guide:</b> {view.graded.fault}. An agent made it, and no person has reviewed it.</p>}
           </div>
           {children}
         </div>

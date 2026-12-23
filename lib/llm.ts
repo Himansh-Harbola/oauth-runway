@@ -11,7 +11,7 @@ import { repair } from './repair.ts'
 
 export type Stage = 'select' | 'extract' | 'gap' | 'judge' | 'routes' | 'steps'
 export type LlmFailure = 'no_key' | 'bad_key' | 'no_credit' | 'refusal' | 'too_long' | 'schema' | 'rate_limit' | 'timeout' | 'unavailable'
-export type Ask = { stage: Stage; prompt: string; schema: z.ZodType; timeoutMs: number; signal?: AbortSignal; /** Hears of each model that was passed over, and why. For the record of a run. */ note?: (hop: string) => void; /** False for an answer that is valid and far too thin. Another small model is then asked as well, and the thin one is kept in case that fails. */ enough?: (value: unknown) => boolean }
+export type Ask = { stage: Stage; prompt: string; schema: z.ZodType; timeoutMs: number; signal?: AbortSignal; /** The model that wrote what this question is about. It is asked last, so that another one judges its work. */ avoid?: string; /** Hears of each model that was passed over, and why. For the record of a run. */ note?: (hop: string) => void; /** False for an answer that is valid and far too thin. Another small model is then asked as well, and the thin one is kept in case that fails. */ enough?: (value: unknown) => boolean }
 export type Answer = { ok: true; value: unknown; model: string; tokens: { in: number; out: number } } | { ok: false; reason: LlmFailure; detail?: string }
 export interface Llm { name: string; /** false when answers are recordings or stand-ins */ live: boolean; /** Small models answer: they get one page at a time with its rules pointed out, and find their own replacement when one fails. */ small?: boolean; json(ask: Ask): Promise<Answer> }
 
@@ -135,7 +135,7 @@ async function askGoogle(client: GoogleGenAI, model: string, { stage, prompt, sc
 export function gemini(env: Record<string, string | undefined>): Llm {
   const client = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }), turn = atMost(8)
   return { name: 'Gemini', live: true, small: true, json: ask => turn(async () => {
-    const { stage, timeoutMs, signal, note } = ask, ladder = env.GEMINI_MODEL ? [env.GEMINI_MODEL] : LADDER[stage], end = Date.now() + timeoutMs, patience = Math.min(SECOND_AFTER[stage], timeoutMs / 3)
+    const { stage, timeoutMs, signal, note } = ask, ladder = env.GEMINI_MODEL ? [env.GEMINI_MODEL] : [...LADDER[stage].filter(m => m !== ask.avoid), ...LADDER[stage].filter(m => m === ask.avoid)], end = Date.now() + timeoutMs, patience = Math.min(SECOND_AFTER[stage], timeoutMs / 3)
     const over = new AbortController(), limit = AbortSignal.timeout(timeoutMs), stop = AbortSignal.any([over.signal, limit, ...(signal ? [signal] : [])])
     const running = new Map<string, Promise<{ model: string; tried: Tried } | null>>()
     /** Malformed answers by model. After one, the others go first. After two, or where asking again cannot help, that model is out for this question. */

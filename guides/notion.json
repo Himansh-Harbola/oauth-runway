@@ -927,6 +927,110 @@
    "support": "yes",
    "supportNote": "Challenged by a second model when the library was made.",
    "check": null
+  },
+  {
+   "question": "prerequisites",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "A new internal connection can open no page until someone grants it access. Without that, every API request returns an error.",
+   "quote": "A newly created connection has no page access by default. If you skip this step, any API request will return an error.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "notion-a1",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/internal-connections",
+   "finalUrl": "https://developers.notion.com/guides/connections-and-tokens/internal-connections",
+   "pageTitle": "Internal connections",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.753Z",
+   "pageHash": "d39b6a096fc7f68c",
+   "context": "ction. step 4 search for your connection and select it. step 5 confirm the connection can access the page and all of its child pages. [!warning] your connection needs page access to make api requests a newly created connection has no page access by default. if you skip this step, any api request will return an error. use the content access tab or add connections menu to grant access before making requests. authentication internal connections authenticate every api request using the api token retrieved from the co",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "create_app",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "You grant the access in the Content access tab: click Edit access and select the pages and databases.",
+   "quote": "Click **Edit access**, then select the pages and databases you want the connection to access.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "notion-a2",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/internal-connections",
+   "finalUrl": "https://developers.notion.com/guides/connections-and-tokens/internal-connections",
+   "pageTitle": "Internal connections",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.753Z",
+   "pageHash": "d39b6a096fc7f68c",
+   "context": "cess tab in the developer portal. this is the quickest way to get started after creating a connection. step 1 open your connection in the developer portal. step 2 click the content access tab. step 3 click edit access, then select the pages and databases you want the connection to access. from the notion ui workspace members can also share individual pages with the connection from within notion. step 1 open a notion page you want the connection to access. step 2 click the ••• menu in ",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "auth_type",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "A personal access token uses the permissions of the person who created it, so no page has to be shared with it.",
+   "quote": "No separate sharing step is needed. The token uses its creator’s existing permissions, limited by its capabilities.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "notion-a3",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+   "finalUrl": "https://developers.notion.com/guides/connections-and-tokens/overview",
+   "pageTitle": "Connections and tokens",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.754Z",
+   "pageHash": "971543e6d3529a77",
+   "context": " user selects pages in the oauth page picker when authorizing the app. selecting a parent page also grants access to its child pages. see selecting pages during authorization. personal access tokens: no separate sharing step is needed. the token uses its creator's existing permissions, limited by its capabilities. connection owners connection owners can change a connection's settings, refresh its credentials, and delete it. internal connections, oauth integrations, and public integrations can have more than on",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
+  },
+  {
+   "question": "pre_review_access",
+   "audience": "me",
+   "appliesTo": "Every app of this kind",
+   "product": null,
+   "statement": "A personal access token is not for a product that many Notion users use.",
+   "quote": "Don't use a PAT to authenticate a product used by many Notion users.",
+   "quantity": null,
+   "polarity": "asserts",
+   "access": null,
+   "pageDate": null,
+   "speaker": null,
+   "id": "notion-a4",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens",
+   "finalUrl": "https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens",
+   "pageTitle": "Personal access tokens",
+   "sourceKind": "official",
+   "sourceDate": null,
+   "via": "markdown",
+   "fetchedAt": "2026-12-23T17:41:12.755Z",
+   "pageHash": "fd3bc4719e996a0b",
+   "context": "fore you create a shared connection. third-party tools that ask you to paste a notion token and should act with your notion permissions. notion workers development and deployment with the notion cli. don't use a pat to authenticate a product used by many notion users. create a public connection so each user can authorize access with oauth. for a team-owned automation that should not depend on one person's permissions, use an internal connection. how pats work crea",
+   "support": "yes",
+   "supportNote": "Added on the evening of December 23, after an audit found that it was missing. Found by one agent, compared with the page by another.",
+   "check": null
   }
  ],
  "observations": [
@@ -1059,6 +1163,13 @@
    ],
    "otherRoutes": [
     {
+     "text": "For your own scripts, a personal access token is quicker. It uses your own permissions, so you share no page with it. Do not use it for a product that other people use.",
+     "claimIds": [
+      "notion-a3",
+      "notion-a4"
+     ]
+    },
+    {
      "text": "A Marketplace listing is optional. It needs a Notion security review, and Notion says to expect a reply by email within 5-10 business days. You cannot edit the listing while it waits for review.",
      "claimIds": [
       "notion-7",
@@ -1160,11 +1271,13 @@
      "carriesOver": false,
      "variant": null,
      "kind": "console_form",
-     "title": "Choose what the internal connection may do",
-     "detail": "Open the connection's Configuration tab and choose its capabilities. They set what the connection may do.",
-     "doneWhen": "The Configuration tab shows the capabilities you chose.",
+     "title": "Choose what the internal connection may do and which pages it sees",
+     "detail": "Open the connection's Configuration tab and choose its capabilities. They set what the connection may do. Then open the Content access tab, click Edit access and select the pages and databases it may reach. A new connection can open none of them, and without this step every API request returns an error.",
+     "doneWhen": "The Configuration tab shows your capabilities, and the Content access tab lists your pages.",
      "claimIds": [
-      "notion-14"
+      "notion-14",
+      "notion-a1",
+      "notion-a2"
      ]
     },
     {
@@ -1394,6 +1507,17 @@
      "fix": "Have each person go through the authorization themselves.",
      "claimIds": [
       "notion-17"
+     ],
+     "cost": "minutes"
+    },
+    {
+     "symptom": "Every request with the internal token returns an error.",
+     "errorText": null,
+     "cause": "A new internal connection has no access to any page.",
+     "fix": "Open the Content access tab, click Edit access and select the pages and databases it may reach.",
+     "claimIds": [
+      "notion-a1",
+      "notion-a2"
      ],
      "cost": "minutes"
     }

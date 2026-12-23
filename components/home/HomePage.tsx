@@ -2,7 +2,7 @@ import type { Answer } from '@/lib/answer.ts'
 import type { BoardEntry } from '@/lib/library.ts'
 import { Nav } from '../Nav.tsx'
 import { Sky } from '../ui/Sky.tsx'
-import { Board } from './Board.tsx'
+import { Board, type Grades } from './Board.tsx'
 import { Finder } from './Finder.tsx'
 import { How } from './How.tsx'
 import { Proofs } from './Proofs.tsx'
@@ -10,7 +10,7 @@ import { Wall } from './Wall.tsx'
 import { wallApps } from './wall.ts'
 import './home.css'
 
-export type HomeProps = { rows: BoardEntry[]; start: Answer; tries: { name: string; logo: string | null }[]; apps: string; grades: string; proof: [string, string][]; open: string }
+export type HomeProps = { rows: BoardEntry[]; start: Answer; tries: { name: string; logo: string | null }[]; apps: string; grades: Grades; proof: [string, string][]; open: string }
 
 export function HomePage({ rows, start, tries, apps, grades, proof, open }: HomeProps) {
   return (

@@ -178,10 +178,10 @@ export function waitOf(route: DraftRoute, level: Level, facts: Facts, decisions 
 export type Work = { min: number; max: number; basis: 'estimate' | 'part_timed' }
 /** Minutes we measured ourselves in a real attempt, and the kinds of work they replace. */
 export type Timed = { minutes: number; covers: WorkItem[] }
+export const kindsOfWork = (route: DraftRoute, routes: DraftRoute[]) => new Set(routes.filter(r => rank(r.audience) < rank(route.audience) && (r.variant === null || r.variant === route.variant) && r.exists !== 'no').concat(route).flatMap(r => r.workItems))
 /** Hands-on minutes up to and including this audience. Each kind of work counts once. */
 export function workOf(route: DraftRoute, routes: DraftRoute[], timed?: Timed): Work {
-  const upTo = routes.filter(r => rank(r.audience) < rank(route.audience) && (r.variant === null || r.variant === route.variant) && r.exists !== 'no').concat(route)
-  const items = new Set(upTo.flatMap(r => r.workItems))
+  const items = kindsOfWork(route, routes)
   const measured = !!timed && timed.covers.some(item => items.has(item))
   let min = measured ? timed.minutes : 0, max = min
   for (const item of items) if (!measured || !timed.covers.includes(item)) { min += WORK_MINUTES[item][0]; max += WORK_MINUTES[item][1] }

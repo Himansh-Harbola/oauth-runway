@@ -6,8 +6,8 @@ import { pickFrom, routeFor, splits, stepsFor } from './pick.ts'
 import { comparable } from './normalize.ts'
 import { makerOf, ofOtherProducts } from './products.ts'
 import { pageName, quoteLink, readable } from './quote.ts'
-import { ANY_COMPANY, CLOSED, capWords, doorOf, firm, gateWords, leftAlone, liftWords, limitWords, loosely, PERSONAL, personalOnly, REGISTERED, stageWords, waitWords, workWords } from './levels.ts'
-import { AUDIENCE_WORDS, AUDIENCES, LEVEL_WORDS, QUESTIONS, STEP_OWNER, STEP_REASON, type Audience, type Claim, type Gate, type Guide, type Level, type Observation, type Owner, type Question, type StepKind } from './schema.ts'
+import { ANY_COMPANY, CLOSED, capWords, doorOf, firm, gateWords, kindsOfWork, leftAlone, liftWords, limitWords, loosely, PERSONAL, personalOnly, REGISTERED, stageWords, waitWords, workWords } from './levels.ts'
+import { AUDIENCE_WORDS, AUDIENCES, LEVEL_WORDS, QUESTIONS, STEP_OWNER, STEP_REASON, WORK_MINUTES, WORK_WORDS, type Audience, type Claim, type DraftRoute, type Gate, type Guide, type Level, type Observation, type Owner, type Question, type StepKind, type WorkItem } from './schema.ts'
 import { worthShowing } from './words.ts'
 
 /**
@@ -27,7 +27,7 @@ export type RouteView = {
   who: Audience; variant: string | null; name: string; level: Level; levelWords: string
   big: string; small: string; line: string; summary: Line; notTested: string | null; because: string[]
   gates: { kind: Gate | 'personal' | 'ai' | 'installs'; words: string; proof: string[] }[]; cap: { words: string; proof: string[] } | null; /** What "works with limits" means, when no number says it. */ limits: Line[]
-  work: { words: string; basis: 'estimate' | 'part_timed' }; wait: { needed: string; words: string; sum: boolean; /** The provider guarantees none of its figures. */ rough: boolean; /** A page of the provider that speaks of months. */ longer: string | null; unpublished: number; stages: { words: string; proof: string; most: number | null; unit: string }[] }
+  work: { words: string; basis: 'estimate' | 'part_timed'; /** The rows of our table that make up the sum. */ parts: string[] }; wait: { needed: string; words: string; sum: boolean; /** The provider guarantees none of its figures. */ rough: boolean; /** A page of the provider that speaks of months. */ longer: string | null; unpublished: number; stages: { words: string; proof: string; most: number | null; unit: string }[] }
   /** No review, but the provider has to let the testers in by hand. */ letIn: string | null
   bar: Segment[]; stopped: boolean; /** Closed to everybody new, whoever they are. */ closed: boolean; /** An OAuth app with a redirect address is created on this route. */ usesRedirect: boolean
 }
@@ -48,7 +48,7 @@ export type GuideView = {
   routes: RouteView[]; /** As written. Use stepsFor to get the list for one audience, with the Composio steps in place. */ steps: StepView[]; composio: [StepView, StepView] | null
   startEarly: For<Line>[]; clock: For<Line>[]; otherRoutes: Line[]; cannotUndo: Line[]; timing: Line[]
   /** Rules that name AI, and rules about data that bind an agent as much as anyone. */ aiRules: Line[]; dataRules: Line[]
-  /** What it costs, or that it is free. */ costs: For<Line>[]
+  /** What it costs, or that it is free. `variant`: only one option of the split asks for it. */ costs: (For<Line> & { variant: string | null })[]
   blockers: { symptom: string; errorText: string | null; cause: string; fix: string; cost: 'dead_end' | 'weeks' | 'hours' | 'minutes'; costWords: string; proof: string[] }[]
   conflicts: { topic: string; proof: string[] }[]
   /** Conditions the provider states that no step, note or list above uses. */
@@ -97,7 +97,9 @@ function routeView(guide: Guide, r: NonNullable<Guide['computed']>['routes'][num
   const ai = guide.draft!.steps?.blockers.find(b => b.cost === 'dead_end' && b.claimIds.length > 0 && b.claimIds.every(id => byId.get(id)?.question === 'ai_rules'))
   // A ban on automated posts ends an agent that posts by itself, on every route it covers.
   const posting = guide.claims.find(c => firm(c) && c.question === 'ai_rules' && c.polarity === 'asserts' && /\bautomat\w+ (?:posting|posts|messag\w+)\b/i.test(c.statement) && (c.audience === 'all' || AUDIENCES.indexOf(c.audience) <= AUDIENCES.indexOf(r.audience)))
-  const own: RouteView['gates'] = [...(posting ? [{ kind: 'ai' as const, words: 'its terms restrict automated posting', proof: [posting.id] }] : []), ...(installs ? [{ kind: 'installs' as const, words: `needs ${installs.quantity!.min} active ${installs.quantity!.unit}s first`, proof: [installs.id] }] : []), ...(ai ? [{ kind: 'ai' as const, words: 'its AI rule can stop you', proof: ai.claimIds }] : [])]
+  // Where a provider lets AI agents in only through its own MCP server, an agent cannot use the plain API that the rest of the guide is about.
+  const server = guide.claims.find(c => firm(c) && c.question === 'ai_rules' && c.polarity === 'asserts' && c.audience === 'all' && /\bagents?\b[^.]*\bmust use\b[^.]*\bMCP\b/i.test(c.statement)), since = /\bfrom ([A-Z][a-z]+ \d{1,2}, \d{4})/i.exec(server?.statement ?? '')?.[1]
+  const own: RouteView['gates'] = [...(server ? [{ kind: 'ai' as const, words: `AI agents must use its MCP server${since ? ` from ${since}` : ''}`, proof: [server.id] }] : []), ...(posting ? [{ kind: 'ai' as const, words: 'its terms restrict automated posting', proof: [posting.id] }] : []), ...(installs ? [{ kind: 'installs' as const, words: `needs ${installs.quantity!.min} active ${installs.quantity!.unit}s first`, proof: [installs.id] }] : []), ...(ai ? [{ kind: 'ai' as const, words: 'its AI rule can stop you', proof: ai.claimIds }] : [])]
   const gates: RouteView['gates'] = [...(personal ? [{ kind: 'personal' as const, words: PERSONAL, proof: [personal.id] }] : []), ...own, ...r.gates.map(g => ({ kind: g.kind, words: gateWords(g.kind, r.audience), proof: g.claimIds }))], extra = gates.filter(g => !(r.level === 'gated' && g.kind === 'eligibility') && !(g.kind === 'personal' && (r.level === 'limited' || r.level === 'self_serve'))).map(g => g.words)
   const cap = r.cap ? { words: capWords(r.cap), proof: [r.cap.claimId] } : null
   // The provider says that nobody new gets in, and the writer could not tell whether this route is still open.
@@ -140,7 +142,7 @@ function routeView(guide: Guide, r: NonNullable<Guide['computed']>['routes'][num
   return {
     who: r.audience, variant: r.variant, name: drafted.providerName, level: r.level, levelWords: r.level === 'gated' && door !== ANY_COMPANY ? upper(door) : LEVEL_WORDS[r.level],
     big, small: [first, ...extra].join('; '), line: [...(closing ? [`may be closed: ${shut}`] : []), ...(big === 'Personal use only' || (r.level === 'review_first' && big === upper(door)) ? [big.charAt(0).toLowerCase() + big.slice(1)] : []), letIn ? r.signLine.replace(`${hands}, `, `${hands} of work, then ${letIn}; `) : r.signLine, ...own.map(g => g.words)].join('; '), summary: { text: drafted.summary, proof: drafted.summaryClaimIds }, notTested: r.notTested, because: r.because,
-    gates, cap, limits: r.level === 'limited' && !cap ? drafted.limitClaimIds.map(id => byId.get(id)).filter((c): c is Claim => !!c && firm(c)).slice(0, 3).map(c => ({ text: finished(c).replace(/^Under that default,/, `Under ${name}'s default,`), proof: [c.id] })) : [], work: { words: hands, basis: r.work.basis },
+    gates, cap, limits: r.level === 'limited' && !cap ? drafted.limitClaimIds.map(id => byId.get(id)).filter((c): c is Claim => !!c && firm(c)).slice(0, 3).map(c => ({ text: finished(c).replace(/^Under that default,/, `Under ${name}'s default,`), proof: [c.id] })) : [], work: { words: hands, basis: r.work.basis, parts: partsOf(guide, drafted) },
     wait: { needed: r.wait.needed, rough: r.wait.stages.some(s => s.rough), longer: r.wait.longer ?? null, unpublished: r.wait.unpublished, words: waiting ?? (r.level === 'review_first' || r.level === 'gated' ? (noFirm ? 'no firm time published' : 'wait not published') : 'none'), sum: !r.wait.unpublished && r.wait.stages.length > 1 && r.wait.totalMaxDays !== null, stages: r.wait.stages.map(s => ({ words: stageWords(s), proof: s.claimId, most: s.max, unit: s.unit })) },
     letIn, bar, stopped, closed: r.level === 'gated' && door === CLOSED, usesRedirect: drafted.workItems.includes('redirect_and_scopes'),
   }
@@ -204,9 +206,11 @@ function mark(guide: Guide): { mark: string; markDetail: string } {
   const on = day(guide.quotesMatchedAt ?? guide.createdAt) + (guide.status === 'library' ? '' : ' (UTC)')
   if (guide.status === 'library') return { mark: guide.personReadAt ? 'Checked guide' : 'Library guide', markDetail: `Every quote was matched to its live page by code on ${on}, and a second model tried to disprove most of the facts. ${guide.personReadAt ? `A person read the facts behind each verdict on ${day(guide.personReadAt)}.` : 'No person has read it yet.'}` }
   if (guide.status === 'live') return { mark: 'Generated live', markDetail: `An agent researched this on ${on}. Code matched every quote to its page. Not reviewed by a person.` }
-  if (guide.status === 'recorded') return { mark: 'Recorded run', markDetail: `Real searches and real pages from ${on}. The model answers were recorded, because no model key was set. Not reviewed by a person.${gradeOf(guide) ? ` Another model compared it with ${guide.app.name}'s own pages: ${gradeOf(guide)!.grade} out of 10.` : ''}` }
+  if (guide.status === 'recorded') return { mark: `Recorded run${gradeOf(guide) ? `, graded ${gradeOf(guide)!.grade} of 10` : ''}`, markDetail: `Our agent made this guide from real searches and real pages on ${on}. The model answers were recorded, because no model key was set. Not reviewed by a person.${gradeOf(guide) ? ` Another model compared it with ${guide.app.name}'s own pages: ${gradeOf(guide)!.grade} out of 10.` : ''}` }
   if (guide.status === 'partial') return { mark: 'Partial guide', markDetail: `The run on ${on} stopped before it finished. What is below was checked; what is missing is listed.` }
-  return { mark: 'Raw findings', markDetail: `Analysis is off: no model key is configured on this server. On ${on}, live search, page reading and endpoint checks still ran. Below are sentences found by fixed rules, with their sources. They are raw findings, not a guide.` }
+  // A run with a key notes each question that no model answered. Without a key there is nobody to ask, so nothing is noted.
+  const why = guide.coverage.skipped.some(s => s.startsWith('extract: ')) ? 'No model answered about these pages. Each one was over its limit, overloaded or too slow. Try again later, or tomorrow.' : 'Analysis is off: no model key is configured on this server.'
+  return { mark: 'Raw findings', markDetail: `${why} On ${on}, live search, page reading and endpoint checks still ran. Below are sentences found by fixed rules, with their sources. They are raw findings, not a guide.` }
 }
 
 /** Two pages often say one thing in the same words. The reader gets the sentence once, with every source. */
@@ -245,12 +249,23 @@ const ASKS: Question[] = ['review_steps', 'prerequisites', 'review_trigger', 're
 const citedIn = (value: unknown): string[] => Array.isArray(value) ? value.flatMap(citedIn) : value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => /claimIds$/i.test(k) && Array.isArray(v) ? v as string[] : citedIn(v)) : []
 const PRICE = /(?:\$|€|£|\bUSD ?|\bEUR ?)\d|\b\d[\d,.]* ?(?:USD|EUR|dollars|euros)\b|\b(?:free|metered|no (?:cost|fees?|charges?)|not (?:currently |yet )?charge|charges? (?:nothing|no)|without (?:a )?charge|fee is waived)\b/i
 /** A price that two pages disagree about stands with the other open questions, not here. */
-function costsOf(guide: Guide): For<Line>[] {
+const long = (min: number, max: number) => max > 120 ? `${Math.round(min / 60)} to ${Math.round(max / 60)} hours` : `${min} to ${max} min`
+/** What the hours consist of: the rows of the table behind the sum, so that a reader can argue with each. */
+function partsOf(guide: Guide, route: DraftRoute): string[] {
+  const items = kindsOfWork(route, guide.draft!.routes!.routes), timed = guide.computed?.timed, measured = timed?.covers.some(i => items.has(i as WorkItem)) ? timed : undefined
+  return [...(measured ? [`Creating the app and its sign-in: ${measured.minutes} min, timed by us`] : []), ...[...items].filter(i => !measured?.covers.includes(i) && WORK_MINUTES[i][1] > 0).map(i => `${upper(WORK_WORDS[i])}: ${long(WORK_MINUTES[i][0], WORK_MINUTES[i][1])}`)]
+}
+/** A price that only one option of a split asks for is told only there. */
+const optionOf = (guide: Guide, id: string): string | null => {
+  const told = [...guide.draft?.routes?.routes ?? [], ...guide.draft?.steps?.steps ?? []].filter(x => citedIn(x).includes(id)).map(x => x.variant)
+  return told.length && told.every(v => v === told[0]) ? told[0] : null
+}
+function costsOf(guide: Guide): GuideView['costs'] {
   const disputed = new Set(guide.computed?.conflicts.flatMap(c => c.claimIds)), used = new Set(citedIn(guide.draft)), lines = new Map<string, For<Line>>()
   for (const c of guide.claims.filter(c => c.question === 'cost' && firm(c) && !leftAlone(c) && !disputed.has(c.id) && PRICE.test(c.statement)).sort((a, b) => Number(used.has(b.id)) - Number(used.has(a.id)))) if (!lines.has(comparable(c.statement))) lines.set(comparable(c.statement), { text: c.statement, proof: [c.id], who: c.audience })
   // A price that the writer used nowhere is often the price of something else, so it counts only when there is no better one.
   const all = [...lines.values()], cited = all.filter(l => l.proof.some(id => used.has(id)))
-  return (cited.length ? cited : all).slice(0, 4)
+  return (cited.length ? cited : all).slice(0, 4).map(l => ({ ...l, variant: optionOf(guide, l.proof[0]) }))
 }
 const AI = /\b(?:AI|LLMs?|MCP|[Aa]utomat(?:e|ed|ing|ion)|[Aa]rtificial [Ii]ntelligence|[Mm]achine[- ][Ll]earning|[Mm]odels?|[Tt]rain(?:s|ed|ing)?|[Aa]gents?|[Aa]gentic|[Gg]enerative|[Cc]hatbots?|[Pp]rompts?)\b/, DATA = /\b(?:data|content|information|metadata|scrap\w*|cach\w*|stor(?:e|es|ing|age)|export|index|compete)\b/i
 const ownsCallback = (c: Claim) => firm(c) && /\b(?:callback|redirect|oauth client)/i.test(c.statement) && /\b(?:verif|prov|own)\w*\b[^.]{0,80}\bdomains?\b|\bdomains?\b[^.]{0,80}\b(?:verif|own)\w*/i.test(c.statement) && !/\b(?:not|never)\b[^.]{0,20}\bverify redirect/i.test(c.statement)

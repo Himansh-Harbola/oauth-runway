@@ -87,6 +87,11 @@ describe('a free key and its limits', () => {
     forgetModels(); google_says({ [first]: async () => thin, [second]: () => new Promise(() => {}) }); const t = Date.now(); expect(await gemini({}).json({ ...ask, enough, timeoutMs: 3000 })).toMatchObject({ ok: true, model: first }); expect(Date.now() - t).toBeLessThan(1700)
   })
   it('writes with the better models first, and never spends them on reading', () => { expect(LADDER.steps[0]).not.toContain('lite'); expect(LADDER.steps.at(-1)).toContain('lite'); for (const s of ['select', 'extract', 'gap', 'judge'] as const) expect(LADDER[s].every(m => m.includes('lite'))).toBe(true) })
+  it('the model that wrote a fact is asked about it last, and still answers when no other one can', async () => {
+    google_says({}); expect(await gemini({}).json({ ...ask, avoid: first })).toMatchObject({ model: second }); expect(await gemini({}).json({ ...ask, avoid: second })).toMatchObject({ model: first })
+    forgetModels(); google_says({ [second]: async () => { throw fails(404) } }); expect(await gemini({}).json({ ...ask, avoid: first })).toMatchObject({ ok: true, model: first })
+    forgetModels(); google_says({}); expect(await gemini({ GEMINI_MODEL: 'one' }).json({ ...ask, avoid: 'one' })).toMatchObject({ ok: true, model: 'one' })
+  })
   it('asks eight questions at a time, and the ninth gets its turn', async () => {
     let now = 0, most = 0; google.create = async () => { most = Math.max(most, ++now); await new Promise(r => setTimeout(r, 30)); now--; return answer }
     const one = gemini({}), all = await Promise.all(Array.from({ length: 20 }, () => one.json({ ...ask, timeoutMs: 20_000 })))
