@@ -1,6 +1,6 @@
 # Strava: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 8 of 16, started at 22:07 in India on 23 December 2026. 159 seconds, 90 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-3.6-flash. This is what the agent wrote, faults included. It got **5.5 out of 10**. Biggest fault: It names the sign-in address for phones and the wrong page for making the app. It leaves out that Strava's API policy bans passing its API on through an integration platform or an MCP server. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 8 of 17, started at 22:07 in India on 23 December 2026. 159 seconds, 90 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-3.6-flash. This is what the agent wrote, faults included. It got **5.5 out of 10**. Biggest fault: It names the sign-in address for phones and the wrong page for making the app. It leaves out that Strava's API policy bans passing its API on through an integration platform or an MCP server. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 6 statements were thrown out because the page did not say them.
 

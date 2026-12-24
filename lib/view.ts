@@ -2,6 +2,7 @@ import numbers from '../data/counts.json' with { type: 'json' }
 import { registersItself } from './catalog.ts'
 import { closingFacts, closingWords } from './closing.ts'
 import { composioSteps, takesOauth, type ExtraStep } from './composio.ts'
+import { isReading } from './console.ts'
 import { pickFrom, routeFor, splits, stepsFor } from './pick.ts'
 import { comparable } from './normalize.ts'
 import { makerOf, ofOtherProducts } from './products.ts'
@@ -55,7 +56,7 @@ export type GuideView = {
   alsoAsked: Line[]; /** What was left out there, because it is about another product. */ alsoElsewhere: string | null
   unknown: { question: Question; words: string; seenOn: { url: string; sentence: string }[] }[]
   /** Pages nobody got to read. A page we read from the search service's copy is not one of them; `copied` counts those. */
-  unread: { url: string; title: string; reason: string }[]
+  /** Pages that exist and could not be read. One that answered 404 is gone for a reader too. */ unread: { url: string; title: string; reason: string }[]
   /** Library guides: open points in our own words, and advice still found online that is no longer true. */
   unconfirmed: Line[]; outdated: { old: string; now: string; proof: string[] }[]
   /** No page that we read shows an OAuth app. Why the steps assume one all the same. */ assumed: string | null
@@ -246,6 +247,9 @@ function sameFigure(claims: Claim[]): boolean {
 }
 
 /** The two sides of each disagreement, each side once and from the best source. The same disagreement found twice is one. */
+/** "The default is 30 minutes" and "it must be more than 300 seconds and less than 172,800" are one setting and its range. */
+const USUAL = /\bdefaults?\b/i, RANGE = /\b(?:must be|between|more than|less than|at least|at most|minimum|maximum|up to)\b/i
+const settingAndRange = (both: Claim[]) => both.length === 2 && both.filter(c => USUAL.test(c.statement)).length === 1 && RANGE.test(both.find(c => !USUAL.test(c.statement))!.statement)
 const NO_CONFLICT = /\bseparate (?:\w+ )?(?:rules|limits)\b|\bno(?:t a)? (?:real |true |actual )?(?:conflict|disagreement|contradiction)\b/i
 function disagreements(guide: Guide, proofs: Record<string, Proof>): GuideView['conflicts'] {
   const out = new Map<string, GuideView['conflicts'][number]>()
@@ -256,11 +260,11 @@ function disagreements(guide: Guide, proofs: Record<string, Proof>): GuideView['
     const yesAndNo = new Set(both.map(x => x.polarity)).size > 1 && both.every(x => x.question === 'review_trigger' || x.question === 'limits_before_review')
     if (sameFigure(both) || (new Set(both.map(x => x.finalUrl)).size < 2 && !yesAndNo)) continue
     // 250 posts and 1,000 replies a day are two limits, and a closing in stages is one plan. A writer who says that there is no conflict is taken at its word.
-    if ((c.by === 'code' && c.topic === 'rate_limits') || c.claimIds.every(id => news.has(id)) || NO_CONFLICT.test(c.topic)) continue
+    if ((c.by === 'code' && c.topic === 'rate_limits') || c.claimIds.every(id => news.has(id)) || NO_CONFLICT.test(c.topic) || settingAndRange(both)) continue
     const sides = new Map<string, string>()
     for (const id of c.claimIds) if (proofs[id]) { const key = comparable(proofs[id].statement), had = sides.get(key); if (!had || (proofs[had].kind !== 'says' && proofs[id].kind === 'says')) sides.set(key, id) }
     const key = [...sides.keys()].sort().join('|')
-    if (sides.size >= 2 && !out.has(key)) out.set(key, { topic: c.by === 'code' ? upper(QUESTIONS[c.topic as Question] ?? c.topic) : c.topic, proof: [...sides.values()] })
+    if (sides.size >= 2 && !out.has(key)) out.set(key, { topic: c.topic in QUESTIONS ? upper(QUESTIONS[c.topic as Question]) : c.topic.replaceAll('_', ' '), proof: [...sides.values()] })
   }
   return [...out.values()]
 }
@@ -363,10 +367,10 @@ export function viewOf(stored: Guide): GuideView {
     blockers: (made?.blockers ?? []).map(b => ({ symptom: b.symptom, errorText: b.errorText, cause: b.cause, fix: b.fix, cost: b.cost, costWords: costWords(guide, b), proof: b.claimIds })),
     closing: closingFacts(guide.claims).map(c => ({ text: finished(c), proof: [c.id] })), conflicts: disagreements(guide, proofs), alsoElsewhere: elsewhereWords(left), alsoAsked: saleFirst(merged([...left.ours.filter(c => !told.has(c.id)).map(c => ({ text: finished(c), proof: [c.id] })), ...rules.filter(l => !AI.test(l.text) && !DATA.test(l.text))])),
     unknown: guide.openQuestions.map(q => ({ question: q.question, words: upper(QUESTIONS[q.question]), seenOn: q.seenOn.map(s => ({ ...s, sentence: s.sentence.replace(/^[-*•] /, '') })).filter(s => comesClose(q.question, s.sentence)) })),
-    unread: guide.coverage.pages.filter(p => p.via === 'unreadable').map(p => { const title = pageName(p.title, p.url), u = new URL(p.url); return { url: p.url, title: title.toLowerCase() === name.toLowerCase() ? (u.hostname + u.pathname).replace(/\/$/, '') : title, reason: p.reason ?? 'no answer' } }),
+    unread: guide.coverage.pages.filter(p => p.via === 'unreadable' && p.status !== 404 && p.status !== 410).map(p => { const title = pageName(p.title, p.url), u = new URL(p.url); return { url: p.url, title: title.toLowerCase() === name.toLowerCase() ? (u.hostname + u.pathname).replace(/\/$/, '') : title, reason: p.reason ?? 'no answer' } }),
     assumed, unconfirmed: [...(assumed ? [{ text: `How to create an OAuth app at ${name}, and whether it offers one at all. We found none on the pages we read. ${assumed} Look for OAuth in the developer portal before you build on them.`, proof: [] }] : []), ...(guide.notes?.unconfirmed ?? []).map(line)], outdated: (guide.notes?.outdated ?? []).map(n => ({ old: n.old, now: n.now, proof: known(n.claimIds) })),
     tried: guide.observations.filter(o => o.kind === 'attempt').map(o => ({ text: o.statement, proof: [o.id], who: o.audience })), notTried: [...new Set(guide.observations.flatMap(o => o.kind === 'attempt' && o.notTested ? [o.notTested] : []))],
-    shortcuts: shortcuts(guide), consoleGuide: guide.app.composio?.guideUrl ?? null, madeAt: guide.outcome === 'own_app' && guide.app.console ? { url: guide.app.console.url, words: guide.app.console.url.replace(/^https:\/\/(?:www\.)?/, '') } : null,
+    shortcuts: shortcuts(guide), consoleGuide: guide.app.composio?.guideUrl ?? null, madeAt: guide.outcome === 'own_app' && guide.app.console && (guide.status === 'library' || !isReading(guide.app.console.url)) ? { url: guide.app.console.url, words: guide.app.console.url.replace(/^https:\/\/(?:www\.)?/, '') } : null,
     setup: { authorizeUrl: guide.app.oauth.authorizeUrl, scopes: '' }, proofs,
     searches: { asked: guide.coverage.searches.length, failed: guide.coverage.searches.filter(s => !s.ok).length, pages: guide.coverage.pages.filter(p => p.via !== 'unreadable').length, copied: guide.coverage.pages.filter(p => p.via === 'search_copy').length, rejected: guide.rejected.length, seconds: Math.round(guide.coverage.seconds) },
     rejected: guide.rejected, removed: computed?.removed.length ?? 0,

@@ -1,6 +1,6 @@
 # Ticketmaster: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 16 of 16, started at 01:24 in India on 24 December 2026. 180 seconds, 99 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: It calls the developer account self-serve. Ticketmaster has to approve it first, and turns away personal email addresses and hobby projects. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 16 of 17, started at 01:24 in India on 24 December 2026. 180 seconds, 99 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: It calls the developer account self-serve. Ticketmaster has to approve it first, and turns away personal email addresses and hobby projects. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 13 statements were thrown out, because the quote check or a second model did not accept them.
 

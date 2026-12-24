@@ -82,9 +82,10 @@ export function paint(canvas: HTMLCanvasElement, open: boolean): () => void {
       }
       g!.globalCompositeOperation = 'source-over'
     }
-    const high = open && look.ballY < .5, bx = (high ? .915 : look.ballX) * w - mx * 9, by = (high ? Math.min(150, h * .15) : look.ballY * horizon * (open ? .7 : 1)) - my * 6, wide = open ? 520 : 260, halo = g!.createRadialGradient(bx, by, 0, bx, by, wide)
-    halo.addColorStop(0, css(look.ball, .62 * look.halo)); halo.addColorStop(.25, css(look.ball, .22 * look.halo)); halo.addColorStop(1, css(look.ball, 0)); g!.globalAlpha = 1; g!.fillStyle = halo; g!.fillRect(bx - wide, by - wide, wide * 2, Math.min(wide * 2, horizon - by + wide))
-    g!.fillStyle = css(look.ball); g!.beginPath(); g!.arc(bx, by, open ? 34 : 20, 0, 7); g!.fill()
+    // On a narrow screen words stand where the sun and the moon would be. There only a little of their light is painted.
+    const disc = w >= (open ? 1240 : 1000), glow = look.halo * (disc ? 1 : .5), high = open && look.ballY < .5, bx = (high ? .915 : look.ballX) * w - mx * 9, by = (high ? Math.min(150, h * .15) : look.ballY * horizon * (open ? .7 : 1)) - my * 6, wide = open ? 520 : 260, halo = g!.createRadialGradient(bx, by, 0, bx, by, wide)
+    halo.addColorStop(0, css(look.ball, .62 * glow)); halo.addColorStop(.25, css(look.ball, .22 * glow)); halo.addColorStop(1, css(look.ball, 0)); g!.globalAlpha = 1; g!.fillStyle = halo; g!.fillRect(bx - wide, by - wide, wide * 2, Math.min(wide * 2, horizon - by + wide))
+    if (disc) { g!.fillStyle = css(look.ball); g!.beginPath(); g!.arc(bx, by, open ? 34 : 20, 0, 7); g!.fill() }
     if (look.clouds > .02) for (const c of drift) { const s = c.s * (open ? 1.15 : .7), x = ((c.x + clock * c.v) % 1.3 - .15) * w - mx * 20 * c.s; g!.globalAlpha = look.clouds * c.a * (open ? .5 : .6); g!.drawImage(cloud, x - 210 * s, c.y * horizon - 85 * s, 420 * s, 170 * s) }
     g!.globalAlpha = 1
     if (open) { if (bank) for (const [shift, lift, alpha] of [[clock * 5 + mx * 18, 26, .55], [-clock * 3 - mx * 30, 0, 1]]) { g!.globalAlpha = alpha; const from = ((shift % 1800) + 1800) % 1800 - 1800; for (let x = from; x < w; x += 1800) g!.drawImage(bank, x, h - 230 + (alpha < 1 ? -lift : 8)) } g!.globalAlpha = 1; return }

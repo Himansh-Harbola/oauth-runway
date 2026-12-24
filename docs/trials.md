@@ -1,26 +1,26 @@
 # Trials of the live agent
 
-What happens when a visitor types an app that nobody prepared? These are the trials we ran, with the grades and the faults. All of them ran on 23 December 2026, by world time (UTC).
+What happens when a visitor types an app that nobody prepared? These are the trials we ran, with the grades and the faults. By world time (UTC), run 17 and one more ran on 24 December 2026, and all the others on 23 December.
 
 ## Read this first
 
-- **Only the first part used a real model API.** For all the other trials there were no keys. Helper agents answered the exact prompts from files instead: Claude Haiku 5.5 chose pages and pulled out facts, Claude Sonnet 5.6 challenged and wrote. That is close to an API call and not the same thing.
+- **Only the first part used a real model API**, and one run at the end that nobody graded. For all the other trials there were no keys. Helper agents answered the exact prompts from files instead: Claude Haiku 5.5 chose pages and pulled out facts, Claude Sonnet 5.6 challenged and wrote. That is close to an API call and not the same thing.
 - **The search, the page reading and the checks were real.** They ran on live pages.
-- **The graders were not neutral.** They were Claude Opus 5.6 and Claude Fable 5.2, the two models that designed this site. Each opened the provider's own pages, 1 to 23 of them, and compared the guide line by line. TikTok's site refused the grader, so that grade rests on search copies.
+- **The graders were not neutral.** They were Claude Opus 5.6 and Claude Fable 5.2, the two models that designed this site. Each opened the provider's own pages, 1 to 32 of them, and compared the guide line by line. TikTok's site refused the grader, so that grade rests on search copies.
 - **What a grade means.** 10: a developer could follow it and nothing important is wrong or missing. 8: the three answers are right, with small gaps. 6: the answers are right, but something that costs days is missing or misleading. 4: one of the three answers is wrong.
 
 ## The first runs with a real model
 
-They ran between 19:08 and 01:24 in India, with a free Gemini key and a free Tavily key. None of the ten apps has a guide of ours. Strava and Twilio had been tried before, in the older trials below. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest.
+Runs 1 to 16 ran between 19:08 and 01:24 in India, run 17 at 12:32 the next day, with a free Gemini key and a free Tavily key. None of the eleven apps has a guide of ours. Strava and Twilio had been tried before, in the older trials below. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest.
 
-The first seven grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages. The last nine were graded by separate Opus 5.6 helpers that had not worked on the engine. They opened 14, 31, 27, 21, 27, 15, 8, 20 and 32 pages.
+The first seven grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages. The last ten were graded by separate Opus 5.6 helpers that had not worked on the engine. They opened 14, 31, 27, 21, 27, 15, 8, 20, 32 and 18 pages.
 
 **The number of each run opens the result as the agent wrote it, faults included**, so you can check the grade.
 
 | Run | App | Seconds | Facts kept | The three answers | Grade | Biggest fault |
 |---|---|---|---|---|---|---|
 | [1](real-runs/1-asana.md) | Asana, 19:08 | 227 | 23 | Own account and everyone right. First customers wrong: "No review found" | 3 | Asana wants a review before anyone outside your organization connects, and the guide does not say so |
-| [2](real-runs/2-asana.md) | Asana, 20:49 | 157 | 84 | The same. First customers wrong again | 4 | The same. The steps for first customers leave out the review |
+| [2](real-runs/2-asana.md) | Asana, 20:49 | 157 | 84 | Own account and everyone right. First customers wrong again: "No review found" | 4 | Its steps for first customers leave out the review that Asana wants before anyone outside your organization connects |
 | [3](real-runs/3-pipedrive.md) | Pipedrive, 20:53 | 121 | 88 | Own account and first customers right. Everyone wrong: "Review first" | 4.5 | It never opened the page that says any company can install a private app from a link, and it took the waiting time from a forum post |
 | [4](real-runs/4-eventbrite.md) | Eventbrite, 20:58 | 96 | 55 | "No review found" twice, which fits the pages. Everyone: "Unclear" | 5 | It took the optional listing in Eventbrite's marketplace for the way in |
 | [5](real-runs/5-asana.md) | Asana, 21:02 | 149 | 85 | All three right | 6.5 | It does not name everything the submission form asks for, such as the icon, the pictures and the privacy policy |
@@ -35,20 +35,22 @@ The first seven grades come from Claude Opus 5.6, which was changing the engine 
 | [14](real-runs/14-aikido-security.md) | Aikido Security, 00:44 | 147 | 92 | None, though Aikido's page has all three | 2 | It ended without a guide. One sentence, "only supports Client Credentials", was taken for the whole provider |
 | [15](real-runs/15-acuity-scheduling.md) | Acuity Scheduling, 00:55 | 133 | 44 | "Not enough evidence" three times, though Acuity's pages support "no review found" | 3 | All three answers stayed open, and step 3 names the callback address of another integration platform |
 | [16](real-runs/16-ticketmaster.md) | Ticketmaster, 01:24 | 180 | 99 | Own account wrong: "No review found". First customers and everyone mostly right | 3 | It calls the developer account self-serve. Ticketmaster has to approve it first, and turns away personal email addresses and hobby projects |
+| [17](real-runs/17-zendesk.md) | Zendesk, 12:32 | 131 | 86 | Own account right, everyone mostly right. First customers "Not enough evidence", though Zendesk's pages answer it | 4 | It never says that customers can connect only after Zendesk, on request, turns your OAuth client into a global one |
 
 - **Run 1 used the engine as it was, with one model** (Gemini 3.5 Flash Lite). Two calls of the reading and one of the challenge got no answer, and it returned two to four facts for each pair of pages.
-- **From run 2 on, several models share the work.** The two Flash Lite models read one page a call, with the passages pointed out that sound like a rule. Better models wrote the guides, except in run 6.
+- **From run 2 on, several models share the work.** The two Flash Lite models read one page a call, with the passages pointed out that sound like a rule. Better models wrote the guides of runs 2 to 5, 7, 8, 10, 11, 13 and 17. In the others Flash Lite had to write, because the better ones were used up or overloaded.
 - Between the runs the engine was changed, always in a general way and never for one app. Runs 2, 5, 6, 7, 11 and 14 are apps that had run before, so they are not first tries.
 - From run 2 on, every run ended with a complete guide, except run 14.
 - Pipedrive's answer for everyone errs on the careful side: the review is needed for the public listing, and a private app reaches any company through a link without one.
-- **Runs 12, 13, 15 and 16 show best what a visitor with an app of their own gets: 5, 3.5, 3 and 3 out of 10.** A script drew these apps by chance from the OAuth apps in Composio's catalog that we had never tried, about 260 of them. Each time the first draw was taken.
+- **Runs 12, 13, 15, 16 and 17 show best what a visitor with an app of their own gets: 5, 3.5, 3, 3 and 4 out of 10.** A script drew these apps by chance from the OAuth apps in Composio's catalog that we had never tried, about 260 of them. Each time the first draw was taken.
 - **Run 15 ran on the public site, started by hand in a browser.** The site was still on the version from 23:40, without the repairs of runs 10 to 14. Two things went wrong. The guide told the reader to enter the callback address of another integration platform, because the agent had read that platform's setup page. With that address a sign-in through Composio is refused, and the app trusts a stranger's address. And all three answers stayed open, because two sentences about other programs of Squarespace, Acuity's owner, counted as reviews that nobody had explained. Both are repaired in a general way. With today's rules the stored facts of this run give "no review found" three times.
 - **Run 16 ran on the public site too, with all repairs up to run 15.** That an account needs an approval stands only on Ticketmaster's sign-up form. The first page that the agent read links to it, and the agent did not open it. This is not repaired. Three other faults are, for every app. The agent had found the rule that nobody may earn money with the API, and our own check threw it out: in a list of prohibitions the "not" stands only at the top. The steps wanted an OAuth app that no page shows. That came from Composio's list, and a guide now says so. And the most that Ticketmaster would ever pay for damages stood under the costs.
 - **Run 11 shows what a change can be worth.** In run 9 no search asked how a customer lets another product into its own account. Now one does, for every app. An hour later the same app went from 3 to 5.5. A better model wrote the second guide, so not all of that comes from the change.
 - **Runs 13 and 14 show how much luck is in a single run.** The fault of run 13 was repaired, and 13 minutes later the same app ended without any guide, because the small model named no way in. It is now asked a second time when that happens although the facts show an app. We tried this on the stored facts of run 14: both small models then gave all three ways.
 - Five of the first eleven runs took the optional listing in the provider's store for the only way to everyone: Pipedrive three times, Eventbrite and Intercom. We tried a reminder at the end of the question with the stored facts of Pipedrive and Intercom, and the free models still chose the listing in 7 of 10 tries. So code now looks for a sentence of the provider that says otherwise, and shows it beside the answer: "you may not need the listing".
-- Run 16 had the changes that came after runs 11 to 15. The changes after run 16 are covered by tests, and by asking both small models again about Ticketmaster's two terms pages. No graded run has had them.
-- Gemini 3 Flash Preview wrote the guides of runs 7, 10, 11 and 13. Newer models come first, and each time they were over their limit for the day or overloaded. In runs 1, 9, 12, 14, 15 and 16 there were only Flash Lite models.
+- **Run 17 ran on the public site with every repair up to then.** The agent had found how long Zendesk's review takes, "1-3 weeks for new app submissions", and our own check threw it out, because the sentence has no word like "review". The guide then said that no wait is published. This is repaired for every app, and so are three smaller faults: a page of the API reference shown as the place where the app is made, links to pages that no longer exist, and a usual value and its range shown as two sources that disagree. Not repaired: four pages that the agent read point to Zendesk's page on global clients, and it did not open that page.
+- What changed after run 17 is covered by tests and was tried on the page of Zendesk that gives the wait. No graded run has had it.
+- Gemini 3 Flash Preview wrote the guides of runs 7, 10, 11, 13 and 17. Newer models come first, and each time they were over their limit for the day or overloaded. In runs 1, 9, 12, 14, 15 and 16 there were only Flash Lite models.
 
 ## The guides on this site that the agent made
 
@@ -90,7 +92,7 @@ General rules again. None names an app.
 
 ## Runs under the real time limit
 
-A visitor's run stops after 270 seconds. Of the nine recorded guides above, Salesforce took 456 seconds and Instagram 1,095. So 8 more apps, none of them prepared, ran under the real limit. A script drew two of them, Threads and Box, from the 275 OAuth apps in Composio's catalog.
+A visitor's run stops after 270 seconds. Of the nine recorded guides above, Salesforce took 456 seconds and Instagram 1,095. So 8 more apps, none of them prepared, ran under the real limit. A script drew two of them, Threads and Box, from the OAuth apps in Composio's catalog that we had not tried.
 
 | App | Seconds | Facts kept | Earlier grade | Grade | Answers right | Mostly right | Wrong | Biggest fault left |
 |---|---|---|---|---|---|---|---|---|
@@ -99,9 +101,9 @@ A visitor's run stops after 270 seconds. Of the nine recorded guides above, Sale
 | Airtable | 132 | 154 | none | 6.5 | 2 | 1 | 0 | It never warns that administrators of Airtable's largest plan can block an app until they allow its client ID |
 | Oura | 135 | 120 | none | 6.5 | 2 | 1 | 0 | It speaks of an "Aggregator" and never says who that is: anyone who passes Oura data on to business customers |
 | Box | 163 | 206 | none | 6 | 2 | 1 | 0 | It says that no review was found and never mentions the optional review for Box's own app directory |
-| Threads | 160 | 210 | 5.5 | 6 | 2 | 1 | 0 | Its list of choices that cannot be undone held rules of Meta's store for VR headsets, as if they were about Threads (changed since, see below) |
+| Threads | 160 | 210 | 5.5 | 6 | 2 | 1 | 0 | Its list of choices that cannot be undone held rules of Meta's store for VR headsets, as if they were about Threads (changed since) |
 | Webflow | 179 | 216 | 5.5 | 6 | 1 | 2 | 0 | It tells every developer to get a receipt from Webflow's Preflight check. This kind of app needs one only if it asks for the "Custom code" scope |
-| Reddit | 149 | 189 | 3 | 5.5 | 0 | 3 | 0 | It warned at the top that new requests are not taken, but its steps still went through that request (changed since, see below) |
+| Reddit | 149 | 189 | 3 | 5.5 | 0 | 3 | 0 | It warned at the top that new requests are not taken, but its steps still went through that request (changed since) |
 
 Of the 24 answers, 12 are right, 12 mostly right and 0 wrong. Every run in the table ended with a complete guide.
 
@@ -200,5 +202,5 @@ An older run for Twilio, with answers from files, ended with a guide (12 pages, 
 
 ## What these trials cannot tell you
 
-- How well a real run does on most apps. There are sixteen so far, on ten apps and in one night. Nobody has tried a paid key.
+- How well a real run does on most apps. There are seventeen so far, on eleven apps and within a day. Nobody has tried a paid key.
 - How often a kept fact is misread. Code proves that a quote is on the page. It does not prove that the sentence means what the fact says. Twenty facts should be read by a person against the pages, and the count published whatever it is.

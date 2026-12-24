@@ -31,7 +31,7 @@ export function Wall({ apps, total }: { apps: App[]; total: string }) {
   return (
     <section className="wall" aria-labelledby="wall-title">
       <div className="top">
-        <h2 id="wall-title">We know how {total} apps connect</h2>
+        <h2 id="wall-title">How {total} apps connect, from Composio&apos;s catalog</h2>
         <p className="soft">Here are {apps.length} of them. Press one to look it up. An agent can investigate any of them live.</p>
         <button type="button" className="btn quiet" aria-pressed={stopped} onClick={() => { setStopped(!stopped); run(stopped) }}>{stopped ? 'Move the wall' : 'Stop the wall'}</button>
       </div>

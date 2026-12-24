@@ -15,7 +15,7 @@ import { withoutIds } from '../lib/repair.ts'
 import type { Claim, DraftRoutes, DraftSteps, Guide } from '../lib/schema.ts'
 import { htmlToText, markdownToText } from '../lib/text.ts'
 import { viewOf } from '../lib/view.ts'
-import { comesClose, conditions, sentencesIn } from '../lib/words.ts'
+import { comesClose, conditions, sentencesFor, sentencesIn } from '../lib/words.ts'
 import { claim, facts, route, searched } from './make.ts'
 
 /** What the twelfth real run showed. A script had drawn the app by chance, Aircall, and only the two smallest models answered. */
@@ -156,6 +156,42 @@ describe('a sentence that comes close', () => {
   it.each([['cost', 'Fees and Taxes Information'], ['cost', 'The total cumulative liability will not exceed one hundred dollars ($100.00).'], ['ai_rules', 'Learn in-demand AI skills to build the career you want.'], ['ai_rules', '# Eligibility for AI apps'], ['review_trigger', '[Request Certificates](https://trust.example.com/resources)']] as const)('is not this: %s, %s', (question, sentence) => expect(comesClose(question, sentence)).toBe(false))
   it.each([['cost', 'A fee of $75 is charged for each review.'], ['cost', '$99 per year'], ['review_trigger', 'Business verification required'], ['ai_rules', 'You may not use the data to train AI models.']] as const)('and may be this: %s, %s', (question, sentence) => expect(comesClose(question, sentence)).toBe(true))
   it('carries no list mark', () => expect(sentencesIn(htmlToText('<ul><li>Apps with more than 25 users need a review by our team.</li></ul>'))).toEqual(['Apps with more than 25 users need a review by our team.']))
+})
+
+/** The seventeenth run, Zendesk. The agent had found the wait, and our own check threw it out, because the sentence does not say "review". */
+describe('a wait that is called a turnaround time', () => {
+  const says = 'You can expect a turnaround time of 1-3 weeks for new app submissions and 1-2 weeks for updates to existing apps.', page = `Submit your app\n\n${says}\n\n### Requirements\n\nYou must meet certain requirements.`
+  const wait = { question: 'review_time' as const, statement: 'You can expect a turnaround time of 1 to 3 weeks for new app submissions.', quote: 'a turnaround time of 1-3 weeks for new app submissions', quantity: { min: 1, max: 3, unit: 'week' as const, per: null }, polarity: 'asserts' as const }
+  it('is kept as the time of a review', () => expect(checkClaim(wait, page)).toBeNull())
+  it('and is seen by the rules that look for it', () => { expect(sentencesFor('review_time', page)).toEqual([says]); expect(conditions(page)).toContain(says) })
+  it('while the life of a token stays out', () => expect(checkClaim({ ...wait, statement: 'An access token lasts 30 days.', quote: 'After the submission an access token lasts 30 days.', quantity: { min: 30, max: 30, unit: 'day', per: null } }, 'After the submission an access token lasts 30 days.')).toBe('not_a_review_time'))
+})
+
+/** Zendesk again: lines that nobody should have to read. */
+describe('what the page says about its own gaps', () => {
+  const copy = (id: string) => structuredClone(library().get(id)!) as Guide
+  it('calls a disagreement by its name and not by our own word for it', () => {
+    const guide = [...library().values()].map(g => structuredClone(g) as Guide).find(g => viewOf(g).conflicts.length)!, named = (topic: string) => { guide.computed!.conflicts.forEach(c => Object.assign(c, { topic, by: 'writer' })); return viewOf(guide).conflicts[0].topic }
+    expect(named('token_lifetime')).toBe('How long access and refresh tokens last, and what makes a user connect again')
+    expect(named('some_other_word')).toBe('some other word'); expect(named('Who may install the app')).toBe('Who may install the app')
+  })
+  it('takes a usual value and its range for one setting', () => {
+    const guide = [...library().values()].map(g => structuredClone(g) as Guide).find(g => viewOf(g).conflicts.length)!, pair = viewOf(guide).conflicts[0].proof.slice(0, 2), before = viewOf(guide).conflicts.length
+    const say = (first: string, second: string) => { guide.claims.forEach(c => { if (pair.includes(c.id)) Object.assign(c, { statement: c.id === pair[0] ? first : second, question: 'token_lifetime', quantity: null }) }); guide.computed!.conflicts = [{ topic: 'token_lifetime', claimIds: pair, by: 'writer' }]; return viewOf(guide).conflicts.length }
+    expect(before).toBeGreaterThan(0); expect(say('The default lifetime of an access token is 30 minutes.', 'It must be more than 300 seconds and less than 172800 seconds.')).toBe(0)
+    expect(say('An access token lasts 30 minutes.', 'An access token lasts 8 hours.')).toBe(1)
+  })
+  it('sends nobody to a page that is gone', () => {
+    const guide = copy('dropbox'), page = (url: string, status: number) => ({ url, title: 'A page', status, via: 'unreadable', sourceKind: 'official' as const, words: 0, reason: `answered ${status}` })
+    guide.coverage.pages = [page('https://docs.acme.com/gone', 404), page('https://docs.acme.com/closed', 403), page('https://docs.acme.com/removed', 410)]
+    expect(viewOf(guide).unread.map(p => p.url)).toEqual(['https://docs.acme.com/closed'])
+  })
+  it('takes no page of an API reference for the place where apps are made', () => {
+    const reference = 'https://developer.quillbox.com/api-reference/registry/integrations', guide = copy('dropbox')
+    expect(consoleOf([{ finalUrl: 'https://quillbox.com/help', links: [{ href: reference, text: 'Quillbox Integrations' }] }], () => true)).toBeNull()
+    guide.app.console = { url: reference, seenOn: 'https://quillbox.com/help' }; expect(viewOf(guide).madeAt).toBeNull()
+    guide.app.console = { url: 'https://quillbox.com/developers/apps', seenOn: 'https://quillbox.com/help' }; expect(viewOf(guide).madeAt?.url).toBe('https://quillbox.com/developers/apps')
+  })
 })
 
 /** The sixteenth run: the pages of Ticketmaster speak of an API key only. That it has OAuth came from Composio's list, and the guide did not say so. */

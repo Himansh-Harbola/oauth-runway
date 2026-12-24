@@ -1,6 +1,6 @@
 # Aikido Security: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 14 of 16, started at 00:44 in India on 24 December 2026. 147 seconds, 92 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **2 out of 10**. Biggest fault: It ended without a guide. One sentence, "only supports Client Credentials", was taken for the whole provider. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 14 of 17, started at 00:44 in India on 24 December 2026. 147 seconds, 92 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **2 out of 10**. Biggest fault: It ended without a guide. One sentence, "only supports Client Credentials", was taken for the whole provider. How it was graded: [trials.md](../trials.md)
 
 **Partial guide.** The run on 23 December 2026 (UTC) stopped before it finished. What is below was checked; what is missing is listed. 6 statements were thrown out, because the quote check or a second model did not accept them.
 

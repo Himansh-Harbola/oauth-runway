@@ -227,8 +227,8 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
   // The view: a slow sway, the mouse leans it, a hand turns it
   const table = new Turntable(), lean = { x: 0, y: 0, toX: 0, toY: 0 }
   let far = 170, free = 1, intro = still ? 1 : 0, clock = 0, raf = 0, last = 0, seen = true, changed = 0, w = 1, h = 1, behind = false
-  let frames = 0
-  const eye = new Vector3(), spot = new Vector3(), talls: number[] = [], lifts: number[] = [], rows: { x: number; y: number }[] = []
+  let asked = -1e4
+  const eye = new Vector3(), spot = new Vector3(), talls: number[] = [], wides: number[] = [], lifts: number[] = [], rows: { x: number; y: number }[] = []
   let left = 0, list: Element | null = null
   function measure() {
     w = box.clientWidth; h = box.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); camera.aspect = w / h; place(); aim()
@@ -267,10 +267,10 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
     const sway = still ? 0 : Math.sin(clock * .22) * .045, start = 1 - ease(clamp(intro)), azimuth = table.turn + sway + lean.x * .07 + start * .9, height = clamp(table.tilt + lean.y * .035 + start * .55, .06, 1.45), reachOut = room(azimuth, height) * (1 + start * .7)
     camera.position.set(Math.sin(azimuth) * Math.cos(height) * reachOut, Math.sin(height) * reachOut + 1, Math.cos(azimuth) * Math.cos(height) * reachOut); camera.lookAt(1, 2.6, 0); land.position.y = still ? 0 : Math.sin(clock * .7) * .55
     renderer.render(scene, camera)
-    const labels = pins.children, spots: { x: number; y: number; tall: number }[] = []
+    const labels = pins.children, spots: { from: number; to: number; y: number; tall: number }[] = []
     // Asking the page for sizes costs time, and a hand that turns the view would feel it.
-    const ask = still || (++frames % 20 === 1 && !table.held)
-    if (ask) place()
+    const now = performance.now(), ask = still || (now - asked > 300 && !table.held)
+    if (ask) { asked = now; place() }
     const away = table.away > .8 || Math.abs(table.tilt - FRONT.tilt) > .5, joined = clamp((1.2 - table.away) / .4)
     if (away !== 'away' in box.dataset) { if (away) box.dataset.away = ''; else delete box.dataset.away }
     for (let i = 0; i < wires.children.length; i++) {
@@ -280,7 +280,7 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
       const x = (spot.x + 1) / 2 * w, y = (1 - spot.y) / 2 * h, bend = Math.max(26, (x - row.x) * .55), way = `M${row.x} ${row.y.toFixed(1)}C${(row.x + bend).toFixed(1)} ${row.y.toFixed(1)} ${(x - bend).toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`
       wire.children[0].setAttribute('d', way); wire.children[1].setAttribute('d', way); wire.children[2].setAttribute('cx', x.toFixed(1)); wire.children[2].setAttribute('cy', y.toFixed(1)); wire.style.opacity = String(clamp((intro - .7) * 4) * joined)
     }
-    if (ask || !talls.length) for (let i = 0; i < labels.length; i++) talls[i] = (labels[i].firstElementChild as HTMLElement | null)?.offsetHeight ?? 50
+    if (ask || !talls.length) for (let i = 0; i < labels.length; i++) { const flag = labels[i].firstElementChild as HTMLElement | null; talls[i] = flag?.offsetHeight ?? 50; wides[i] = flag?.offsetWidth ?? 190 }
     // From behind, the first lane is the nearest one.
     const facing = Math.cos(azimuth); behind = behind ? facing < .08 : facing < -.08
     for (let k = 0; k < labels.length; k++) {
@@ -288,12 +288,16 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
       if (!lane || i >= count) { el.style.opacity = '0'; continue }
       const { state } = lane.track; spot.set(X(state === 'stop' ? 26 : state === 'unknown' ? 30 : lane.now.end), state === 'stop' || state === 'unknown' ? 6 : 8.9, state === 'bar' ? -lane.wide / 2 - .9 : 0).applyMatrix4(lane.group.matrixWorld).project(camera)
       // Labels that would cover each other: the one that stands farther away goes up, on a longer pole.
-      const x = (spot.x + 1) / 2 * w, foot = (1 - spot.y) / 2 * h; let y = foot
-      for (const s of spots) if (Math.abs(s.x - x) < 215 && y > s.y - s.tall - 7 && y - (talls[i] ?? 50) < s.y) y = s.y - s.tall - 7
-      spots.push({ x, y, tall: talls[i] ?? 50 }); const lift = foot - y; lifts[i] = still || lifts[i] === undefined ? lift : lifts[i] + (lift - lifts[i]) * .16
-      const pole = `${Math.max(0, lifts[i]).toFixed(0)}px`, side = spot.x > (el.dataset.side === 'left' ? .42 : .58) ? 'left' : 'right'
+      const x = (spot.x + 1) / 2 * w, foot = (1 - spot.y) / 2 * h, tall = talls[i] ?? 50, wide = wides[i] ?? 190, was = el.dataset.side === 'left'
+      // It hangs to the left of its pole in the right half of the picture, and wherever it would leave the screen.
+      const side = (spot.x > (was ? .42 : .58) || x - 18 + wide > w - (was ? 26 : 8)) && x + 18 - wide > 4 ? 'left' : 'right', from = side === 'left' ? x + 18 - wide : x - 18, to = from + wide; let y = foot
+      for (let again = true; again;) { again = false; for (const s of spots) if (from < s.to + 5 && to > s.from - 5 && y > s.y - s.tall - 7 && y - tall < s.y) { y = s.y - s.tall - 7; again = true } }
+      spots.push({ from, to, y, tall }); const lift = foot - y; lifts[i] = still || lifts[i] === undefined ? lift : lifts[i] + (lift - lifts[i]) * .16
+      const pole = `${Math.max(0, lifts[i]).toFixed(0)}px`
       if (el.style.getPropertyValue('--pole') !== pole) el.style.setProperty('--pole', pole)
       if (el.dataset.side !== side) el.dataset.side = side
+      // The list puts the last lane on top, which is right from the front. From behind the first one is nearer, and no pole may cross its words.
+      const near = behind ? String(labels.length - 1 - k) : ''; if (el.style.getPropertyValue('--near') !== near) el.style.setProperty('--near', near)
       el.style.transform = `translate(${x.toFixed(1)}px, ${(foot - lifts[i]).toFixed(1)}px)`; el.style.opacity = String(clamp((intro - .55) * 3))
     }
   }

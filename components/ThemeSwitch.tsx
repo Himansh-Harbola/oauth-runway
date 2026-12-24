@@ -1,6 +1,6 @@
 'use client'
-import { useSyncExternalStore } from 'react'
-import { SKIES } from './look.ts'
+import { useLayoutEffect, useSyncExternalStore } from 'react'
+import { SKIES, skyNow } from './look.ts'
 
 const listeners = new Set<() => void>()
 const listen = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f) } }
@@ -8,6 +8,7 @@ const listen = (f: () => void) => { listeners.add(f); return () => { listeners.d
 /** Four times of day. The new sky opens as a circle from the button. On a phone only the present one shows, and a tap goes to the next. */
 export function ThemeSwitch() {
   const now = useSyncExternalStore(listen, () => document.documentElement.dataset.sky ?? null, () => null)
+  useLayoutEffect(() => { const root = document.documentElement; if (!root.dataset.sky) { root.dataset.sky = skyNow(); listeners.forEach(f => f()) } }, [])
   function turn(name: string, at: DOMRect) {
     const root = document.documentElement, next = name === root.dataset.sky ? SKIES[(SKIES.indexOf(name as 'day') + 1) % 4] : name
     const change = () => { root.dataset.sky = next; try { localStorage.setItem('sky', next) } catch { /* The choice then lasts for this page only. */ } listeners.forEach(f => f()) }

@@ -94,7 +94,7 @@ export function Board({ rows, grades }: { rows: BoardEntry[]; grades: Grades }) 
           {undated > 0 && `${undated} ${undated === 1 ? 'publishes' : 'publish'} no wait, so no amount of time counts for ${undated === 1 ? 'it' : 'them'}. `}
           {some > 0 && `${some} ${some === 1 ? 'is' : 'are'} not open to everyone. `}
           {unknown > 0 && `${unknown} ${unknown === 1 ? 'is' : 'are'} not known. `}
-          Counted with our estimate of your work and the waits the providers publish. Where an app has two choices, the quicker one counts.
+          Counted with our estimate of your work and the waits the providers publish. Where an app has two choices, the quicker one counts here; the buttons above count both.
         </p>
       </div>
       <div className="scale">

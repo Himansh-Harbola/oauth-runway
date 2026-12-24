@@ -10,7 +10,7 @@ A developer who builds an AI agent types an app, such as Slack or Gmail. The sit
 
 ## The problem, and why this slice
 
-Creating an OAuth app takes minutes. Getting it approved can take weeks, and the rule that decides between the two is rarely on the setup page. Composio's 99 public setup guides show every click, and none says how long the provider's review takes. So this site answers that question and links to Composio's guides for the clicks.
+An OAuth app is your product's registration with a provider; users see its name when they connect. Creating one takes minutes. Getting it approved can take weeks, and the rule that decides between the two is rarely on the setup page. Composio's 99 public setup guides show every click, and none says how long the provider's review takes. So this site answers that question and links to Composio's guides for the clicks.
 
 It has 10 library guides, and an agent that investigates any other app while you watch. The ten differ in what stands in the way:
 
@@ -37,7 +37,7 @@ npm run dev
 # open http://127.0.0.1:3000
 ```
 
-Without any key you get the library with 543 facts and their quotes, a first answer for 2,580 apps from a copy of Composio's catalog, nine recorded runs, and live runs that list raw findings instead of writing a guide. `npm test` needs no key either. `OFFLINE=1` skips the few tests that open public pages.
+Without any key you get the library with 543 facts and their quotes, a first answer for 2,580 apps from a copy of Composio's catalog, nine recorded runs, and live runs that list raw findings instead of writing a guide. `npm test` needs none either. `OFFLINE=1` skips the few tests that open public pages.
 
 For full live guides, copy `.env.example` to `.env`:
 
@@ -53,7 +53,7 @@ For Claude:
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
-After `ant auth login`, also set `LLM_PROVIDER=anthropic`. `npm run keys` tests every key with a few small questions.
+After `ant auth login`, also set `LLM_PROVIDER=anthropic`. `npm run keys` tests every key.
 
 To put it online: [docs/put-it-online.md](docs/put-it-online.md).
 
@@ -80,7 +80,7 @@ The model has no tools: it gets text and returns data. Steps: `lib/pipeline/`. P
 3. **Code gives the verdict, not the model.** In our tests one wrong word from a model turned Slack into "Self-serve".
 4. **No quote, no fact.** Code must find the quote on the page, and a number must be in the quote.
 5. **A second model argues against the first.** Most mistakes were true quotes under a sentence that said too much.
-6. **Fixed steps instead of a free agent.** Easier to stop and to check, and no web page can give it orders.
+6. **Fixed steps instead of a free agent.** Easier to stop and check, and no web page can give it orders.
 7. **Failures are shown.** A refused search, an unread page and an open question stand on the guide.
 
 What we turned down, and why these ten apps: [docs/decisions.md](docs/decisions.md).
@@ -90,7 +90,7 @@ What we turned down, and why these ten apps: [docs/decisions.md](docs/decisions.
 - **Setup attempts at 4 providers:** Notion and Linear by script, GitHub and Google through their forms. We never went past a consent screen, so no token, no administrator's approval and no review was tested. [docs/setup-attempts.md](docs/setup-attempts.md)
 - **The library:** a second model opened the page behind 435 of the 543 facts and tried to prove them wrong. 68 facts were changed. 108 were read by one model only: 94 that were added while checking, and 14 that the second model did not open. None of them decides an answer.
 - **A last sample** of 19 statements from all ten guides against that evening's pages: 12 true, 7 incomplete, 0 wrong. The seven gaps are closed. The biggest: from February 1, 2027 external AI agents must use Google's own servers for Gmail.
-- **16 real runs with a free Gemini key**, on ten apps without a guide here: 2 to 6.5 out of 10, after 96 to 227 seconds. 6 of the 16 were wrong for one group of users, and 4 more left an answer open that the provider's pages give. One of these ended without a guide. Four apps, drawn by chance, got 5, 3.5, 3 and 3. Before that, 22 guides that the agent made from files got 4 to 8.5 out of 10. Who graded, and how: [docs/trials.md](docs/trials.md)
+- **17 real runs with a free Gemini key**, on eleven apps without a guide here: 2 to 6.5 out of 10, after 96 to 227 seconds. 6 of the 17 were wrong for one group of users, and 5 more left an answer open that the provider's pages give. One of these ended without a guide. Five apps, drawn by chance, got 5, 3.5, 3, 3 and 4. Before that, 22 guides that the agent made from files got 4 to 8.5 out of 10. Who graded, and how: [docs/trials.md](docs/trials.md)
 - **Corrected:** 14 pieces of advice that are still around and no longer true, and 24 mistakes of our own. [docs/corrections.md](docs/corrections.md)
 - **Open:** 34 questions about the ten providers. Each guide lists its own, with an email that asks them. And no person has read the facts yet.
 

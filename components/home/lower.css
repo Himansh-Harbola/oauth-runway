@@ -95,8 +95,10 @@
 .wall .top { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; max-width: 1240px; margin: 0 auto; padding-inline: max(20px, 4vw); }
 .wall .top > :is(h2, p) { grid-column: 1; }
 .wall .top .btn { grid-area: 1 / 2 / 3; align-self: end; }
-.hall { overflow: clip; perspective: 1150px; perspective-origin: 42% 30%; mask: linear-gradient(90deg, transparent, #000 9% 92%, transparent); padding-block: 74px 96px; }
-.face { position: relative; display: grid; gap: 24px; transform: rotateX(9deg) rotateY(-27deg) rotateZ(1.2deg); transform-style: preserve-3d; }
+/* The near end is tall and its shadow long. The hall gives both room and takes the room back outside, so nothing is cut off flat. */
+.hall { overflow: clip; perspective: 1150px; perspective-origin: 42% 30%; mask: linear-gradient(90deg, transparent, #000 9% 92%, transparent); padding-block: 250px 330px; margin-block: -160px -234px; pointer-events: none; }
+.wall .top { position: relative; z-index: 1; }
+.face { position: relative; display: grid; gap: 24px; pointer-events: auto; transform: rotateX(9deg) rotateY(-27deg) rotateZ(1.2deg); transform-style: preserve-3d; }
 .face::before { content: ''; position: absolute; inset: -34px -60vw -40px -80vw; border-radius: 18px; background: radial-gradient(60vw 260px at 74% 0, color-mix(in oklab, var(--accent) 46%, transparent), transparent), linear-gradient(var(--asphalt-up), var(--asphalt)); box-shadow: inset 0 2px 0 #ffffff40, 2px 5px 0 color-mix(in oklab, var(--asphalt) 80%, #000), 5px 13px 0 color-mix(in oklab, var(--asphalt) 62%, #000), 0 70px 60px -30px #0007; }
 .belt { position: relative; display: flex; width: max-content; margin-left: -70vw; }
 .belt ul { display: flex; gap: 20px; padding-right: 20px; }
@@ -215,7 +217,9 @@
   .proof { display: none; }
   .proofs dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .board > .keys, .under { margin-inline: 8px; }
-  .hall { perspective: 760px; padding-block: 46px 60px; }
+  .hall { perspective: 760px; padding-block: 200px 270px; margin-block: -122px -210px; }
+  /* The plus and the equals sign stand to the left of their boxes, also at the start of a line. */
+  .sum { padding-left: 24px; }
   .plate { height: 74px; font-size: 20px; }
 }
 @media (max-width: 620px) {
@@ -232,7 +236,7 @@
 }
 /* Without motion the wall stands still, straight, and shows every sign once */
 @media (prefers-reduced-motion: reduce) {
-  .hall { mask: none; perspective: none; padding-block: 28px 30px; }
+  .hall { mask: none; perspective: none; padding-block: 28px 30px; margin-block: 0; }
   .face { transform: none; gap: 14px; max-width: 1240px; margin-inline: auto; padding-inline: max(20px, 4vw); }
   .face::before, .belt ul + ul { display: none; }
   .belt { width: auto; margin: 0; }

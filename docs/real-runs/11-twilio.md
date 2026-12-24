@@ -1,6 +1,6 @@
 # Twilio: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 11 of 16, started at 23:59 in India on 23 December 2026. 153 seconds, 118 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5.5 out of 10**. Biggest fault: It never says what an app of Twilio Connect cannot do, or how to call Twilio once a customer has agreed. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 11 of 17, started at 23:59 in India on 23 December 2026. 153 seconds, 118 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5.5 out of 10**. Biggest fault: It never says what an app of Twilio Connect cannot do, or how to call Twilio once a customer has agreed. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 4 statements were thrown out because the page did not say them.
 

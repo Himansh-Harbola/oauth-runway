@@ -8,7 +8,8 @@ const UNIT_WORDS: Partial<Record<string, RegExp>> = {
   minute: word('min(?:ute)?s?'), hour: word('hours?|hrs?'), day: word('days?'), business_day: word('(?:business|working) days?|weekdays'), week: word('weeks?'),
   month: word('months?'), year: word('years?|annual(?:ly)?|yearly'),
 }
-const REVIEW_WORDS = /review|approv|verif|assess|certif|respond|response|process/
+/** "A turnaround time of 1 to 3 weeks for new app submissions" speaks of a review without the word. */
+const REVIEW_WORDS = /review|approv|verif|assess|certif|respond|response|process|turn-?around|submission|submitt|vett|audit/
 const NEGATIVE = /\b(no|not|never|without|cannot|free|nor|none|neither|instead of|\w+n't)\b/
 
 export type CheckInput = Pick<RawClaim, 'question' | 'statement' | 'quote' | 'quantity' | 'polarity'> & { pageDate?: string | null }

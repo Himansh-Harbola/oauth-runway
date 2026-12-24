@@ -533,7 +533,7 @@
      "open": false,
      "none": false,
      "grade": 4,
-     "fault": "The same. The steps for first customers leave out the review"
+     "fault": "Its steps for first customers leave out the review that Asana wants before anyone outside your organization connects"
     },
     {
      "app": "Pipedrive",
@@ -702,13 +702,25 @@
      "none": false,
      "grade": 3,
      "fault": "It calls the developer account self-serve. Ticketmaster has to approve it first, and turns away personal email addresses and hobby projects"
+    },
+    {
+     "app": "Zendesk",
+     "at": "12:32",
+     "file": "real-runs/17-zendesk.md",
+     "seconds": 131,
+     "kept": 86,
+     "wrong": false,
+     "open": true,
+     "none": false,
+     "grade": 4,
+     "fault": "It never says that customers can connect only after Zendesk, on request, turns your OAuth client into a global one"
     }
    ],
-   "apps": 10,
+   "apps": 11,
    "from": 96,
    "to": 227,
    "wrong": 6,
-   "open": 4,
+   "open": 5,
    "none": 1
   },
   "graded": {
@@ -875,7 +887,7 @@
      "right": 2,
      "mostly": 1,
      "wrong": 0,
-     "fault": "Its list of choices that cannot be undone held rules of Meta's store for VR headsets, as if they were about Threads (changed since, see below)"
+     "fault": "Its list of choices that cannot be undone held rules of Meta's store for VR headsets, as if they were about Threads (changed since)"
     },
     {
      "app": "Webflow",
@@ -897,7 +909,7 @@
      "right": 0,
      "mostly": 3,
      "wrong": 0,
-     "fault": "It warned at the top that new requests are not taken, but its steps still went through that request (changed since, see below)"
+     "fault": "It warned at the top that new requests are not taken, but its steps still went through that request (changed since)"
     }
    ],
    "from": 123,

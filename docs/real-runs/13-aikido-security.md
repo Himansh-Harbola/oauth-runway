@@ -1,6 +1,6 @@
 # Aikido Security: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 13 of 16, started at 00:31 in India on 24 December 2026. 174 seconds, 88 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3.5 out of 10**. Biggest fault: It says it found no page on how customers connect, while its own source says that Aikido must verify the app first. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 13 of 17, started at 00:31 in India on 24 December 2026. 174 seconds, 88 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3.5 out of 10**. Biggest fault: It says it found no page on how customers connect, while its own source says that Aikido must verify the app first. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 8 statements were thrown out because the page did not say them.
 

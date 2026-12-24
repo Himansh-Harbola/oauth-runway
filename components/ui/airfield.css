@@ -4,7 +4,7 @@
 .field3d[data-on] canvas { opacity: 1; }
 .field3d[data-held], .field3d[data-held] :is(canvas, .pins li > *) { cursor: grabbing; }
 .pins { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.pins li { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; will-change: transform; }
+.pins li { position: absolute; z-index: var(--near, auto); left: 0; top: 0; width: 0; height: 0; opacity: 0; will-change: transform; }
 .pins li > * { position: absolute; bottom: 0; left: -18px; display: grid; width: max-content; max-width: 290px; padding: 8px 13px 5px; border-radius: 12px 12px 12px 3px; background: #ffffffee; color: #0e1926; box-shadow: 0 1px 0 #fff inset, 0 10px 26px -10px #00102ecc; text-decoration: none; line-height: 1.2; pointer-events: auto; transform-origin: 0 100%; transition: scale .25s var(--ease), background .2s; }
 .pins li::before { content: ''; position: absolute; left: -1px; top: -2px; width: 2px; height: var(--pole, 0); background: #ffffffd9; }
 .pins li[data-side='left'] > * { left: auto; right: -18px; border-radius: 12px 12px 3px 12px; transform-origin: 100% 100%; }
@@ -18,7 +18,7 @@
 .pins li[data-now='on'] > * { background: #d9f7e7; } .pins li[data-now='on'] .now { color: #0a6a42; }
 .pins li:is([data-now='wait'], [data-now='undated'], [data-now='some']) .now { color: #875300; } .pins li[data-now='work'] .now { color: #1d4ab0; } .pins li[data-now='closed'] .now { color: #a5281a; }
 .pins .more { width: 0; min-width: 100%; max-height: 0; overflow: hidden; color: #4d5e76; font-size: 14px; line-height: 1.35; transition: max-height .3s var(--ease), margin .3s; }
-.pins li:is(:hover, :focus-within, [data-hot]) { z-index: 3; }
+.pins li:is(:hover, :focus-within, [data-hot]) { z-index: 4; }
 .pins li:is(:hover, :focus-within, [data-hot]) > * { background: #fff; scale: 1.05; }
 .pins li:hover .more, .pins li:focus-within .more { max-height: 90px; margin-top: 3px; }
 .pins li[data-state='stop'] b { color: #b32a19; }
@@ -59,6 +59,8 @@
 .moment output { display: block; padding-top: 3px; font-size: 16px; line-height: 1.25; }
 .moment output b { font-weight: 800; }
 .moment output span { display: block; color: var(--ink-soft); font-size: 14.5px; }
+/* No room for five words: "1 month" would touch "3 months". */
+@media (max-width: 480px) { .moment .axis i:nth-child(4) { visibility: hidden; } }
 @media (max-width: 1080px) { .wires { display: none; } }
 @media (max-width: 700px) { .pins, .turnme { display: none; } .turnback { right: 14px; bottom: 6px; } }
 @media (prefers-reduced-motion: reduce) { .turnme { display: none; } }

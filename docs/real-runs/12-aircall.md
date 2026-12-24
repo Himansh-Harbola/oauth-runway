@@ -1,6 +1,6 @@
 # Aircall: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 12 of 16, started at 00:22 in India on 24 December 2026. 212 seconds, 125 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5 out of 10**. Biggest fault: It has you wait for the OAuth keys right after the partner approval. Aircall gives them only after it approves your integration plan, which the guide puts at the very end. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 12 of 17, started at 00:22 in India on 24 December 2026. 212 seconds, 125 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5 out of 10**. Biggest fault: It has you wait for the OAuth keys right after the partner approval. Aircall gives them only after it approves your integration plan, which the guide puts at the very end. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 18 statements were thrown out because the page did not say them.
 

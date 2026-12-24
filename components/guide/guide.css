@@ -21,7 +21,7 @@
 @media screen { .g-verdict { text-shadow: 0 0 2px var(--asphalt), 0 1px 5px var(--asphalt), 0 0 14px var(--asphalt); } }
 .g-note { max-width: 72ch; margin-bottom: 14px; padding: 11px 16px 9px; border-radius: 11px; background: color-mix(in srgb, var(--ink) 9%, transparent); font-size: 15.5px; line-height: 1.45; }
 .g-verdict + .g-note { margin: 18px 0 0; }
-.g-hand { grid-column: 2; grid-row: 1 / span 2; padding: 14px 14px 8px; border-radius: 24px; background: color-mix(in srgb, var(--asphalt) 62%, transparent); box-shadow: inset 0 0 0 1px #ffffff24; }
+.g-hand { grid-column: 2; grid-row: 1 / span 2; padding: 14px 14px 8px; border-radius: 24px; background: color-mix(in srgb, var(--asphalt) 94%, transparent); box-shadow: inset 0 0 0 1px #ffffff24; }
 .g-hand .btn.main { width: 100%; min-height: 58px; border-radius: 14px; font-size: 17.5px; }
 /* Keys you can press: light from the top left, an edge you see, and they go down. */
 .g-hand .btn.main, .g-finish .btn { --rim: color-mix(in oklab, var(--sign) 58%, #3a1c00); box-shadow: inset 0 1.5px #fff7d9a6, 1px 2px 0 var(--rim), 2px 4px 0 var(--rim), 3px 6px 0 var(--rim), 6px 16px 22px -8px #0008; transition: translate .12s, box-shadow .12s, background .2s; }
@@ -483,6 +483,7 @@ label.g-node:hover .g-check, label.g-node[data-done] .g-check { display: block; 
   .g-cite svg, .g-cite > span:not(.g-print) { display: none; }
   .g-head { display: block; padding: 0; } .g-head > * + * { margin-top: 10pt; }
   .g-lanes, .g-tile, .g-box, .g-sheet, .g-step details[open], .g-email { box-shadow: none; border: 1px solid #aaa; }
+  .g-tile { padding: 8pt 9pt; }
   .g-lanes { padding: 8pt; } .g-lanes li a { min-height: 0; padding-block: 5pt; } .g-track > .strip { opacity: 1; }
   .g-part { padding-top: 22pt; }
   .g-tiles { columns: 2; }

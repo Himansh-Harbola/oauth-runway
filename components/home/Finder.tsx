@@ -10,18 +10,20 @@ import { Legend, Panel, rowsOf } from './Panel.tsx'
 
 type Found = Answer & { names?: { name: string; logo: string; ready: boolean }[] }
 const clock = (iso: string) => new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(iso))
+/** Half a name, such as "goo", while apps that begin with it stand below. Nobody wants a live investigation of that by pressing Enter. */
+const half = (a: Found | null) => a?.kind === 'unknown' && !a.site && !!a.names?.length
 const ask = (q: string, signal?: AbortSignal) => fetch(`/api/lookup?q=${encodeURIComponent(q.slice(0, 400))}`, { signal }).then(r => r.json()) as Promise<Found>
 
 /** One box for a name or a website. The answer appears while you type; Enter does what the yellow button says. */
 export function Finder({ start = null, tries = [] }: { start?: Answer | null; tries?: { name: string; logo: string | null }[] }) {
-  const router = useRouter(), panel = useRef<HTMLDivElement>(null), box = useRef<HTMLInputElement>(null), [flat, setFlat] = useState(false), [point, setPoint] = useState<number | null>(null), [hot, setHot] = useState<number | null>(null)
+  const router = useRouter(), panel = useRef<HTMLDivElement>(null), fits = useRef<HTMLDivElement>(null), box = useRef<HTMLInputElement>(null), [flat, setFlat] = useState(false), [point, setPoint] = useState<number | null>(null), [hot, setHot] = useState<number | null>(null)
   const [text, setText] = useState(''), [found, setFound] = useState<{ q: string; answer: Found } | null>(null)
   const [busy, setBusy] = useState(false), [problem, setProblem] = useState<string | null>(null)
   const q = text.trim(), answer = found?.q === q ? found.answer : null
   // While the next answer is on its way the last one stays, so nothing jumps.
-  const shown = q ? answer ?? found?.answer ?? start : start
-  // While you type, the examples give way to the apps whose names fit.
-  const names = q ? found?.answer.names ?? [] : [], chips = names.length ? names : tries.map(t => ({ ...t, ready: false }))
+  const last = q ? answer ?? found?.answer ?? null : null, shown = last && half(last) ? { ...last, text: `Did you mean one of the apps above? If not, an agent can investigate ${last.app} from its own pages.` } : last ?? start
+  // While you type, the examples give way to the apps whose names fit. When you press an example, all of them stay.
+  const own = tries.some(t => t.name.toLowerCase() === q.toLowerCase()), names = q && !own ? found?.answer.names ?? [] : [], chips = names.length ? names : tries.map(t => ({ ...t, ready: false }))
   // The rows of the answer and the runways of the picture are one list, so they can never tell two stories.
   const lines = shown?.guide?.lines ?? shown?.known, lanes = useMemo(() => rowsOf(lines ?? []), [lines])
 
@@ -55,6 +57,7 @@ export function Finder({ start = null, tries = [] }: { start?: Answer | null; tr
     if (!now) return setProblem('We could not reach our own server. Check your connection and try again.')
     setFound({ q, answer: now })
     if (now.guide) router.push(now.guide.href)
+    else if (half(now)) setTimeout(() => fits.current?.querySelector('button')?.focus())
     else if (now.kind !== 'suggest' && now.run) investigate(now.run.query)
     else setTimeout(() => panel.current?.querySelector('button')?.focus())
   }
@@ -65,10 +68,10 @@ export function Finder({ start = null, tries = [] }: { start?: Answer | null; tr
         <Icon name="search" size={24} line={2.2} />
         <input ref={box} value={text} onChange={e => { setText(e.target.value); setProblem(null) }} name="app" type="text" aria-label="App name or website" placeholder="App name or website" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="go" />
         <kbd aria-hidden="true">/</kbd>
-        <button className="btn main" disabled={busy}>{busy ? 'Starting' : answer?.guide ? 'Open guide' : answer?.run && answer.kind !== 'suggest' ? 'Investigate' : 'Look up'}</button>
+        <button className="btn main" disabled={busy}>{busy ? 'Starting' : answer?.guide ? 'Open guide' : answer?.run && answer.kind !== 'suggest' && !half(answer) ? 'Investigate' : 'Look up'}</button>
       </form>
       {chips.length > 0 && (
-        <div className="tries" role="group" aria-label={names.length ? 'Apps with this name' : 'Examples'}>
+        <div ref={fits} className="tries" role="group" aria-label={names.length ? 'Apps with this name' : 'Examples'}>
           {chips.map(t => <button key={t.name} type="button" aria-pressed={q.toLowerCase() === t.name.toLowerCase()} onClick={() => { setText(t.name); setProblem(null) }}><Logo slug={t.logo} name={t.name} side={26} />{t.name}{t.ready && <i title="A guide is ready" />}</button>)}
         </div>
       )}

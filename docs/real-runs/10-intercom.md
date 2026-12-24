@@ -1,6 +1,6 @@
 # Intercom: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 10 of 16, started at 23:44 in India on 23 December 2026. 116 seconds, 100 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5 out of 10**. Biggest fault: For everyone it asks for the optional listing in Intercom's store and about 3 weeks. An approved app that is not listed already serves every customer, and it counted one review twice. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 10 of 17, started at 23:44 in India on 23 December 2026. 116 seconds, 100 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5 out of 10**. Biggest fault: For everyone it asks for the optional listing in Intercom's store and about 3 weeks. An approved app that is not listed already serves every customer, and it counted one review twice. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 6 statements were thrown out because the page did not say them.
 

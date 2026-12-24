@@ -5,7 +5,7 @@ What this site does not know, cannot do, or has not proved.
 ## What nobody has done yet
 
 - **The library was not written through a model API.** Claude agents answered the product's own prompts from files. The answers are saved in `recordings/library/`. Most of the trials used smaller Claude models in the same way.
-- **Real runs are new and few.** All of them ran in one night, 23 to 24 December 2026, with a free Gemini key. [trials.md](trials.md) lists every one, with its grade and what the agent wrote. They show what goes wrong. They are too few to say how often. Nobody has tried a paid Gemini key or a Claude key.
+- **Real runs are new and few.** All of them ran within one day, 23 to 24 December 2026, with a free Gemini key. [trials.md](trials.md) lists every one, with its grade and what the agent wrote. They show what goes wrong. They are too few to say how often. Nobody has tried a paid Gemini key or a Claude key.
 - **The library is not a sample of what a live run gives.** Its facts were collected over hours by two large models and challenged. A live run has four and a half minutes at most and uses smaller models. [trials.md](trials.md) has the grades for unprepared apps.
 - **No person has read the facts.** Until someone does and enters a date, every guide says so. Some facts have been read by one model only. [corrections.md](corrections.md) names them.
 - **Nothing was tested past a consent screen.** No token, no administrator's approval, no publishing, no review. [setup-attempts.md](setup-attempts.md) has the list.
@@ -40,7 +40,7 @@ The same kinds of faults came up again and again in [the real runs](trials.md#th
 
 - **What a kind of app cannot do.** Many providers have several kinds of apps. The guide names the right kind and often leaves out its limits.
 - **Whether the account itself needs an approval.** Some providers approve every developer account and say so only on the sign-up form. The agent reads documentation and does not open that form.
-- **Which comes first, the approval or the keys.** Some providers give out keys only after a review, and the guide can put them earlier. The question for small models now asks for this order. No new run has tested it.
+- **Which comes first, the approval or the keys.** Some providers give out keys only after a review, and the guide can put them earlier. The question for small models now asks for this order. Run 16 had this change, but the agent never found the approval that Ticketmaster asks for, so the order is still unproven.
 - **Two ways to sign in.** Some providers have a second way for the developer's own account, such as client credentials. Its steps can end up in the list for customers.
 - **Which plan includes the API.** Prices stand in tables, and the agent sees a table as plain text. It can miss that the free plan has no API.
 - **Facts about other products.** When a provider makes many things, facts about them fill the list. "A review takes 2 to 4 minutes" was about a tool that reviews code.

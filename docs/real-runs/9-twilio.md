@@ -1,6 +1,6 @@
 # Twilio: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 9 of 16, started at 23:01 in India on 23 December 2026. 195 seconds, 122 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: It never found Twilio Connect, the way in for customers, and led them through an app that works only in the developer's own account. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 9 of 17, started at 23:01 in India on 23 December 2026. 195 seconds, 122 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: It never found Twilio Connect, the way in for customers, and led them through an app that works only in the developer's own account. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 2 statements were thrown out because the page did not say them.
 
