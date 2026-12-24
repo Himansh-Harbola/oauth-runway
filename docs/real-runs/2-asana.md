@@ -1,6 +1,6 @@
 # Asana: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 2 of 15, started at 20:49 in India on 23 December 2026. 157 seconds, 84 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-3.6-flash. This is what the agent wrote, faults included. It got **4 out of 10**. Biggest fault: The same. The steps for first customers leave out the review. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 2 of 16, started at 20:49 in India on 23 December 2026. 157 seconds, 84 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-3.6-flash. This is what the agent wrote, faults included. It got **4 out of 10**. Biggest fault: The same. The steps for first customers leave out the review. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 7 statements were thrown out because the page did not say them.
 

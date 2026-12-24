@@ -1,6 +1,6 @@
 # Pipedrive: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 3 of 15, started at 20:53 in India on 23 December 2026. 121 seconds, 88 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-helium. This is what the agent wrote, faults included. It got **4.5 out of 10**. Biggest fault: It never opened the page that says any company can install a private app from a link, and it took the waiting time from a forum post. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 3 of 16, started at 20:53 in India on 23 December 2026. 121 seconds, 88 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-helium. This is what the agent wrote, faults included. It got **4.5 out of 10**. Biggest fault: It never opened the page that says any company can install a private app from a link, and it took the waiting time from a forum post. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 4 statements were thrown out because the page did not say them.
 

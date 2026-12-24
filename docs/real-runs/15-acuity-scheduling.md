@@ -1,6 +1,6 @@
 # Acuity Scheduling: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 15 of 15, started at 00:55 in India on 24 December 2026. 133 seconds, 44 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: All three answers stayed open, and step 3 names the callback address of another integration platform. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 15 of 16, started at 00:55 in India on 24 December 2026. 133 seconds, 44 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: All three answers stayed open, and step 3 names the callback address of another integration platform. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 2 statements were thrown out because the page did not say them.
 

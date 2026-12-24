@@ -74,7 +74,7 @@ export function guideMarkdown(view: GuideView, title: string, origin: string, on
       nested('What the limits are', r.limits.map(line)),
       nested('What it costs', view.costs.filter(c => reaches(c.who, r.who) && (!c.variant || !r.variant || c.variant === r.variant) && !r.gates.some(g => g.proof.includes(c.proof[0]))).map(line)),
       ...r.gates.map(g => nested(upper(g.words), known(g.proof).map(p => md(p.statement) + cite([p.id])))),
-      r.stopped ? '' : tried.length ? nested('What we tried ourselves', [...tried.map(line), ...view.notTried.map(md)]) : `- **What we tried ourselves:** nothing. We did not create an app with ${md(name)}. This guide rests on the pages it cites.`,
+      r.stopped ? '' : tried.length ? nested('What we tried ourselves', [...tried.map(line), ...view.notTried.map(md)]) : `- **What we tried ourselves:** nothing. We did not create an app with ${md(name)}. This guide rests on the pages it cites.${view.assumed ? ` We found no OAuth app on them. ${md(view.assumed)}` : ''}`,
       nested('Start early', early.map(line)),
       nested('What stops or restarts the clock', clock.map(line)),
       r.because.length ? `- **The answer rests on:**${cite(r.because)}` : '',

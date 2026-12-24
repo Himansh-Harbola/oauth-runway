@@ -13,8 +13,32 @@ const NEGATIVE = /\b(no|not|never|without|cannot|free|nor|none|neither|instead o
 
 export type CheckInput = Pick<RawClaim, 'question' | 'statement' | 'quote' | 'quantity' | 'polarity'> & { pageDate?: string | null }
 
-/** Where the quote sits on the page: exact after normalising, then ignoring spacing and punctuation. */
+const ITEM = /^\s*(?:[-*•]|\d{1,2}[.)])\s+/
+/** A list of rules says "You shall not:" once, at its top. A line of the list means the opposite without it. */
+export function listHeading(quote: string, pageText: string): string | null {
+  const wanted = comparable(quote.replace(ITEM, '')).slice(0, 60), lines = pageText.split('\n')
+  let at = wanted.length < 8 ? -1 : lines.findIndex(l => ITEM.test(l) && comparable(l).includes(wanted))
+  if (at < 0) return null
+  while (at >= 0 && (ITEM.test(lines[at]) || /^\s{2,}\S|^\s*$/.test(lines[at]))) at--
+  const heading = at < 0 ? '' : comparable(lines[at]).split(/(?<=[.!?])\s+/).at(-1)!
+  return /:\W*$/.test(heading) && heading.length <= 160 ? heading : null
+}
+
+/** "You shall not: Sell the API." joins the top of a list with one of its lines, and other lines stand between the two. The line is the quote. */
+export function withoutHeading(quote: string, pageText: string): string {
+  const cut = quote.search(/:\**(?:\s|$)/), line = cut < 0 ? '' : quote.slice(cut + 1).replace(/^[\s*_.…[\]()-]+/, '')
+  if (line.length < 8 || findQuote(quote, pageText)) return quote
+  const top = comparable(quote.slice(0, cut + 1)), heading = listHeading(line, pageText)
+  return heading && (top.endsWith(heading) || heading.endsWith(top)) ? line : quote
+}
+
+/** Where the quote sits on the page, below the heading of its list. */
 export function findQuote(quote: string, pageText: string): { near: string } | null {
+  const found = spotOf(quote, pageText), heading = found && listHeading(quote, pageText)
+  return found && heading ? { near: `${heading}\n- ${found.near}` } : found
+}
+/** Exact after normalising, then ignoring spacing and punctuation. */
+function spotOf(quote: string, pageText: string): { near: string } | null {
   const text = comparable(pageText), wanted = comparable(quote)
   if (wanted.length < 8) return null
   const at = text.indexOf(wanted)
@@ -47,6 +71,6 @@ export function checkClaim(claim: CheckInput, pageText: string): string | null {
     if (unit && !unit.test(quote)) return 'unit_not_in_quote'
   }
   if (claim.question === 'review_time' && (!REVIEW_WORDS.test(found.near) || /\b(tokens?|sessions?)\b/.test(quote))) return 'not_a_review_time'
-  if (claim.polarity === 'denies' && !NEGATIVE.test(quote)) return 'denial_without_sentence'
+  if (claim.polarity === 'denies' && !NEGATIVE.test(quote) && !NEGATIVE.test(listHeading(claim.quote, pageText) ?? '')) return 'denial_without_sentence'
   return null
 }

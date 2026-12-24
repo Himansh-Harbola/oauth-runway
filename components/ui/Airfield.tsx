@@ -42,6 +42,7 @@ export function Airfield({ lanes, logo, step = null, links = [], beside, hot = n
         })}
       </ul>
       <p className="turnme" aria-hidden="true"><Icon name="again" size={16} />Drag to look around. Click a plane to let it go.</p>
+      <button type="button" className="turnback" onClick={() => field.current?.front()}><Icon name="again" size={16} />Back to the front</button>
     </div>
   )
 }

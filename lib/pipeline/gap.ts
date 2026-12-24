@@ -5,7 +5,7 @@ import { comparable } from '../normalize.ts'
 import { gapPrompt } from '../prompts.ts'
 import { repair } from '../repair.ts'
 import { GAP_ORDER, GapPlan, type Claim, type Guide, type Question } from '../schema.ts'
-import { promise, sentencesFor } from '../words.ts'
+import { comesClose, promise, sentencesFor } from '../words.ts'
 import { ask, canThink, search, type ReadPage, type Run } from './context.ts'
 import { rank, type Candidate } from './discover.ts'
 import { samePage } from '../pages.ts'
@@ -86,5 +86,5 @@ export function whatIsLeft(claims: Claim[], pages: ReadPage[]): Guide['openQuest
   const shut = has(claims, 'pre_review_access', c => c.access !== null && c.access !== 'before_review' && c.audience !== 'me')
   // Money and rules for AI decide nothing about the route, but a reader has to know that we found nothing on them.
   const silent = (['cost', 'ai_rules'] as const).filter(q => !claims.some(c => c.question === q))
-  return [...openQuestions(claims).filter(q => !(q === 'limits_before_review' && shut)), ...silent].map(question => ({ question, seenOn: useful.flatMap(p => sentencesFor(question, p.text, 6).filter(s => !isUsed(s) && (question !== 'pre_review_access' || AN_APP.test(s))).slice(0, 1).map(sentence => ({ url: p.finalUrl, sentence }))).slice(0, 2) }))
+  return [...openQuestions(claims).filter(q => !(q === 'limits_before_review' && shut)), ...silent].map(question => ({ question, seenOn: useful.flatMap(p => sentencesFor(question, p.text, 6).filter(s => !isUsed(s) && comesClose(question, s) && (question !== 'pre_review_access' || AN_APP.test(s))).slice(0, 1).map(sentence => ({ url: p.finalUrl, sentence }))).slice(0, 2) }))
 }

@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto'
-import { checkClaim, findQuote } from '../check.ts'
+import { checkClaim, findQuote, listHeading, withoutHeading } from '../check.ts'
 import { comparable } from '../normalize.ts'
 import { kindOf, siteOf, sourceOf, type OfficialSites } from '../official.ts'
 import { leftAloneSince } from '../pages.ts'
 import { extractPrompt, judgePrompt, markedPrompt } from '../prompts.ts'
 import { repair, repairList } from '../repair.ts'
 import { Extraction, JUDGED, RawClaim, Verdicts, type Claim, type Guide, type Question } from '../schema.ts'
-import { AT_HOME, conditions, saysNotNeeded, sentencesFor, worthShowing } from '../words.ts'
+import { BANS, AT_HOME, conditions, LIABILITY, saysNotNeeded, sentencesFor, worthShowing } from '../words.ts'
 import type { LlmFailure } from '../llm.ts'
 import { ask, askWhy, canThink, type ReadPage, type Run } from './context.ts'
 
@@ -108,11 +108,21 @@ export const goesElsewhere = (raw: Pick<RawClaim, 'quote' | 'statement'>, sites:
   return /callback|redirect|oauth|auth/i.test(pathname) && !MADE_UP.test(hostname)
 })
 
+/** A cap on damages is no price, and "please complete the reCAPTCHA" is the text of a form. Both stood in a real guide as things to know. */
+export const beside = (raw: Pick<RawClaim, 'question' | 'quote'>) => ((raw.question === 'cost' || raw.question === 'common_errors') && LIABILITY.test(raw.quote)) || /\b(?:complete|solve|pass) (?:the|this|a) (?:re)?captcha\b/i.test(raw.quote)
+
+/** A line of a list keeps to its own words, and below "You shall not:" it is a rule that holds, not the denial of one. */
+function fromList(raw: RawClaim, page: ReadPage | undefined): RawClaim {
+  if (!page) return raw
+  const quote = withoutHeading(raw.quote, page.text), top = raw.polarity === 'denies' ? listHeading(quote, page.text) : null
+  return { ...raw, quote, ...(top && BANS.test(top) && { polarity: 'asserts' as const }) }
+}
+
 /** Keeps what the pages really say. A quote found on another page of the batch moves there. `had`: facts from an earlier reading of the same pages. */
 export function check(run: Run, raws: RawClaim[], pages: ReadPage[], had: Claim[] = []): Facts {
   const claims: Claim[] = [], rejected: Rejected[] = [], count = new Map<string, number>(), seen = new Set(had.map(c => `${c.question}|${comparable(c.quote)}`))
   for (const c of had) { const [page, n] = c.id.split('.'); count.set(page, Math.max(count.get(page) ?? 0, Number(n))) }
-  for (const raw of raws.filter(r => !aboutRatings(r) && !noRule(r) && !goesElsewhere(r, run.subject.sites)).map(r => outside(verifiedFirst(entering(triggers(filed(reaching(figured(labelled(r)))))))))) {
+  for (const raw of raws.map(r => fromList(r, pages.find(p => p.id === r.pageId))).filter(r => !aboutRatings(r) && !noRule(r) && !beside(r) && !goesElsewhere(r, run.subject.sites)).map(r => outside(verifiedFirst(entering(triggers(filed(reaching(figured(labelled(r)))))))))) {
     const named = pages.find(p => p.id === raw.pageId)
     let reason = named ? checkClaim(raw, named.text) : 'quote_not_on_page', page = named
     if (reason === 'quote_not_on_page') { const other = pages.find(p => p !== named && checkClaim(raw, p.text) === null); if (other) { page = other; reason = null } }

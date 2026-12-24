@@ -1,6 +1,6 @@
 # Pipedrive: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 7 of 15, started at 21:21 in India on 23 December 2026. 146 seconds, 109 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5 out of 10**. Biggest fault: It treats the public listing as the only way to sell to everyone, and has no step for copying the secret. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 7 of 16, started at 21:21 in India on 23 December 2026. 146 seconds, 109 facts, models gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite. This is what the agent wrote, faults included. It got **5 out of 10**. Biggest fault: It treats the public listing as the only way to sell to everyone, and has no step for copying the secret. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 1 statements were thrown out because the page did not say them.
 

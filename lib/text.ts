@@ -26,6 +26,8 @@ export function htmlToText(html: string): string {
   text = upToLast(text, />/g, part => part
     .replace(INLINE, '')
     .replace(/<(br|hr)\b[^>]*>/gi, '\n')
+    // Without its mark a line below "You shall not:" reads as something you may do.
+    .replace(/<li\b[^>]*>\s*(?:<p\b[^>]*>\s*)?/gi, '\n- ')
     .replace(BLOCK_END, '\n')
     .replace(/<(td|th)\b[^>]*>/gi, ' | ')
     .replace(/<[^>]+>/g, ' '))

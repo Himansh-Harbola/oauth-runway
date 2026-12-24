@@ -8,7 +8,7 @@ import { makerOf, ofOtherProducts } from './products.ts'
 import { pageName, quoteLink, readable } from './quote.ts'
 import { ANY_COMPANY, CLOSED, capWords, doorOf, firm, gateWords, kindsOfWork, leftAlone, liftWords, limitWords, loosely, PERSONAL, personalOnly, REGISTERED, stageWords, waitWords, workWords } from './levels.ts'
 import { AUDIENCE_WORDS, AUDIENCES, LEVEL_WORDS, QUESTIONS, STEP_OWNER, STEP_REASON, WORK_MINUTES, WORK_WORDS, type Audience, type Claim, type DraftRoute, type Gate, type Guide, type Level, type Observation, type Owner, type Question, type StepKind, type WorkItem } from './schema.ts'
-import { reachesUnlisted, worthShowing } from './words.ts'
+import { comesClose, reachesUnlisted, SALE, worthShowing } from './words.ts'
 
 /**
  * One guide record in, everything a reader sees out. The page, the Markdown copy, the hand-off prompt and the home board
@@ -58,6 +58,7 @@ export type GuideView = {
   unread: { url: string; title: string; reason: string }[]
   /** Library guides: open points in our own words, and advice still found online that is no longer true. */
   unconfirmed: Line[]; outdated: { old: string; now: string; proof: string[] }[]
+  /** No page that we read shows an OAuth app. Why the steps assume one all the same. */ assumed: string | null
   tried: For<Line>[]; notTried: string[]
   shortcuts: Shortcut[]; consoleGuide: string | null; /** Where the app is made. */ madeAt: { url: string; words: string } | null
   setup: { authorizeUrl: string | null; scopes: string }
@@ -73,7 +74,8 @@ const KIND: Record<Claim['sourceKind'], Proof['kind']> = { official: 'says', off
 function claimProof(c: Claim, name: string): Proof {
   const kind = KIND[c.sourceKind], host = new URL(c.url).hostname.replace(/^www\./, '')
   const label = c.sourceKind === 'official_unconfirmed' ? `On ${host}` : kind === 'says' ? `${name} says` : kind === 'blog' ? `${name}'s blog` : kind === 'composio' ? 'Composio says' : c.speaker === 'staff' ? `${name} staff, forum` : c.sourceKind === 'official_forum' ? `On ${name}'s forum` : 'Reported by others'
-  const notes = [c.via === 'search_copy' ? 'Read from a search service\'s copy of the page.' : null, c.support === 'not_checked' ? 'Relevance not checked by a second model.' : null, c.sourceKind === 'official_unconfirmed' ? 'We could not confirm that this site belongs to the provider.' : null, leftAlone(c) ? `The copyright line on this page ends in ${c.sourceDate!.slice(0, 4)}, so it may be out of date.` : null, kind === 'blog' && c.sourceDate ? `Posted ${day(c.sourceDate)}.` : null]
+  const under = /^([^\n]{3,160}:)\W*\n- /.exec(c.context)?.[1]
+  const notes = [under ? `Stands in a list under "${upper(under)}".` : null, c.via === 'search_copy' ? 'Read from a search service\'s copy of the page.' : null, c.support === 'not_checked' ? 'Relevance not checked by a second model.' : null, c.sourceKind === 'official_unconfirmed' ? 'We could not confirm that this site belongs to the provider.' : null, leftAlone(c) ? `The copyright line on this page ends in ${c.sourceDate!.slice(0, 4)}, so it may be out of date.` : null, kind === 'blog' && c.sourceDate ? `Posted ${day(c.sourceDate)}.` : null]
   return { id: c.id, label, kind, statement: c.support === 'not_checked' ? readable(finished(c)) : finished(c), quote: readable(c.quote), page: pageName(c.pageTitle, c.url), host, link: quoteLink(c.url, c.quote), read: day(c.fetchedAt), question: c.question, note: notes.filter(Boolean).join(' ') || null }
 }
 const triedProof = (o: Observation): Proof => ({ id: o.id, label: o.kind === 'attempt' ? 'We tested this' : o.kind === 'probe' ? 'Checked by our software' : 'Seen in the console', kind: o.kind === 'attempt' ? 'tested' : 'seen', statement: o.statement, quote: o.detail, page: 'Our setup log', host: '', link: null, read: day(o.observedAt), question: null, note: o.notTested })
@@ -263,6 +265,8 @@ function disagreements(guide: Guide, proofs: Record<string, Proof>): GuideView['
   return [...out.values()]
 }
 
+/** "You may not earn money with the API" can end a plan, so it stands before every other condition. */
+const noSale = (l: Line) => Number(/\b(?:not|never|prohibited|forbidden|cannot)\b/i.test(l.text) && SALE.test(l.text)), saleFirst = (lines: Line[]) => lines.sort((a, b) => noSale(b) - noSale(a))
 const ASKS: Question[] = ['review_steps', 'prerequisites', 'review_trigger', 'redirect_rules', 'eligibility', 'limits_before_review', 'cost', 'renewal']
 /** Every ID the written guide uses, wherever it stands. */
 const citedIn = (value: unknown): string[] => Array.isArray(value) ? value.flatMap(citedIn) : value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => /claimIds$/i.test(k) && Array.isArray(v) ? v as string[] : citedIn(v)) : []
@@ -297,6 +301,13 @@ const ABOUT_APP = /\b(?:apps?|applications?|clients?|integrations?|connectors?|r
 /** "The name can be changed later" is good news. It does not belong under choices that cannot be undone. */
 const CHANGEABLE = /^(?!.*\b(?:not|never|only|cannot|can't|unless|except|once|no longer)\b).*\bcan (?:still |always |both )?be (?:changed|edited|updated|renamed|modified)\b/i
 /** Lines from the terms that cannot be undone and have nothing to do with the app. */
+/** What an OAuth app leaves in a text: its name, its ID and secret, the address that users come back to. */
+const AN_OAUTH_APP = /\boauth(?: ?2(?:\.0)?)? (?:apps?|applications?|clients?|integrations?|credentials|flows?|scopes?|(?:access )?tokens?)\b|\bclient[ _](?:id|key|secret)\b|\b(?:redirect|callback)[ _]ur[il]s?\b|\bauthori[sz]ation code\b/i
+/** Composio's list can name OAuth where no page of the provider shows an OAuth app. The answer then rests on that list, and the guide has to say so. The sign-in inside a kit for phones is no app of the reader's own. */
+function assumedApp(guide: Guide): string | null {
+  if (guide.outcome !== 'own_app' || !guide.draft?.steps?.steps.length || (guide.outcomeBasis !== 'catalog' && guide.outcomeBasis !== 'default') || guide.claims.some(c => c.sourceKind !== 'composio' && !/\bSDK\b/i.test(c.product ?? '') && AN_OAUTH_APP.test(c.quote))) return null
+  return `The steps assume one, because ${guide.outcomeBasis === 'catalog' ? `Composio's list names OAuth for ${guide.app.name}` : 'nothing we read rules it out'}.`
+}
 const LEGAL = /\b(?:arbitrat|class action|indemnif|governing law|jurisdiction|liabilit)\w*/i
 /** "Any three of the following five" says nothing without the five. Where the page wrote them with dashes, its own words finish the sentence. */
 export function finished(c: Pick<Claim, 'statement' | 'quote' | 'context'>): string {
@@ -340,7 +351,7 @@ export function viewOf(stored: Guide): GuideView {
   const others = ofOtherProducts(makerOf(guide.app), guide.claims, citedIn(plan?.routes)), product = new Map(guide.claims.map(c => [c.id, c.product]))
   for (const id of others) if (tellsApart(product.get(id)!, name) && !comparable(proofs[id].statement).toLowerCase().includes(comparable(product.get(id)!).toLowerCase())) proofs[id].about = product.get(id)!
   const complete = (lines: { text: string; claimIds: string[] }[], ids: string[]): Line[] => { const told = new Set(lines.flatMap(l => l.claimIds)); return merged([...lines.map(line), ...known(ids).filter(id => !told.has(id)).map(id => ({ text: `${proofs[id].statement}${others.has(id) ? ` (Written about another product: ${product.get(id)}.)` : ''}`, proof: [id] }))]) }
-  const rules = complete(made?.aiRules ?? [], computed?.alwaysShown.aiRules ?? []), steps = stepViews(guide), told = new Set(steps.flatMap(s => s.also.flatMap(l => l.proof))), left = leftOver(guide)
+  const rules = complete(made?.aiRules ?? [], computed?.alwaysShown.aiRules ?? []), steps = stepViews(guide), assumed = assumedApp(guide), told = new Set(steps.flatMap(s => s.also.flatMap(l => l.proof))), left = leftOver(guide)
   return {
     id: guide.id, name, site: guide.app.site, status: guide.status, ...mark(guide), graded: gradeOf(guide), date: day(guide.quotesMatchedAt ?? guide.createdAt),
     outcome: guide.outcome, outcomeWords: guide.outcome === 'own_app' ? null : OUTCOMES[guide.outcome](name), outcomeProof: known(guide.outcomeClaimIds),
@@ -350,10 +361,10 @@ export function viewOf(stored: Guide): GuideView {
     otherRoutes: (plan?.otherRoutes ?? []).map(line), cannotUndo: complete(made?.cannotUndo ?? [], (computed?.alwaysShown.cannotUndo ?? []).filter(id => !others.has(id))).filter(l => ABOUT_APP.test(l.text) && !LEGAL.test(l.text) && !CHANGEABLE.test(l.text)), costs: costsOf(guide), aiRules: rules.filter(l => AI.test(l.text)), dataRules: rules.filter(l => !AI.test(l.text) && DATA.test(l.text)),
     timing: merged(known(computed?.alwaysShown.timing ?? []).filter(id => !others.has(id)).map(id => ({ text: proofs[id].statement, proof: [id] }))),
     blockers: (made?.blockers ?? []).map(b => ({ symptom: b.symptom, errorText: b.errorText, cause: b.cause, fix: b.fix, cost: b.cost, costWords: costWords(guide, b), proof: b.claimIds })),
-    closing: closingFacts(guide.claims).map(c => ({ text: finished(c), proof: [c.id] })), conflicts: disagreements(guide, proofs), alsoElsewhere: elsewhereWords(left), alsoAsked: merged([...left.ours.filter(c => !told.has(c.id)).map(c => ({ text: finished(c), proof: [c.id] })), ...rules.filter(l => !AI.test(l.text) && !DATA.test(l.text))]),
-    unknown: guide.openQuestions.map(q => ({ question: q.question, words: upper(QUESTIONS[q.question]), seenOn: q.seenOn })),
+    closing: closingFacts(guide.claims).map(c => ({ text: finished(c), proof: [c.id] })), conflicts: disagreements(guide, proofs), alsoElsewhere: elsewhereWords(left), alsoAsked: saleFirst(merged([...left.ours.filter(c => !told.has(c.id)).map(c => ({ text: finished(c), proof: [c.id] })), ...rules.filter(l => !AI.test(l.text) && !DATA.test(l.text))])),
+    unknown: guide.openQuestions.map(q => ({ question: q.question, words: upper(QUESTIONS[q.question]), seenOn: q.seenOn.map(s => ({ ...s, sentence: s.sentence.replace(/^[-*•] /, '') })).filter(s => comesClose(q.question, s.sentence)) })),
     unread: guide.coverage.pages.filter(p => p.via === 'unreadable').map(p => { const title = pageName(p.title, p.url), u = new URL(p.url); return { url: p.url, title: title.toLowerCase() === name.toLowerCase() ? (u.hostname + u.pathname).replace(/\/$/, '') : title, reason: p.reason ?? 'no answer' } }),
-    unconfirmed: (guide.notes?.unconfirmed ?? []).map(line), outdated: (guide.notes?.outdated ?? []).map(n => ({ old: n.old, now: n.now, proof: known(n.claimIds) })),
+    assumed, unconfirmed: [...(assumed ? [{ text: `How to create an OAuth app at ${name}, and whether it offers one at all. We found none on the pages we read. ${assumed} Look for OAuth in the developer portal before you build on them.`, proof: [] }] : []), ...(guide.notes?.unconfirmed ?? []).map(line)], outdated: (guide.notes?.outdated ?? []).map(n => ({ old: n.old, now: n.now, proof: known(n.claimIds) })),
     tried: guide.observations.filter(o => o.kind === 'attempt').map(o => ({ text: o.statement, proof: [o.id], who: o.audience })), notTried: [...new Set(guide.observations.flatMap(o => o.kind === 'attempt' && o.notTested ? [o.notTested] : []))],
     shortcuts: shortcuts(guide), consoleGuide: guide.app.composio?.guideUrl ?? null, madeAt: guide.outcome === 'own_app' && guide.app.console ? { url: guide.app.console.url, words: guide.app.console.url.replace(/^https:\/\/(?:www\.)?/, '') } : null,
     setup: { authorizeUrl: guide.app.oauth.authorizeUrl, scopes: '' }, proofs,

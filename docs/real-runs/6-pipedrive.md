@@ -1,6 +1,6 @@
 # Pipedrive: how long until your users can connect, and what to do first
 
-> **Not a guide to follow: the raw result of a test.** Real run 6 of 15, started at 21:10 in India on 23 December 2026. 213 seconds, 115 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-3.6-flash. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: Flash Lite wrote the steps, because the better models were used up or overloaded. The list for customers began after the app existed. How it was graded: [trials.md](../trials.md)
+> **Not a guide to follow: the raw result of a test.** Real run 6 of 16, started at 21:10 in India on 23 December 2026. 213 seconds, 115 facts, models gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemini-3.6-flash. This is what the agent wrote, faults included. It got **3 out of 10**. Biggest fault: Flash Lite wrote the steps, because the better models were used up or overloaded. The list for customers began after the app existed. How it was graded: [trials.md](../trials.md)
 
 **Generated live.** An agent researched this on 23 December 2026 (UTC). Code matched every quote to its page. Not reviewed by a person. 10 statements were thrown out because the page did not say them.
 

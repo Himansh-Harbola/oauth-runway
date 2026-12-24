@@ -34,7 +34,7 @@ export const SAYS: Partial<Record<Question, RegExp>> = {
 }
 
 export function sentencesIn(text: string): string[] {
-  return text.split('\n').flatMap(line => line.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)).map(s => s.trim()).filter(s => s.length >= 20 && s.length <= 320)
+  return text.split('\n').flatMap(line => line.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)).map(s => s.replace(/^[-*•] /, '').trim()).filter(s => s.length >= 20 && s.length <= 320)
 }
 
 export const sentencesFor = (question: Question, text: string, most = 3): string[] => {
@@ -48,6 +48,10 @@ const NO_SENTENCE = /^\s*#{1,6}\s|^[a-z]|^["'{\[(<|`]|"\s*:|=\s*https?:|\|\s|[{}
 const RULE = /\b(?:must|may not|cannot|can['’]t|don['’]t|do not|not allowed|required?|only|prohibit\w*|forbid\w*)\b/i
 /** For sentences that no model has read. Asked when they are found, and again when they are drawn: a saved page gets the rule of today. */
 export const worthShowing = (question: Question, sentence: string) => !NO_SENTENCE.test(sentence) && (question !== 'ai_rules' || RULE.test(sentence))
+/** "Our liability will not exceed $100" is no price. */
+export const LIABILITY = /\bliab(?:le|ility|ilities)\b|\bdamages\b|\bindemnif/i
+/** For "these sentences come close" under an open question. "Fees and Taxes Information" is the name of a link and says nothing. */
+export const comesClose = (question: Question, sentence: string) => worthShowing(question, sentence) && !(question === 'cost' && LIABILITY.test(sentence)) && (/[.!?:]$/.test(sentence) || sentence.split(' ').length > 5 || /\d/.test(sentence) || RULE.test(sentence))
 
 /** What a condition sounds like, and what it is about. Together they mark a passage that is worth a second question. */
 const MUST = /\b(?:must|shall|agrees? not to|may not|will not|requir\w+|mandatory|needs? to|needed|ha(?:ve|s) to|cannot|can't|can not|not (?:be )?(?:allowed|permitted|supported|available|accepted)|prohibit\w*|only|at (?:least|most)|no more than|up to|maximum|before|until|unless|except\w*|early|earlier|expedit\w*|exempt\w*|waive\w*|recommend\w*|include\w*|provide|following)\b/i
@@ -57,7 +61,9 @@ const WAY_IN = /\b(?:anyone|any (?:customer|user|workspace|account|company|organ
 /** "- How to submit your app for review" is a line of a table of contents and states nothing. */
 const CONTENTS = /^[-*•] \[?(?:how|which|what|when|where|why|who)\b[^.!?:]*$/i
 /** "You agree not to:" opens a list of bans, whatever they are about. */
-const BANS = /\b(?:agrees? not to|(?:may|must|shall|will|can) ?not|prohibited|forbidden)\b[^.]*:$/i
+export const BANS = /\b(?:agrees? not to|(?:may|must|shall|will|can) ?not|prohibited|forbidden)\b[^.]*:$/i
+/** What a product with paying customers would do with an API. */
+export const SALE = /\b(?:sell|resell|sub-?licen[cs]e|moneti[sz]e|revenues?|commercial(?:ly)?)\b/i
 /** "Publish it as a private app and distribute it with your customers": no store lists this app, and customers get it all the same. */
 const UNLISTED = /\b(?:(?:unlisted|private|custom|non-?listed) (?:\w+ )?(?:apps?|integrations?|distribution)|not (?:be )?listed|without (?:a |the |any )?(?:\w+ )?(?:listing|marketplace|app store|directory))\b/i
 const CUSTOMERS = /\b(?:your|outside|external|other|selected) (?:customers?|clients?|users?)\b|\b(?:anyone|any (?:\w+ )?(?:company|account|workspace|organi[sz]ation|user|customer|store|site))\b/i
@@ -73,9 +79,15 @@ export function conditions(text: string, most = 30): string[] {
   const worth = (s: string) => (WAY_IN.test(s) || DECISIVE.some(q => SAYS[q]!.test(s)) ? 3 : 0) + (MUST.test(s) && ABOUT.test(s) ? 2 : 0)
   for (let i = 0; i < lines.length; i++) {
     if (/^#{1,6} /.test(lines[i]) || CONTENTS.test(lines[i])) continue
-    if (/:$/.test(lines[i]) && lines[i].length >= 20 && (BANS.test(lines[i]) || worth(lines[i]))) {
-      let block = lines[i], k = i + 1
-      for (; k < lines.length && k <= i + 16; k++) { if (/:$/.test(lines[k]) || block.length + lines[k].length > 1500) break; if (lines[k]) block += `\n${lines[k]}` }
+    if (/:$/.test(lines[i]) && (BANS.test(lines[i]) || (lines[i].length >= 20 && worth(lines[i])))) {
+      const item = /^[-*•]\s/, first = lines.findIndex((l, n) => n > i && l), list = first > 0 && item.test(lines[first])
+      let block = lines[i], k = i + 1, end = k
+      // A list with marks goes as far as its marks. Without them, the next lines are a guess.
+      if (list) while (end < lines.length && (!lines[end] || (item.test(lines[end]) && !/:$/.test(lines[end])))) end++
+      else end = Math.min(lines.length, i + 17)
+      for (; k < end; k++) { if (/:$/.test(lines[k]) || block.length + lines[k].length > 1500) break; if (lines[k]) block += `\n${lines[k]}` }
+      // A small model stops somewhere in a long list of bans. The one on earning money must not be the one it leaves out.
+      if (list && BANS.test(lines[i])) for (let n = i + 1; n < end; n++) if (SALE.test(lines[n]) && lines[n].length < 600) { found.push({ text: `${lines[i]} ${lines[n].replace(item, '')}`, at: i, worth: 5 }); if (n >= k) lines[n] = '' }
       if (block !== lines[i]) { found.push({ text: block, at: i, worth: 4 }); i = k - 1; continue }
     }
     const said = lines[i].split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)

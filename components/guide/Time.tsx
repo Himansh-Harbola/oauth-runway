@@ -67,7 +67,7 @@ export function Time({ view, route, who }: { view: GuideView; route: RouteView; 
         {clock.length > 0 && !route.stopped && route.level !== 'self_serve' && <Tile icon="again" tone="hold" title="What stops or restarts the clock"><Lines lines={clock} most={3} /></Tile>}
         {!route.stopped && tried.length > 0 && <Tile icon="check" tone="go" title="What we tried ourselves"><Lines lines={tried} most={2} />{view.notTried.length > 0 && <ul className="g-lines">{view.notTried.map(t => <li key={t}>{t}</li>)}</ul>}</Tile>}
       </div>
-      {!route.stopped && !tried.length && <p className="g-untried"><Icon name="alert" size={20} />We did not create an app with {view.name}. This guide rests on the pages it cites.</p>}
+      {!route.stopped && !tried.length && <p className="g-untried"><Icon name="alert" size={20} />We did not create an app with {view.name}. This guide rests on the pages it cites.{view.assumed && ` We found no OAuth app on them. ${view.assumed}`}</p>}
       {timing.length > 0 && <details className="g-more"><summary>Also said about timing<Icon name="down" size={18} /></summary><Lines lines={timing} most={99} /></details>}
       {view.otherRoutes.length > 0 && <details className="g-more"><summary>Other routes, and why they are not the main one<Icon name="down" size={18} /></summary><Lines lines={view.otherRoutes} most={99} /></details>}
     </section>

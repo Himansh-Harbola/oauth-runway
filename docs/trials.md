@@ -11,9 +11,9 @@ What happens when a visitor types an app that nobody prepared? These are the tri
 
 ## The first runs with a real model
 
-They ran between 19:08 and 00:55 in India, with a free Gemini key and a free Tavily key. None of the nine apps has a guide of ours. Strava and Twilio had been tried before, in the older trials below. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest.
+They ran between 19:08 and 01:24 in India, with a free Gemini key and a free Tavily key. None of the ten apps has a guide of ours. Strava and Twilio had been tried before, in the older trials below. Asana's pages were also used to choose the question for the reading model, so Asana is the easiest.
 
-The first seven grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages. The last eight were graded by separate Opus 5.6 helpers that had not worked on the engine. They opened 14, 31, 27, 21, 27, 15, 8 and 20 pages.
+The first seven grades come from Claude Opus 5.6, which was changing the engine between these runs, so it was not neutral. It compared each guide with one to three of the provider's own pages. The last nine were graded by separate Opus 5.6 helpers that had not worked on the engine. They opened 14, 31, 27, 21, 27, 15, 8, 20 and 32 pages.
 
 **The number of each run opens the result as the agent wrote it, faults included**, so you can check the grade.
 
@@ -34,19 +34,21 @@ The first seven grades come from Claude Opus 5.6, which was changing the engine 
 | [13](real-runs/13-aikido-security.md) | Aikido Security, 00:31 | 174 | 88 | Own account mostly right. First customers and everyone "Not known", though Aikido's page says it | 3.5 | It says it found no page on how customers connect, while its own source says that Aikido must verify the app first |
 | [14](real-runs/14-aikido-security.md) | Aikido Security, 00:44 | 147 | 92 | None, though Aikido's page has all three | 2 | It ended without a guide. One sentence, "only supports Client Credentials", was taken for the whole provider |
 | [15](real-runs/15-acuity-scheduling.md) | Acuity Scheduling, 00:55 | 133 | 44 | "Not enough evidence" three times, though Acuity's pages support "no review found" | 3 | All three answers stayed open, and step 3 names the callback address of another integration platform |
+| [16](real-runs/16-ticketmaster.md) | Ticketmaster, 01:24 | 180 | 99 | Own account wrong: "No review found". First customers and everyone mostly right | 3 | It calls the developer account self-serve. Ticketmaster has to approve it first, and turns away personal email addresses and hobby projects |
 
 - **Run 1 used the engine as it was, with one model** (Gemini 3.5 Flash Lite). Two calls of the reading and one of the challenge got no answer, and it returned two to four facts for each pair of pages.
 - **From run 2 on, several models share the work.** The two Flash Lite models read one page a call, with the passages pointed out that sound like a rule. Better models wrote the guides, except in run 6.
 - Between the runs the engine was changed, always in a general way and never for one app. Runs 2, 5, 6, 7, 11 and 14 are apps that had run before, so they are not first tries.
 - From run 2 on, every run ended with a complete guide, except run 14.
 - Pipedrive's answer for everyone errs on the careful side: the review is needed for the public listing, and a private app reaches any company through a link without one.
-- **Runs 12, 13 and 15 show best what a visitor with an app of their own gets: 5, 3.5 and 3 out of 10.** A script drew these apps by chance from the OAuth apps in Composio's catalog that we had never tried, about 260 of them. Each time the first draw was taken.
+- **Runs 12, 13, 15 and 16 show best what a visitor with an app of their own gets: 5, 3.5, 3 and 3 out of 10.** A script drew these apps by chance from the OAuth apps in Composio's catalog that we had never tried, about 260 of them. Each time the first draw was taken.
 - **Run 15 ran on the public site, started by hand in a browser.** The site was still on the version from 23:40, without the repairs of runs 10 to 14. Two things went wrong. The guide told the reader to enter the callback address of another integration platform, because the agent had read that platform's setup page. With that address a sign-in through Composio is refused, and the app trusts a stranger's address. And all three answers stayed open, because two sentences about other programs of Squarespace, Acuity's owner, counted as reviews that nobody had explained. Both are repaired in a general way. With today's rules the stored facts of this run give "no review found" three times.
+- **Run 16 ran on the public site too, with all repairs up to run 15.** That an account needs an approval stands only on Ticketmaster's sign-up form. The first page that the agent read links to it, and the agent did not open it. This is not repaired. Three other faults are, for every app. The agent had found the rule that nobody may earn money with the API, and our own check threw it out: in a list of prohibitions the "not" stands only at the top. The steps wanted an OAuth app that no page shows. That came from Composio's list, and a guide now says so. And the most that Ticketmaster would ever pay for damages stood under the costs.
 - **Run 11 shows what a change can be worth.** In run 9 no search asked how a customer lets another product into its own account. Now one does, for every app. An hour later the same app went from 3 to 5.5. A better model wrote the second guide, so not all of that comes from the change.
 - **Runs 13 and 14 show how much luck is in a single run.** The fault of run 13 was repaired, and 13 minutes later the same app ended without any guide, because the small model named no way in. It is now asked a second time when that happens although the facts show an app. We tried this on the stored facts of run 14: both small models then gave all three ways.
 - Five of the first eleven runs took the optional listing in the provider's store for the only way to everyone: Pipedrive three times, Eventbrite and Intercom. We tried a reminder at the end of the question with the stored facts of Pipedrive and Intercom, and the free models still chose the listing in 7 of 10 tries. So code now looks for a sentence of the provider that says otherwise, and shows it beside the answer: "you may not need the listing".
-- The changes after runs 11 to 15 are covered by tests and by the stored facts of these runs, not by new runs.
-- Gemini 3 Flash Preview wrote the guides of runs 7, 10, 11 and 13. Newer models come first, and each time they were over their limit for the day or overloaded. In runs 1, 9, 12, 14 and 15 there were only Flash Lite models.
+- Run 16 had the changes that came after runs 11 to 15. The changes after run 16 are covered by tests, and by asking both small models again about Ticketmaster's two terms pages. No graded run has had them.
+- Gemini 3 Flash Preview wrote the guides of runs 7, 10, 11 and 13. Newer models come first, and each time they were over their limit for the day or overloaded. In runs 1, 9, 12, 14, 15 and 16 there were only Flash Lite models.
 
 ## The guides on this site that the agent made
 
@@ -194,9 +196,9 @@ The prompts that write the guide, tried once on three apps, with no second attem
 
 ## Runs that nobody graded
 
-An older run for Twilio, with answers from files, ended with a guide (12 pages, 47 facts kept, 154 seconds) and was not compared with Twilio's pages. Snowflake stopped at once because both free search services refused the calls. It said so and asked for a website, instead of claiming that nothing was found. Ten more runs had no model at all and took 5 to 12 seconds each. They show sentences found by fixed rules, and the site calls them raw findings, not guides.
+An older run for Twilio, with answers from files, ended with a guide (12 pages, 47 facts kept, 154 seconds) and was not compared with Twilio's pages. Ticketmaster ran once more on our own computer, after run 16 and with part of its repairs, and ended with a complete guide (67 facts kept, 121 seconds). Snowflake stopped at once because both free search services refused the calls. It said so and asked for a website, instead of claiming that nothing was found. Ten more runs had no model at all and took 5 to 12 seconds each. They show sentences found by fixed rules, and the site calls them raw findings, not guides.
 
 ## What these trials cannot tell you
 
-- How well a real run does on most apps. There are fifteen so far, on nine apps and one evening. Nobody has tried a paid key.
+- How well a real run does on most apps. There are sixteen so far, on ten apps and in one night. Nobody has tried a paid key.
 - How often a kept fact is misread. Code proves that a quote is on the page. It does not prove that the sentence means what the fact says. Twenty facts should be read by a person against the pages, and the count published whatever it is.

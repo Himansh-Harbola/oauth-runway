@@ -4,13 +4,14 @@ import {
   SRGBColorSpace, Vector2, Vector3, WebGLRenderer, type Material, type Texture,
 } from 'three'
 import type { SkyName } from './sky.ts'
+import { FRONT, Turntable } from './turntable.ts'
 
 /**
  * The airfield in three dimensions: an island with one runway for each kind of user. Green is the stretch you roll on your own, amber is the
  * provider's wait, the barrier opens where the wait ends, and there the plane takes off. The same squeezed time scale as every flat runway of the site.
  */
 export type Track = { work: number; end: number; state: 'bar' | 'open' | 'stop' | 'unknown' }
-export type Field = { show(tracks: Track[], logo: string | null): void; launch(): void; /** A moment in percent of the scale: everything stands as it would then. Null: the planes tell their story by themselves. */ time(percent: number | null): void; point(lane: number | null): void; stop(): void }
+export type Field = { show(tracks: Track[], logo: string | null): void; launch(): void; /** A moment in percent of the scale: everything stands as it would then. Null: the planes tell their story by themselves. */ time(percent: number | null): void; point(lane: number | null): void; /** Turns the view back to where it began. */ front(): void; stop(): void }
 
 type Air = { sun: string; power: number; from: [number, number, number]; up: string; down: string; fill: number; grass: string; soil: string; rock: string; road: string; wall: string; glass: string; tree: string; puff: string; accent: string; lamps: number; shine: number }
 const AIRS: Record<SkyName, Air> = {
@@ -69,7 +70,7 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
   const windows = drawn(512, 64, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#0008'; for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 4, h); g.fillRect(0, h * .55, w, 4) })
   glass.map = windows; glass.emissiveMap = windows
   const back = -DEEP / 2 + 6.5
-  add(land, new BoxGeometry(38, 5, 7), wall, 0, 2.2, back); add(land, new BoxGeometry(36, 3.1, .5), glass, 0, 2.2, back + 3.6, false); add(land, new CylinderGeometry(6.7, 6.7, 40, 24, 1, false, Math.PI / 2 - .62, 1.24).rotateZ(Math.PI / 2), wall, 0, -.75, back)
+  add(land, new BoxGeometry(38, 5, 7), wall, 0, 2.2, back); for (const side of [3.6, -3.6]) add(land, new BoxGeometry(36, 3.1, .5), glass, 0, 2.2, back + side, false); add(land, new CylinderGeometry(6.7, 6.7, 40, 24, 1, false, Math.PI / 2 - .62, 1.24).rotateZ(Math.PI / 2), wall, 0, -.75, back)
   for (const x of [29.5, 40]) { add(land, new CylinderGeometry(4.8, 4.8, 8.5, 24, 1, false, Math.PI / 2, Math.PI).rotateX(Math.PI / 2), wall, x, -.1, back); add(land, new CircleGeometry(3.9, 24, 0, Math.PI), dark, x, 0, back + 4.3, false, false) }
   const tower = new Group(); tower.position.set(53, 0, back + 2); land.add(tower)
   add(tower, new CylinderGeometry(1.35, 2, 13.5, 16), wall, 0, 6, 0); add(tower, new CylinderGeometry(3.5, 2.5, 3, 12), glass, 0, 14, 0); add(tower, new CylinderGeometry(3.9, 3.9, .6, 12), wall, 0, 15.8, 0); add(tower, new CylinderGeometry(2.8, 2.6, .5, 12), wall, 0, 12.4, 0); add(tower, new CylinderGeometry(.12, .12, 4, 6), wall, 0, 18, 0); add(tower, new SphereGeometry(.42, 10, 8), red, 0, 20.1, 0, false, false)
@@ -79,7 +80,7 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
 
   // The sign of the app on the terminal, and small on every tail
   const plate = drawn(256, 256, g => { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(0, 0, 256, 256, 56); g.fill() }), badge = new MeshBasicMaterial({ map: plate, transparent: true })
-  const board = new Group(); board.position.set(8, 11.4, back + .8); land.add(board); add(board, new BoxGeometry(9.4, 9.4, .7), white, 0, 0, -.42); add(board, new PlaneGeometry(9, 9), badge, 0, 0, 0, false, false); for (const x of [-3, 3]) add(board, new BoxGeometry(.4, 5, .4), dark, x, -5.6, -.5)
+  const board = new Group(); board.position.set(8, 11.4, back + .8); land.add(board); add(board, new BoxGeometry(9.4, 9.4, .7), white, 0, 0, -.42); add(board, new PlaneGeometry(9, 9), badge, 0, 0, 0, false, false); add(board, new PlaneGeometry(9, 9).rotateY(Math.PI), badge, 0, 0, -.84, false, false); for (const x of [-3, 3]) add(board, new BoxGeometry(.4, 5, .4), dark, x, -5.6, -.5)
   let wanted: string | null | undefined, brand: string | null = null
   /** The strongest colour of a logo. The app's planes wear it. */
   function main(g: CanvasRenderingContext2D): string | null {
@@ -114,7 +115,7 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
   ;['1 hour', '1 day', '1 week', '1 month', '3 months'].forEach((words, i) => {
     const face = drawn(512, 168, (g, w, h) => { g.fillStyle = '#15130a'; g.fillRect(0, 0, w, h); g.fillStyle = SIGN; g.fillRect(9, 9, w - 18, h - 18); g.fillStyle = '#15130a'; g.font = '800 104px "Overpass Variable", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(words, w / 2, h / 2 + 12) })
     const x = X((i + 1) * 20) - (i === 4 ? 1.5 : 0), post = new Group(), front = new MeshBasicMaterial({ map: face }); post.position.set(x, 0, DEEP / 2 - 4.2); post.rotation.x = -.22; land.add(post)
-    add(post, new BoxGeometry(12.4, 4.2, .7), dark, 0, 2.5, -.4); add(post, new PlaneGeometry(12, 3.94), front, 0, 2.5, 0, false, false)
+    add(post, new BoxGeometry(12.4, 4.2, .7), dark, 0, 2.5, -.4); add(post, new PlaneGeometry(12, 3.94), front, 0, 2.5, 0, false, false); add(post, new PlaneGeometry(12, 3.94).rotateY(Math.PI), front, 0, 2.5, -.8, false, false)
     const line = add(land, new PlaneGeometry(.34, 42), stripe, X((i + 1) * 20), .06, 2.5, false, false); line.rotation.x = -Math.PI / 2
   })
 
@@ -223,10 +224,11 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
     lane.arm.rotation.x = -lane.raised * 1.35
   }
 
-  // The view: a slow sway, the pointer leans it, a drag turns it
-  let turn = -.42, tilt = .5, wantTurn = -.42, wantTilt = .5, leanX = 0, leanY = 0, far = 170, intro = still ? 1 : 0, clock = 0, raf = 0, last = 0, seen = true, changed = 0, w = 1, h = 1, held: { x: number; y: number; turn: number; tilt: number } | null = null
+  // The view: a slow sway, the mouse leans it, a hand turns it
+  const table = new Turntable(), lean = { x: 0, y: 0, toX: 0, toY: 0 }
+  let far = 170, free = 1, intro = still ? 1 : 0, clock = 0, raf = 0, last = 0, seen = true, changed = 0, w = 1, h = 1, behind = false
   let frames = 0
-  const eye = new Vector3(), spot = new Vector3(), talls: number[] = [], rows: { x: number; y: number }[] = []
+  const eye = new Vector3(), spot = new Vector3(), talls: number[] = [], lifts: number[] = [], rows: { x: number; y: number }[] = []
   let left = 0, list: Element | null = null
   function measure() {
     w = box.clientWidth; h = box.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); camera.aspect = w / h; place(); aim()
@@ -240,8 +242,14 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
   }
   /** The island fills the space that is free. */
   function aim() {
-    const half = Math.tan(camera.fov * Math.PI / 360), free = (w - left) / w
+    const half = Math.tan(camera.fov * Math.PI / 360); free = (w - left) / w
     far = Math.max((left ? 72 : 77) / (half * camera.aspect * free), left ? 35 * h / Math.max(h - 215, 200) / half : 29 / half); camera.setViewOffset(w, h, -left / 2, left ? -h * .035 : h * .1, w, h); camera.updateProjectionMatrix()
+  }
+  /** Seen from its narrow side the island is deep, and its near end comes close. The view steps back as far as the corners need. */
+  function room(azimuth: number, height: number) {
+    const tall = Math.tan(camera.fov * Math.PI / 360), wide = tall * camera.aspect * free * 1.03, s = Math.sin(azimuth), c = Math.cos(azimuth); let most = far
+    for (const x of [-LONG / 2, LONG / 2]) for (const z of [-DEEP / 2, DEEP / 2]) { const near = x * s + z * c, depth = near * Math.cos(height); most = Math.max(most, depth + Math.abs(x * c - z * s) / wide, depth + Math.abs(near * Math.sin(height) + 2.6) / (tall * .72)) }
+    return most
   }
   function look(now: SkyName) {
     const a = AIRS[now]; air = now
@@ -256,28 +264,37 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
     glass.emissive.lerp(tint.set(a.glass), k); glass.emissiveIntensity += (a.shine - glass.emissiveIntensity) * k; sun.color.lerp(tint.set(a.sun), k); sun.intensity += (a.power - sun.intensity) * k; sun.position.lerp(eye.set(...a.from), k); sky.color.lerp(tint.set(a.up), k); sky.groundColor.lerp(tint.set(a.down), k); sky.intensity += (a.fill - sky.intensity) * k; lit.opacity += (a.lamps - lit.opacity) * k; light.opacity += ((a.lamps > .3 ? .2 : 0) - light.opacity) * k; mist.color.copy(puff.color)
   }
   function frame() {
-    const sway = still ? 0 : Math.sin(clock * .22) * .045, start = 1 - ease(clamp(intro)), azimuth = turn + sway + leanX * .07 + start * .9, height = clamp(tilt + leanY * .035 + start * .55, .16, 1.35), reachOut = far * (1 + start * .7)
+    const sway = still ? 0 : Math.sin(clock * .22) * .045, start = 1 - ease(clamp(intro)), azimuth = table.turn + sway + lean.x * .07 + start * .9, height = clamp(table.tilt + lean.y * .035 + start * .55, .06, 1.45), reachOut = room(azimuth, height) * (1 + start * .7)
     camera.position.set(Math.sin(azimuth) * Math.cos(height) * reachOut, Math.sin(height) * reachOut + 1, Math.cos(azimuth) * Math.cos(height) * reachOut); camera.lookAt(1, 2.6, 0); land.position.y = still ? 0 : Math.sin(clock * .7) * .55
     renderer.render(scene, camera)
     const labels = pins.children, spots: { x: number; y: number; tall: number }[] = []
-    if (++frames % 20 === 1 || still) place()
+    // Asking the page for sizes costs time, and a hand that turns the view would feel it.
+    const ask = still || (++frames % 20 === 1 && !table.held)
+    if (ask) place()
+    const away = table.away > .8 || Math.abs(table.tilt - FRONT.tilt) > .5, joined = clamp((1.2 - table.away) / .4)
+    if (away !== 'away' in box.dataset) { if (away) box.dataset.away = ''; else delete box.dataset.away }
     for (let i = 0; i < wires.children.length; i++) {
       const wire = wires.children[i] as SVGGElement, row = rows[i]
       if (!row || i >= count) { wire.style.opacity = '0'; continue }
       spot.set(-59.4, .6, 0).applyMatrix4(lanes[i].group.matrixWorld).project(camera)
       const x = (spot.x + 1) / 2 * w, y = (1 - spot.y) / 2 * h, bend = Math.max(26, (x - row.x) * .55), way = `M${row.x} ${row.y.toFixed(1)}C${(row.x + bend).toFixed(1)} ${row.y.toFixed(1)} ${(x - bend).toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`
-      wire.children[0].setAttribute('d', way); wire.children[1].setAttribute('d', way); wire.children[2].setAttribute('cx', x.toFixed(1)); wire.children[2].setAttribute('cy', y.toFixed(1)); wire.style.opacity = String(clamp((intro - .7) * 4))
+      wire.children[0].setAttribute('d', way); wire.children[1].setAttribute('d', way); wire.children[2].setAttribute('cx', x.toFixed(1)); wire.children[2].setAttribute('cy', y.toFixed(1)); wire.style.opacity = String(clamp((intro - .7) * 4) * joined)
     }
-    if (frames % 20 === 1 || still) for (let i = 0; i < labels.length; i++) talls[i] = (labels[i].firstElementChild as HTMLElement | null)?.offsetHeight ?? 50
-    for (let i = labels.length - 1; i >= 0; i--) {
-      const lane = lanes[i], el = labels[i] as HTMLElement
+    if (ask || !talls.length) for (let i = 0; i < labels.length; i++) talls[i] = (labels[i].firstElementChild as HTMLElement | null)?.offsetHeight ?? 50
+    // From behind, the first lane is the nearest one.
+    const facing = Math.cos(azimuth); behind = behind ? facing < .08 : facing < -.08
+    for (let k = 0; k < labels.length; k++) {
+      const i = behind ? k : labels.length - 1 - k, lane = lanes[i], el = labels[i] as HTMLElement
       if (!lane || i >= count) { el.style.opacity = '0'; continue }
       const { state } = lane.track; spot.set(X(state === 'stop' ? 26 : state === 'unknown' ? 30 : lane.now.end), state === 'stop' || state === 'unknown' ? 6 : 8.9, state === 'bar' ? -lane.wide / 2 - .9 : 0).applyMatrix4(lane.group.matrixWorld).project(camera)
       // Labels that would cover each other: the one that stands farther away goes up, on a longer pole.
       const x = (spot.x + 1) / 2 * w, foot = (1 - spot.y) / 2 * h; let y = foot
       for (const s of spots) if (Math.abs(s.x - x) < 215 && y > s.y - s.tall - 7 && y - (talls[i] ?? 50) < s.y) y = s.y - s.tall - 7
-      spots.push({ x, y, tall: talls[i] ?? 50 }); el.style.setProperty('--pole', `${Math.max(0, foot - y).toFixed(0)}px`)
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; el.style.opacity = String(clamp((intro - .55) * 3)); el.dataset.side = spot.x > .55 ? 'left' : 'right'
+      spots.push({ x, y, tall: talls[i] ?? 50 }); const lift = foot - y; lifts[i] = still || lifts[i] === undefined ? lift : lifts[i] + (lift - lifts[i]) * .16
+      const pole = `${Math.max(0, lifts[i]).toFixed(0)}px`, side = spot.x > (el.dataset.side === 'left' ? .42 : .58) ? 'left' : 'right'
+      if (el.style.getPropertyValue('--pole') !== pole) el.style.setProperty('--pole', pole)
+      if (el.dataset.side !== side) el.dataset.side = side
+      el.style.transform = `translate(${x.toFixed(1)}px, ${(foot - lifts[i]).toFixed(1)}px)`; el.style.opacity = String(clamp((intro - .55) * 3))
     }
   }
   function tick(time: number) {
@@ -286,7 +303,7 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
     const dt = Math.min(.05, (time - last) / 1000 || 0); last = time; clock += dt; intro = Math.min(1, intro + dt / 2.4)
     if (name() !== air) look(name())
     if (changed > 0) { changed -= dt; mix(Math.min(1, dt * 5)) }
-    const k = Math.min(1, dt * 5); turn += (wantTurn - turn) * k; tilt += (wantTilt - tilt) * k
+    const k = Math.min(1, dt * 5); lean.x += (lean.toX - lean.x) * k; lean.y += (lean.toY - lean.y) * k; table.step(dt)
     step(dt); frame()
   }
   function step(dt: number) {
@@ -318,21 +335,49 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
   // Hands on it
   const ray = new Raycaster(), point = new Vector2()
   const launch = () => lanes.forEach((lane, i) => { if (i < count && lane.track.state === 'bar' && lane.phase < 3) { lane.phase = 3; lane.time = 0; wave(lane) } })
-  const move = (e: PointerEvent) => { leanX = e.clientX / innerWidth * 2 - 1; leanY = e.clientY / innerHeight * 2 - 1; if (held) { wantTurn = clamp(held.turn - (e.clientX - held.x) / 260, -1.35, 1.35); wantTilt = clamp(held.tilt + (e.clientY - held.y) / 320, .2, 1.2) } }
-  const down = (e: PointerEvent) => { held = { x: e.clientX, y: e.clientY, turn: wantTurn, tilt: wantTilt }; box.dataset.held = ''; box.dataset.used = ''; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId) }
+  // A hand may land on a label too: a pull turns the view, and a click still opens the link.
+  let press: { x: number; y: number; id: number; pulled: boolean; label: boolean } | null = null, quiet = -1e3
+  const settle = () => { for (let i = 0; i < 8; i++) table.step(1); frame() }
+  const take = (e: PointerEvent) => { table.grab(e.clientX, e.clientY, e.timeStamp, w); box.dataset.held = ''; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId) }
+  const down = (e: PointerEvent) => {
+    if (e.button || !e.isPrimary || (e.target as Element).closest('button')) return
+    press = { x: e.clientX, y: e.clientY, id: e.pointerId, pulled: false, label: e.target !== canvas }
+    if (!press.label) take(e)
+  }
+  const move = (e: PointerEvent) => {
+    if (!press || e.pointerId !== press.id) { if (e.pointerType === 'mouse') { lean.toX = e.clientX / innerWidth * 2 - 1; lean.toY = e.clientY / innerHeight * 2 - 1 } return }
+    // The button was let go where nobody could tell us, as in a menu of the browser.
+    if (e.pointerType === 'mouse' && !(e.buttons & 1)) return drop()
+    if (!press.pulled && Math.hypot(e.clientX - press.x, e.clientY - press.y) >= 5) { press.pulled = true; box.dataset.used = ''; if (!table.held) take(e) }
+    if (!table.held) return
+    table.drag(e.clientX, e.clientY, e.timeStamp); if (still) { table.step(1); frame() }
+  }
+  const drop = () => { press = null; table.release(Infinity); delete box.dataset.held; if (still) settle() }
   const up = (e: PointerEvent) => {
-    if (held && Math.hypot(e.clientX - held.x, e.clientY - held.y) < 5) { const r = canvas.getBoundingClientRect(); point.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(point, camera); const hit = lanes.findIndex((lane, i) => i < count && lane.track.state === 'bar' && lane.phase < 3 && ray.intersectObject(lane.plane, true).length > 0); if (hit >= 0) { lanes[hit].phase = 3; lanes[hit].time = 0; wave(lanes[hit]) } }
-    held = null; delete box.dataset.held
+    if (!press || e.pointerId !== press.id) return
+    const { pulled, label } = press; if (e.type !== 'pointerup') return drop()
+    press = null; table.release(still ? Infinity : e.timeStamp); delete box.dataset.held; if (pulled) quiet = e.timeStamp; if (still) return settle()
+    if (pulled || label) return
+    const r = canvas.getBoundingClientRect(); point.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(point, camera)
+    const hit = lanes.findIndex((lane, i) => i < count && lane.track.state === 'bar' && lane.phase < 3 && ray.intersectObject(lane.plane, true).length > 0); if (hit >= 0) { lanes[hit].phase = 3; lanes[hit].time = 0; wave(lanes[hit]) }
+  }
+  /** The click after a pull is none, and a link is not to be carried off by the browser. */
+  const click = (e: MouseEvent) => { if (e.timeStamp - quiet < 300) { e.preventDefault(); e.stopPropagation() } }, carry = (e: Event) => e.preventDefault()
+  const hands = (on: boolean) => {
+    const set = on ? 'addEventListener' as const : 'removeEventListener' as const
+    box[set]('pointerdown', down as EventListener); box[set]('click', click as EventListener, true); box[set]('dragstart', carry)
+    window[set]('pointermove', move as EventListener, { passive: true }); window[set]('pointerup', up as EventListener); window[set]('pointercancel', up as EventListener); window[set]('blur', drop)
   }
   const size = new ResizeObserver(() => { measure(); frame() }), view = new IntersectionObserver(([e]) => { seen = e.isIntersecting }), themes = new MutationObserver(() => { look(name()); frame() })
   measure(); size.observe(box); view.observe(box)
   if (still) themes.observe(root, { attributes: true, attributeFilter: ['data-sky'] })
-  else { raf = requestAnimationFrame(tick); addEventListener('pointermove', move, { passive: true }); addEventListener('takeoff', launch); canvas.addEventListener('pointerdown', down); addEventListener('pointerup', up); addEventListener('pointercancel', up) }
+  else { raf = requestAnimationFrame(tick); addEventListener('takeoff', launch) }
+  hands(true)
 
   return {
-    show(tracks, logo) { show(tracks, logo); if (still) { step(0); frame() } }, launch, time(percent) { if (when === null && percent !== null) seenWhen = percent; when = percent; if (still) { step(0); frame() } }, point(lane) { hot = lane },
+    show(tracks, logo) { show(tracks, logo); if (still) { step(0); frame() } }, launch, time(percent) { if (when === null && percent !== null) seenWhen = percent; when = percent; if (still) { step(0); frame() } }, point(lane) { hot = lane }, front() { table.front(); if (still) settle() },
     stop() {
-      cancelAnimationFrame(raf); size.disconnect(); view.disconnect(); themes.disconnect(); removeEventListener('pointermove', move); removeEventListener('takeoff', launch); canvas.removeEventListener('pointerdown', down); removeEventListener('pointerup', up); removeEventListener('pointercancel', up)
+      cancelAnimationFrame(raf); size.disconnect(); view.disconnect(); themes.disconnect(); hands(false); removeEventListener('takeoff', launch)
       scene.traverse(o => { if (o instanceof Mesh || o instanceof Points) { o.geometry.dispose(); for (const m of [o.material].flat() as (Material & { map?: Texture | null })[]) { m.map?.dispose(); m.dispose() } } }); rubbish.forEach(r => r.dispose())
     },
   }

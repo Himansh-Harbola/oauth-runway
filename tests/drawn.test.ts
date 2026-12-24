@@ -1,20 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { checkClaim } from '../lib/check.ts'
+import { checkClaim, findQuote, listHeading, withoutHeading } from '../lib/check.ts'
 import { compute } from '../lib/compute.ts'
 import { consoleOf } from '../lib/console.ts'
 import { library, titleOf } from '../lib/library.ts'
 import { waitOf } from '../lib/levels.ts'
+import { providerEmail } from '../lib/handoff.ts'
 import { guideMarkdown } from '../lib/markdown.ts'
 import { linksIn } from '../lib/pages.ts'
 import { rank } from '../lib/pipeline/discover.ts'
 import { OfficialSites } from '../lib/official.ts'
-import { goesElsewhere, verifiedFirst } from '../lib/pipeline/facts.ts'
+import { beside, check, goesElsewhere, verifiedFirst } from '../lib/pipeline/facts.ts'
 import { fromTheStart } from '../lib/pipeline/write.ts'
 import { withoutIds } from '../lib/repair.ts'
 import type { Claim, DraftRoutes, DraftSteps, Guide } from '../lib/schema.ts'
-import { markdownToText } from '../lib/text.ts'
+import { htmlToText, markdownToText } from '../lib/text.ts'
 import { viewOf } from '../lib/view.ts'
-import { conditions } from '../lib/words.ts'
+import { comesClose, conditions, sentencesIn } from '../lib/words.ts'
 import { claim, facts, route, searched } from './make.ts'
 
 /** What the twelfth real run showed. A script had drawn the app by chance, Aircall, and only the two smallest models answered. */
@@ -142,4 +143,72 @@ describe('a review of another program', () => {
     const slack = library().get('slack')!, basic = viewOf({ ...slack, app: { ...slack.app, composio: { ...slack.app.composio!, managed: false, mcpTwin: null, auth: ['OAUTH2', 'BASIC'] } } })
     expect(basic.shortcuts.map(s => s.title)).toEqual(['Your own account, without an OAuth app']); expect(basic.shortcuts[0].text).toContain('should not have to hand theirs over')
   })
+})
+
+/** The first run of the final version, Ticketmaster: under "What it costs" stood the most that Ticketmaster would ever pay. */
+describe('what stands beside the point', () => {
+  it.each([['cost', 'Our total liability for all claims in connection with the API will not exceed one hundred dollars ($100.00).'], ['cost', 'We are not liable for damages of any kind.'], ['common_errors', 'The total cumulative liability will not exceed $100.'], ['prerequisites', 'Please complete the reCAPTCHA before submitting the form.']] as const)('is no fact: %s, %s', (question, quote) => expect(beside({ question, quote })).toBe(true))
+  it.each([['cost', 'The API costs $100 a month.'], ['prerequisites', 'You are liable for how your app uses the data.'], ['create_app', 'Create a reCAPTCHA key for your site first.']] as const)('and this stays: %s, %s', (question, quote) => expect(beside({ question, quote })).toBe(false))
+})
+
+/** Under an open question stand sentences that no model has read. The name of a link, a line of advertising or a cap on damages is no answer. */
+describe('a sentence that comes close', () => {
+  it.each([['cost', 'Fees and Taxes Information'], ['cost', 'The total cumulative liability will not exceed one hundred dollars ($100.00).'], ['ai_rules', 'Learn in-demand AI skills to build the career you want.'], ['ai_rules', '# Eligibility for AI apps'], ['review_trigger', '[Request Certificates](https://trust.example.com/resources)']] as const)('is not this: %s, %s', (question, sentence) => expect(comesClose(question, sentence)).toBe(false))
+  it.each([['cost', 'A fee of $75 is charged for each review.'], ['cost', '$99 per year'], ['review_trigger', 'Business verification required'], ['ai_rules', 'You may not use the data to train AI models.']] as const)('and may be this: %s, %s', (question, sentence) => expect(comesClose(question, sentence)).toBe(true))
+  it('carries no list mark', () => expect(sentencesIn(htmlToText('<ul><li>Apps with more than 25 users need a review by our team.</li></ul>'))).toEqual(['Apps with more than 25 users need a review by our team.']))
+})
+
+/** The sixteenth run: the pages of Ticketmaster speak of an API key only. That it has OAuth came from Composio's list, and the guide did not say so. */
+describe('an OAuth app that nobody has seen', () => {
+  const slack = library().get('slack')!
+  const silent = (over: Partial<Guide> = {}): Guide => ({ ...slack, status: 'live', outcomeBasis: 'catalog', observations: [], claims: slack.claims.map(c => ({ ...c, quote: 'To run a successful call, pass your key.' })), ...over })
+  const text = (g: Guide) => guideMarkdown(viewOf(g), titleOf(g), 'https://example.org')
+  it('is named as an assumption near the top, among the open points and in the email', () => {
+    const view = viewOf(silent()), email = providerEmail(view, 'Slack', 'pilot', view.fork?.options[0].key ?? null)
+    expect(view.assumed).toBe("The steps assume one, because Composio's list names OAuth for Slack.")
+    expect(text(silent())).toContain("This guide rests on the pages it cites. We found no OAuth app on them. The steps assume one, because Composio's list names OAuth for Slack.")
+    expect(view.unconfirmed[0].text).toMatch(/^How to create an OAuth app at Slack, and whether it offers one at all\. We found none/)
+    expect(email?.body).toContain('How to create an OAuth app at Slack, and whether it offers one at all.')
+    expect(email?.body).not.toContain('We found none')
+  })
+  it.each<[string, Partial<Guide>]>([
+    ...['All OAuth apps are created privately by default.', 'Copy the **Client key** and the **Client secret** of your app.', 'Add additional OAuth Redirect URIs, if applicable'].map((said): [string, Partial<Guide>] => [`a page says: ${said}`, { claims: slack.claims.map((c, i) => ({ ...c, sourceKind: 'official', quote: i ? 'Pass your key.' : said })) }]),
+    ['the answer rests on the provider\'s own facts', { outcomeBasis: 'claims' }],
+    ['the provider wants a key only', { outcome: 'api_key_only' }],
+    ['there are no steps, as after a run that stopped early', { draft: { ...slack.draft!, steps: null } }],
+  ])('is not doubted when %s', (_, over) => expect(viewOf(silent(over)).assumed).toBeNull())
+  it('is still an assumption when only a kit for phones or Composio speaks of one', () => {
+    const first = (over: Partial<Claim>) => silent({ claims: slack.claims.map((c, i) => ({ ...c, quote: 'Pass your key.', ...(i ? {} : over) })) })
+    expect(viewOf(first({ product: 'Authentication SDK', quote: 'The SDK needs the redirect URI of your app.' })).assumed).toBeTruthy(); expect(viewOf(first({ sourceKind: 'composio', quote: 'If you use your own OAuth app, add these addresses.' })).assumed).toBeTruthy()
+  })
+  it('is doubted in none of our own guides', () => expect([...library().values()].filter(g => viewOf(g).assumed)).toEqual([]))
+})
+
+/** The same run found the rule that nobody may earn money with the API, and our own check threw it out: the "not" stood at the top of the list. */
+describe('a line of a list of things you must not do', () => {
+  const page = htmlToText('<h2>Rules</h2><p>You shall:</p><ol><li>Name us in your app.</li></ol><p>This list is not complete. <strong>You shall not:</strong></p><ol class="x"><li>Use the API to spam or harass users.</li><li><p>Sell, lease, or sublicense the API or derive revenues from its use.</p></li></ol><h2>Fees</h2><p>There is no charge. You need:</p><ul><li>A company email address.</li></ul>')
+  const said = (quote: string) => ({ question: 'eligibility' as const, statement: 'You may not do this.', quote, quantity: null, polarity: 'denies' as const })
+  it('keeps the mark of a list, also around a paragraph', () => expect(page).toMatch(/You shall not:\n+- Use the API to spam or harass users\.\n+- Sell, lease, or sublicense/))
+  it('knows the heading of its list', () => {
+    expect(listHeading('Sell, lease, or sublicense the API or derive revenues from its use.', page)).toBe('you shall not:'); expect(listHeading('- Use the API to spam or harass users.', page)).toBe('you shall not:'); expect(listHeading('Name us in your app.', page)).toBe('you shall:'); expect(listHeading('There is no charge.', page)).toBeNull()
+  })
+  it('is a prohibition, and a line under "You shall" is none', () => { expect(checkClaim(said('Sell, lease, or sublicense the API or derive revenues from its use.'), page)).toBeNull(); for (const other of ['Name us in your app.', 'A company email address.']) expect(checkClaim(said(other), page), other).toBe('denial_without_sentence') })
+  it('is found when a model joins it with the heading, and nothing else is cut', () => {
+    for (const joined of ['You shall not: Sell, lease, or sublicense the API or derive revenues from its use.', '**You shall not:** - Sell, lease, or sublicense the API or derive revenues from its use.', 'You shall not: [...] Sell, lease, or sublicense the API or derive revenues from its use.']) expect(withoutHeading(joined, page), joined).toBe('Sell, lease, or sublicense the API or derive revenues from its use.')
+    // The heading of another list, a sentence with a colon, and a line that the page does not have.
+    for (const kept of ['You need: Sell, lease, or sublicense the API or derive revenues from its use.', 'There is no charge.', 'You shall not: Eat the API.']) expect(withoutHeading(kept, page)).toBe(kept)
+  })
+  it('becomes a rule that holds, with its heading, and the reader sees both', () => {
+    const run = { subject: { name: 'Quillbox', site: 'quillbox.com', sites: new OfficialSites('quillbox.com') } } as never, terms = { id: 'p1', url: 'https://quillbox.com/terms', finalUrl: 'https://quillbox.com/terms', title: 'Terms', status: 200, via: 'direct', text: page, forModel: page, links: [], fetchedAt: '2026-12-24T06:00:00.000Z', published: null } as never
+    const raw = { audience: 'all', appliesTo: 'every app', product: null, pageId: 'p1', access: null, pageDate: null, speaker: null, quantity: null } as const
+    const { claims, rejected } = check(run, [{ ...raw, question: 'eligibility', polarity: 'denies', statement: 'You may not sell the API or earn money with it.', quote: 'You shall not: Sell, lease, or sublicense the API or derive revenues from its use.' }, { ...raw, question: 'eligibility', polarity: 'denies', statement: 'No name is needed.', quote: 'Name us in your app.' }], [terms])
+    expect(rejected.map(r => r.reason)).toEqual(['denial_without_sentence']); expect(claims).toHaveLength(1); expect(claims[0]).toMatchObject({ polarity: 'asserts', quote: 'Sell, lease, or sublicense the API or derive revenues from its use.' }); expect(claims[0].context).toMatch(/^you shall not:\n- /)
+    const slack = library().get('slack')!, shown = viewOf({ ...slack, claims: [...slack.claims, { ...claims[0], support: 'yes' }] })
+    expect(shown.proofs[claims[0].id].note).toBe('Stands in a list under "You shall not:".'); expect(shown.alsoAsked[0].text).toBe('You may not sell the API or earn money with it.')
+  })
+  it('is pointed out to the small models together with its heading, and the ban on earning money once more by itself', () => {
+    const marked = conditions(page).filter(p => /You shall not:/.test(p)); expect(marked).toHaveLength(2)
+    expect(marked.find(p => p.includes('\n'))).toMatch(/spam or harass[\s\S]*derive revenues/); expect(marked.find(p => !p.includes('\n'))).toBe('This list is not complete. You shall not: Sell, lease, or sublicense the API or derive revenues from its use.')
+  })
+  it('takes the heading along for the second look, and passes there again', () => { const near = findQuote('Sell, lease, or sublicense the API', page)!.near; expect(near).toContain('you shall not:'); expect(checkClaim(said('Sell, lease, or sublicense the API or derive revenues from its use.'), 'you shall not:\n- users. - sell, lease, or sublicense the api or derive revenues from its use. fees')).toBeNull() })
 })
