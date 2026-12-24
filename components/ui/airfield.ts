@@ -340,19 +340,20 @@ export function build(canvas: HTMLCanvasElement, pins: HTMLElement, wires: SVGSV
   const ray = new Raycaster(), point = new Vector2()
   const launch = () => lanes.forEach((lane, i) => { if (i < count && lane.track.state === 'bar' && lane.phase < 3) { lane.phase = 3; lane.time = 0; wave(lane) } })
   // A hand may land on a label too: a pull turns the view, and a click still opens the link.
-  let press: { x: number; y: number; id: number; pulled: boolean; label: boolean } | null = null, quiet = -1e3
+  let press: { x: number; y: number; at: number; id: number; pulled: boolean; label: boolean } | null = null, quiet = -1e3
   const settle = () => { for (let i = 0; i < 8; i++) table.step(1); frame() }
-  const take = (e: PointerEvent) => { table.grab(e.clientX, e.clientY, e.timeStamp, w); box.dataset.held = ''; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId) }
+  // The pull counts from where the hand went down. A quick one is over after one or two reports of the mouse, and none of its way may be lost.
+  const take = (e: PointerEvent, from: { x: number; y: number; at: number }) => { table.grab(from.x, from.y, from.at, w); box.dataset.held = ''; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId) }
   const down = (e: PointerEvent) => {
     if (e.button || !e.isPrimary || (e.target as Element).closest('button')) return
-    press = { x: e.clientX, y: e.clientY, id: e.pointerId, pulled: false, label: e.target !== canvas }
-    if (!press.label) take(e)
+    press = { x: e.clientX, y: e.clientY, at: e.timeStamp, id: e.pointerId, pulled: false, label: e.target !== canvas }
+    if (!press.label) take(e, press)
   }
   const move = (e: PointerEvent) => {
     if (!press || e.pointerId !== press.id) { if (e.pointerType === 'mouse') { lean.toX = e.clientX / innerWidth * 2 - 1; lean.toY = e.clientY / innerHeight * 2 - 1 } return }
     // The button was let go where nobody could tell us, as in a menu of the browser.
     if (e.pointerType === 'mouse' && !(e.buttons & 1)) return drop()
-    if (!press.pulled && Math.hypot(e.clientX - press.x, e.clientY - press.y) >= 5) { press.pulled = true; box.dataset.used = ''; if (!table.held) take(e) }
+    if (!press.pulled && Math.hypot(e.clientX - press.x, e.clientY - press.y) >= 5) { press.pulled = true; box.dataset.used = ''; if (!table.held) { take(e, press); const link = document.activeElement; if (link instanceof HTMLElement && pins.contains(link)) link.blur() } }
     if (!table.held) return
     table.drag(e.clientX, e.clientY, e.timeStamp); if (still) { table.step(1); frame() }
   }

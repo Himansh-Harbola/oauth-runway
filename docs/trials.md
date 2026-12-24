@@ -198,9 +198,9 @@ The prompts that write the guide, tried once on three apps, with no second attem
 
 ## Runs that nobody graded
 
-An older run for Twilio, with answers from files, ended with a guide (12 pages, 47 facts kept, 154 seconds) and was not compared with Twilio's pages. Ticketmaster ran once more on our own computer, after run 16 and with part of its repairs, and ended with a complete guide (67 facts kept, 121 seconds). Snowflake stopped at once because both free search services refused the calls. It said so and asked for a website, instead of claiming that nothing was found. Ten more runs had no model at all and took 5 to 12 seconds each. They show sentences found by fixed rules, and the site calls them raw findings, not guides.
+An older run for Twilio, with answers from files, ended with a guide (12 pages, 47 facts kept, 154 seconds) and was not compared with Twilio's pages. Ticketmaster ran once more on our own computer, after run 16 and with part of its repairs, and ended with a complete guide (67 facts kept, 121 seconds). Contentful, drawn by chance, ran on the public site on 24 December at 13:31, after the last changes to the agent, and ended with [a complete guide](https://oauth-runway-six.vercel.app/g/contentful-f54d267e) (54 facts kept, 142 seconds). Snowflake stopped at once because both free search services refused the calls. It said so and asked for a website, instead of claiming that nothing was found. Ten more runs had no model at all and took 5 to 12 seconds each. They show sentences found by fixed rules, and the site calls them raw findings, not guides.
 
 ## What these trials cannot tell you
 
-- How well a real run does on most apps. There are seventeen so far, on eleven apps and within a day. Nobody has tried a paid key.
+- How well a real run does on most apps. Seventeen are graded so far, on eleven apps and within a day. Nobody has tried a paid key.
 - How often a kept fact is misread. Code proves that a quote is on the page. It does not prove that the sentence means what the fact says. Twenty facts should be read by a person against the pages, and the count published whatever it is.
