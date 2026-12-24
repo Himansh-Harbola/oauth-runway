@@ -9,8 +9,10 @@ import { Logo } from '../ui/Logo.tsx'
 import { Legend, Panel, rowsOf } from './Panel.tsx'
 
 type Found = Answer & { names?: { name: string; logo: string; ready: boolean }[] }
+/** An answer to a press that starts nothing has to be seen, also by someone with a mouse. */
+const flash = (list: Iterable<Element>) => { for (const el of list) el.animate([{ outline: '3px solid #ffc92e', outlineOffset: '-3px' }, { outline: '3px solid #ffc92e', outlineOffset: '-3px', offset: .5 }, { outline: '3px solid #ffc92e00', outlineOffset: '-3px' }], 1800) }
 const clock = (iso: string) => new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(iso))
-/** Half a name, such as "goo", while apps that begin with it stand below. Nobody wants a live investigation of that by pressing Enter. */
+/** Perhaps half a name, such as "goo", while apps that begin with it stand below. The first press asks whether one of them is meant, the next one investigates. */
 const half = (a: Found | null) => a?.kind === 'unknown' && !a.site && !!a.names?.length
 const ask = (q: string, signal?: AbortSignal) => fetch(`/api/lookup?q=${encodeURIComponent(q.slice(0, 400))}`, { signal }).then(r => r.json()) as Promise<Found>
 
@@ -18,7 +20,7 @@ const ask = (q: string, signal?: AbortSignal) => fetch(`/api/lookup?q=${encodeUR
 export function Finder({ start = null, tries = [] }: { start?: Answer | null; tries?: { name: string; logo: string | null }[] }) {
   const router = useRouter(), panel = useRef<HTMLDivElement>(null), fits = useRef<HTMLDivElement>(null), box = useRef<HTMLInputElement>(null), [flat, setFlat] = useState(false), [point, setPoint] = useState<number | null>(null), [hot, setHot] = useState<number | null>(null)
   const [text, setText] = useState(''), [found, setFound] = useState<{ q: string; answer: Found } | null>(null)
-  const [busy, setBusy] = useState(false), [problem, setProblem] = useState<string | null>(null)
+  const [asked, setAsked] = useState({ q: '', at: 0 }), [busy, setBusy] = useState(false), [problem, setProblem] = useState<string | null>(null)
   const q = text.trim(), answer = found?.q === q ? found.answer : null
   // While the next answer is on its way the last one stays, so nothing jumps.
   const last = q ? answer ?? found?.answer ?? null : null, shown = last && half(last) ? { ...last, text: `Did you mean one of the apps above? If not, an agent can investigate ${last.app} from its own pages.` } : last ?? start
@@ -57,9 +59,11 @@ export function Finder({ start = null, tries = [] }: { start?: Answer | null; tr
     if (!now) return setProblem('We could not reach our own server. Check your connection and try again.')
     setFound({ q, answer: now })
     if (now.guide) router.push(now.guide.href)
-    else if (half(now)) setTimeout(() => fits.current?.querySelector('button')?.focus())
+    else if (half(now) && asked.q !== q) { setAsked({ q, at: event.timeStamp }); flash(fits.current?.querySelectorAll('button') ?? []) }
+    // The second half of a double click is no answer to the question.
+    else if (half(now) && event.timeStamp - asked.at < 600) return
     else if (now.kind !== 'suggest' && now.run) investigate(now.run.query)
-    else setTimeout(() => panel.current?.querySelector('button')?.focus())
+    else setTimeout(() => { const first = panel.current?.querySelector('button'); if (first) { first.focus(); flash([first]) } })
   }
 
   return (
@@ -68,7 +72,7 @@ export function Finder({ start = null, tries = [] }: { start?: Answer | null; tr
         <Icon name="search" size={24} line={2.2} />
         <input ref={box} value={text} onChange={e => { setText(e.target.value); setProblem(null) }} name="app" type="text" aria-label="App name or website" placeholder="App name or website" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="go" />
         <kbd aria-hidden="true">/</kbd>
-        <button className="btn main" disabled={busy}>{busy ? 'Starting' : answer?.guide ? 'Open guide' : answer?.run && answer.kind !== 'suggest' && !half(answer) ? 'Investigate' : 'Look up'}</button>
+        <button className="btn main" disabled={busy}>{busy ? 'Starting' : answer?.guide ? 'Open guide' : answer?.run && answer.kind !== 'suggest' && (!half(answer) || asked.q === q) ? 'Investigate' : 'Look up'}</button>
       </form>
       {chips.length > 0 && (
         <div ref={fits} className="tries" role="group" aria-label={names.length ? 'Apps with this name' : 'Examples'}>

@@ -25,8 +25,8 @@ export const metadata: Metadata = { title: 'What we checked', description: 'What
  * Everything this page says about model APIs stands here and nowhere else.
  * The first two count the real runs. The rest is about trials that are over, and stays true.
  */
-const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: `${numbers.trials.real.rows.length} runs are few, and all of them ran within one day with a free Gemini key. The library and all the other trials were made without an API: Claude agents answered this site's own prompts from files.` }
-const HELPERS_ANSWERED = `Only the ${numbers.trials.real.rows.length} real runs asked a model through its API. In all the other trials, Claude Haiku 5.5 and Sonnet 5.6 answered the prompts as helper agents.`
+const FEW_REAL_RUNS = { title: 'How often a real run goes wrong.', text: `${numbers.trials.real.rows.length} graded runs are few, and all of them ran within one day with a free Gemini key. The library and all the other trials were made without an API: Claude agents answered this site's own prompts from files.` }
+const HELPERS_ANSWERED = 'Only real runs ask a model through its API. In all the other trials, Claude Haiku 5.5 and Sonnet 5.6 answered the prompts as helper agents.'
 const CLOCK_CALCULATED = 'The searches, the pages and the checks were real, and the clock was calculated: each answer was charged the time that its model needs through an API, by published speeds.'
 
 /** The counts on this page are never typed. scripts/counts.ts makes them from the files of this project, and a test fails when they are old. */
